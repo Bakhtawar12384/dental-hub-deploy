@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Planned page</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<style>
+  body { background: #EFEBE4; color: #252721; font-family: "Manrope", system-ui, sans-serif; min-height: 100vh; display: grid; place-items: center; padding: 6vw; }
+  main { max-width: 760px; width: 100%; }
+  .eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #5f6458; }
+  h1 { font: 400 clamp(44px, 8vw, 96px)/.95 "Instrument Serif", Georgia, serif; letter-spacing: -.02em; margin: .3em 0 .4em; }
+  p { font-size: 17px; line-height: 1.65; max-width: 56ch; }
+  ul { margin: 1.6rem 0 2.4rem; padding: 0; list-style: none; border-top: 1px solid rgba(37,39,33,.16); }
+  li { padding: .85rem 0; border-bottom: 1px solid rgba(37,39,33,.16); display: grid; grid-template-columns: 2.4rem 1fr; }
+  li span { color: #5f6458; font-size: 13px; padding-top: 2px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 999px; background: #252721; color: #F6F3ED; text-decoration: none; font-weight: 600; }
+  .link { color: #252721; text-underline-offset: 4px; }
+</style>
+</head>
+<body>
+<main id="main">
+  <p class="eyebrow">Planned page · not part of the concept round</p>
+  <h1 id="title">Planned page</h1>
+  <p id="lead">This page is part of the proposed site map. It will be designed and written once Growth Genie selects a creative direction.</p>
+  <ul id="outline" aria-label="Proposed page outline"></ul>
+  <div class="actions">
+    <a class="btn" id="back" href="index.html">Back to the concept</a>
+    <a class="link" href="index.html">All concepts</a>
+  </div>
+</main>
+<script>
+(function () {
+  var pages = {
+    'cosmetic-dentistry': ['Cosmetic dentistry', ['What cosmetic care can and cannot change', 'Veneers, bonding and whitening explained plainly', 'How a smile is planned (photos, mock-ups, try-ins)', 'Questions to ask before you begin', 'Fees and financing: to be supplied by the practice']],
+    'restorative-dentistry': ['Restorative dentistry', ['Crowns, bridges, inlays and onlays', 'Materials and how they are chosen', 'What a restoration visit looks like', 'Caring for restorations', 'Frequently asked questions']],
+    'dental-implants': ['Dental implants', ['Is an implant right for me? (consultation-led)', 'The stages: assessment, placement, healing, crown', 'Typical timelines, described without guarantees', 'Alternatives to implants', 'Frequently asked questions']],
+    'fillings': ['Fillings', ['Tooth-coloured and laser fillings', 'When a filling is enough, and when it is not', 'What happens during the visit', 'Aftercare', 'Frequently asked questions']],
+    'root-canal-treatment': ['Root canal treatment', ['Signs a tooth may need a root canal', 'What happens, step by step', 'Crowns after root canal treatment', 'Extraction as the alternative', 'Frequently asked questions']],
+    'scaling-polishing': ['Scaling and polishing', ['What tartar is and why brushing cannot remove it', 'What a scaling visit involves', 'How often to come back', 'Gum health', 'Booking a cleaning']],
+    'orthodontics': ['Braces', ['Who braces suit', 'Fixed braces: how they work', 'Visits and adjustments', 'Retainers after treatment', 'Frequently asked questions']],
+    'clear-aligners': ['Clear aligners', ['Who aligners suit', 'Scan, plan and preview', 'Wearing and caring for aligners', 'Retention after treatment', 'Frequently asked questions']],
+    'preventive-care': ['Preventive care', ['Examinations and hygiene visits', 'Gum health', 'Children and family care (if offered)', 'Home care guidance', 'Booking a check-up']],
+    'teeth-whitening': ['Teeth whitening', ['Who whitening suits, and who it does not', 'In-chair and take-home options (as offered by the practice)', 'Sensitivity and how it is managed', 'Why crowns and veneers do not whiten', 'Fees: to be supplied by the practice']],
+    'childrens-dentistry': ["Children's dentistry", ['First visits and what to expect', 'Check-ups, sealants and fluoride (as offered by the practice)', 'Helping nervous children', 'Booking for the family']],
+    'meet-the-dentist': ['Meet the dentist', ['Real biography, supplied and approved by the dentist', 'Verified qualifications and memberships only', 'Approach to care in their own words', 'Portrait photography (commissioned)']],
+    'our-practice': ['Our practice', ['The studio and the team (real names and roles only)', 'Accessibility of the building', 'Technology used, described without claims', 'Location, parking and transport']],
+    'new-patients': ['New patients', ['What happens at a first visit', 'What to bring', 'Fees, insurance and payment options (practice to supply)', 'Anxious patients: how we adapt', 'Booking a consultation']],
+    'new-patient-forms': ['Patient forms', ['Secure, compliant form provider to be selected', 'No medical details are collected by the concept site', 'Privacy notice and consent wording to be reviewed']],
+    'patient-resources': ['Patient information', ['Aftercare guides', 'Emergency guidance (practice to supply)', 'Payment and insurance information', 'Privacy and data handling']],
+    'contact': ['Contact', ['Address, phone and hours (practice to supply)', 'Map (privacy-respecting embed to be chosen)', 'Booking options', 'Accessibility information']],
+    'extractions': ['Extractions', ['When a tooth needs to come out', 'What happens during the visit', 'Wisdom teeth', 'Aftercare and healing', 'Replacing a missing tooth']],
+    'dentures': ['Dentures', ['Complete and partial dentures', 'How dentures are made and fitted', 'Getting used to new dentures', 'Cleaning and care', 'Frequently asked questions']],
+    'privacy': ['Privacy notice', ['To be written with the practice and reviewed for HIPAA / applicable regulation', 'What data is collected and why', 'Cookies and analytics (none in this concept)', 'Your rights and how to contact us']]
+  };
+  var q = new URLSearchParams(location.search);
+  var key = q.get('p');
+  var from = q.get('from') || '';
+  var page = pages[key];
+  if (page) {
+    document.getElementById('title').textContent = page[0];
+    document.title = page[0] + ' · planned page';
+    var ul = document.getElementById('outline');
+    page[1].forEach(function (t, i) {
+      var li = document.createElement('li');
+      var s = document.createElement('span'); s.textContent = String(i + 1).padStart(2, '0');
+      li.appendChild(s); li.appendChild(document.createTextNode(t)); ul.appendChild(li);
+    });
+  }
+  var back = document.getElementById('back');
+  if (/^concept-[a-d]\.html$/.test(from)) {
+    back.href = from;
+    back.textContent = 'Back to Concept ' + from.charAt(8).toUpperCase();
+  } else if (from === 'green.html' || from === 'bwrb.html' || from === 'peach.html' || from === 'vesper.html') {
+    back.href = from;
+    back.textContent = { 'green.html': 'Back to The Dental Hub', 'bwrb.html': 'Back to The Dental Hub', 'peach.html': 'Back to the peach site', 'vesper.html': 'Back to the navy site' }[from];
+  }
+
+})();
+</script>
+</body>
+</html>
