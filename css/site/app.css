@@ -1,16 +1,15 @@
 /* Phones only (loaded with media="(max-width: 820px)"): the site behaves like an app.
    Bars sit flush to the screen edges and respect the notch and home indicator. */
-:root { --tab-h: calc(88px + max(0px, env(safe-area-inset-bottom) - 10px)); --top-h: calc(56px + env(safe-area-inset-top)); }
+:root { --tab-h: calc(88px + max(0px, env(safe-area-inset-bottom) - 10px)); --top-h: calc(64px + env(safe-area-inset-top)); }
 html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
 a, button, summary { touch-action: manipulation; }
 .btn, .g-card, .g-wall-btn, .stack-card a, .sheet a, .sheet button, .nav-wa { transition: transform .18s cubic-bezier(.2, .8, .2, 1), background .2s; }
 .btn:active, .g-card:active, .g-wall:active .g-wall-btn, .stack-card a:active, .sheet-acts a:active, .nav-wa:active { transform: scale(.965); }
 
 /* Top bar */
-.v-green .site-header.nav-x { inset: 0 0 auto; z-index: 92; height: var(--top-h); padding: env(safe-area-inset-top) 12px 0 16px; border-radius: 0; box-shadow: 0 1px 0 rgba(24, 32, 25, .1); -webkit-user-select: none; user-select: none; }
-.v-green .site-header.nav-x.on-dark { box-shadow: 0 1px 0 rgba(227, 232, 222, .14); }
+.v-green .site-header.nav-x { inset: 0 0 auto; z-index: 92; height: var(--top-h); padding: calc(env(safe-area-inset-top) + 8px) 13px 0 20px; -webkit-user-select: none; user-select: none; }
 .v-green .site-header.nav-x .menu-btn, .v-green .nav-x .nav-cta { display: none !important; }
-.v-green .nav-x .nav-wa { display: grid; width: 44px; height: 44px; border-radius: 50%; } .nav-wa.nav-call svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.v-green .nav-x .nav-wa.nav-call { display: grid; width: 46px; height: 46px; border-radius: 50%; background: #263325; color: #F2F4EF; } .v-green .nav-x.on-dark .nav-wa.nav-call { background: #E3E8DE; color: #182019; } .nav-wa.nav-call svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 
 /* Tab bar: a white bar with a dip that holds the raised circle of the active tab.
    app.js draws the outline, so the dip and the circle glide together. */
@@ -77,3 +76,11 @@ body.app-chat { overflow: hidden; }
 .tabs.ready .on svg { transition-delay: .07s; }
 .v-green .hero-foot { bottom: calc(var(--tab-h) + 24px); }
 @media (max-height: 700px) { .sub-2 { display: none; } .v-green .hero-foot { bottom: calc(var(--tab-h) + 20px); } }
+
+/* Treatments: all five pass by on the normal scroll, each card sliding over the last */
+.stack-section.is-deck { padding: calc(var(--top-h) + 28px) 16px 72px; }
+.is-deck .stack-head { margin: 0 0 22px; padding: 0 4px; } .is-deck .stack-head .h2 { font-size: clamp(40px, 11.5vw, 52px); }
+.is-deck .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16svh; }
+.is-deck .stack-card { position: sticky; top: calc(var(--top-h) + 14px + var(--i) * 9px); height: min(600px, 100svh - var(--top-h) - var(--tab-h) - 68px); }
+.is-deck .stack-card a { height: 100%; border-radius: 24px; box-shadow: 0 -10px 30px -12px rgba(16, 24, 17, .5); } .is-deck .stack-card figure { height: 100%; aspect-ratio: auto; } .is-deck .stack-card figure img { filter: none; }
+@media (prefers-reduced-motion: reduce) { .is-deck .stack { gap: 18px; } .is-deck .stack-card { position: static; } }

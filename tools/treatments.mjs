@@ -1,0 +1,78 @@
+/* Every word on the treatment pages, in one place.
+   Prices: set `price` to a number in rupees (the clinic's confirmed starting price)
+   and the page shows it. While it is null the page shows no price.
+   After any change run:  node tools/build-pages.mjs */
+export const LIST = [
+  {
+    slug: 'root-canal', price: null, img: 'root-canal', w: 900, h: 1124,
+    en: { name: 'Root canal treatment', short: 'Save an infected tooth', alt: 'Illustration of a tooth with its nerve and root canals showing inside.', cap: 'Illustration: the nerve inside a tooth',
+      lead: 'A root canal removes the infected or inflamed nerve inside a tooth, then cleans and seals the space, so you can keep the tooth instead of losing it.',
+      signs: ['Toothache that throbs or wakes you at night', 'Pain with hot or cold that lingers', 'Pain when you bite', 'A swelling or a pimple on the gum', 'A tooth that has turned dark'],
+      steps: [['Check', 'An examination and an x-ray show whether the nerve is affected.'], ['Numb', 'Local anaesthetic numbs the tooth before anything starts.'], ['Clean', 'The infected nerve is removed and the canals are cleaned.'], ['Seal', 'The canals are filled and the tooth is closed. Many teeth need a crown afterwards.']],
+      after: 'The tooth can feel tender for a few days. Avoid chewing hard food on it until the final filling or crown is in place. Call the clinic if pain or swelling gets worse.',
+      faq: [['Does a root canal hurt?', 'The tooth is numbed with local anaesthetic first. Tell the dentist if you feel anything, and the treatment pauses.'], ['Will I need a crown?', 'Often, yes, especially on back teeth, because a crown protects the tooth from breaking. The dentist tells you before you start.'], ['Can I wait if the pain has stopped?', 'It is best not to. The pain can stop while the infection is still there, so have the tooth checked.']] },
+  },
+  {
+    slug: 'laser-fillings', price: null, img: 'dh-filling', w: 1000, h: 1250,
+    en: { name: 'Laser fillings', short: 'Repair a decayed tooth', alt: 'A dental mirror shows filled back teeth.', cap: 'Photo from the clinic',
+      lead: 'A filling repairs a tooth damaged by decay. The decay is removed and the tooth is rebuilt in tooth-coloured material.',
+      signs: ['A hole or dark spot you can see or feel', 'A sharp twinge with sweet, hot or cold', 'Food catching in the same place', 'An old filling that is cracked, loose or lost'],
+      steps: [['Check', 'The dentist finds how deep the decay goes, with an x-ray if needed.'], ['Remove', 'The decayed part is taken away. The tooth is numbed if needed.'], ['Rebuild', 'Tooth-coloured material is placed in layers, shaped and set.'], ['Polish', 'Your bite is checked and the filling is smoothed.']],
+      after: 'If the tooth was numbed, wait for the feeling to come back before you eat. It may be sensitive to cold for a few days. If your bite feels high, call the clinic to have it adjusted.',
+      faq: [['Will the filling show?', 'The material is matched to your tooth colour, so it blends in.'], ['Can a small cavity wait?', 'It is better not to. Decay grows, and a small filling is simpler than a root canal.'], ['What if the decay is deep?', 'If it has reached the nerve, the tooth may need a root canal. The dentist explains this before starting.']] },
+  },
+  {
+    slug: 'scaling-polishing', price: null, img: 'dh-scaling', w: 1548, h: 1152,
+    en: { name: 'Scaling and polishing', short: 'Clear tartar and stains', alt: 'Lower front teeth with heavy tartar, and the same teeth after cleaning.', cap: 'Before and after, from the clinic',
+      lead: 'Scaling lifts off the hard tartar that brushing cannot shift. Polishing then smooths the teeth and clears surface stains.',
+      signs: ['Gums that bleed when you brush', 'Bad breath that keeps coming back', 'Yellow or brown build-up near the gums', 'Stains from tea, paan or smoking', 'No cleaning in the past year'],
+      steps: [['Check', 'The dentist looks at your gums and where the tartar is.'], ['Scale', 'Tartar is lifted off, above and just below the gum line.'], ['Polish', 'The teeth are smoothed, which also removes surface stains.'], ['Advise', 'You learn where you miss when brushing and when to come back.']],
+      after: 'Your gums may feel tender and your teeth sensitive for a day or two. Keep brushing gently twice a day.',
+      faq: [['Does scaling damage teeth or make gaps?', 'No. It removes tartar, not tooth. If tartar was filling a space, that space can feel new for a while.'], ['How often do I need it?', 'Most people need it every 6 to 12 months. The dentist will suggest how often for you.'], ['Will it whiten my teeth?', 'It clears stains and tartar, so teeth often look cleaner. It does not change their natural colour.']] },
+  },
+  {
+    slug: 'braces', price: null, img: 'dh-braces', w: 1000, h: 1250,
+    en: { name: 'Braces', short: 'Straighten teeth, at any age', alt: 'Fixed braces on upper and lower teeth.', cap: 'Photo from the clinic',
+      lead: 'Braces move crowded, gapped or crooked teeth into line, gently and over months. Adults can have them too.',
+      signs: ['Crowded or overlapping teeth', 'Gaps between teeth', 'Top teeth that stick out', 'Upper and lower teeth that do not meet properly', 'Teeth that are hard to clean because of their position'],
+      steps: [['Consult', 'The dentist checks your teeth and bite and tells you if braces suit you.'], ['Plan', 'You hear how long it should take and what it costs.'], ['Fit', 'Small brackets are fixed to the teeth and joined with a wire.'], ['Adjust', 'Regular visits keep the teeth moving. A retainer then holds the result.']],
+      after: 'Teeth can ache for a few days after fitting and after each adjustment. Brush around every bracket and avoid hard or sticky food, which can break them.',
+      faq: [['Am I too old for braces?', 'Age alone does not rule you out. Healthy gums and teeth matter more.'], ['How long do braces take?', 'It depends on how far the teeth need to move. The dentist gives you an estimate at the consultation.'], ['Do I need a retainer afterwards?', 'Yes. Teeth tend to drift back, and a retainer holds them in place.']] },
+  },
+  {
+    slug: 'dental-implants', price: null, img: 'r-implant', w: 1000, h: 1250,
+    en: { name: 'Dental implants', short: 'Replace a missing tooth', alt: 'A gloved hand holds a model of an implant with a crown on top.', cap: 'Model, for illustration',
+      lead: 'An implant is a small titanium post placed in the jaw where the root was. A crown fixed on top replaces the missing tooth.',
+      signs: ['One or more missing teeth', 'A tooth that cannot be saved', 'You would rather not use the neighbouring teeth to hold a bridge', 'A loose denture that needs support'],
+      steps: [['Check', 'An examination and x-rays show whether there is enough healthy bone and gum.'], ['Place', 'The area is numbed and the post is placed in the jaw.'], ['Heal', 'The bone needs time, often a few months, to hold the post firmly.'], ['Crown', 'A crown matched to your other teeth is fixed on top.']],
+      after: 'Some swelling and soreness is normal in the first days. Follow the instructions you are given. Afterwards, clean the implant like a natural tooth and keep up your check-ups.',
+      faq: [['Can everyone have an implant?', 'No. It depends on your bone, your gums and your general health, and smoking raises the risk of problems. Tell the dentist about any illness or medicine.'], ['Implant or bridge?', 'An implant stands alone. A bridge is held by the teeth beside the gap. The dentist explains which suits you.'], ['How long does it take?', 'Usually several months from start to finish, because the bone has to heal.']] },
+  },
+  {
+    slug: 'crowns-bridges', price: null, img: 'r-crowns', w: 1000, h: 1250,
+    en: { name: 'Crowns and bridges', short: 'Cover a tooth or close a gap', alt: 'A dental model showing teeth, an implant and crowns.', cap: 'Model, for illustration',
+      lead: 'A crown is a cap that covers and protects a weak tooth. A bridge fills a gap by joining a false tooth to the teeth beside it.',
+      signs: ['A broken or badly worn tooth', 'A tooth weakened by a large filling', 'A tooth that has had a root canal', 'A gap from a missing tooth'],
+      steps: [['Check', 'The dentist checks the tooth, and the teeth beside a gap.'], ['Shape', 'The tooth is numbed if needed and shaped to make room.'], ['Copy', 'An impression is taken so the crown or bridge can be made to fit.'], ['Fit', 'Colour and bite are checked, then it is fixed in place.']],
+      after: 'If you have a temporary crown, avoid sticky food on that side. Clean along the gum, and under a bridge, every day.',
+      faq: [['How many visits does it take?', 'Usually at least two: one to shape the tooth and take the impression, and one to fit the crown.'], ['Will it match my teeth?', 'The shade is chosen to match the teeth around it.'], ['How long will it last?', 'Often many years, with good cleaning and check-ups. The tooth under it can still decay, so keep brushing.']] },
+  },
+  {
+    slug: 'extractions', price: null, img: 'dh-dentist', w: 1060, h: 1432,
+    en: { name: 'Tooth extraction', short: 'Including wisdom teeth', alt: 'Dr Abdul Subhan treating a patient.', cap: 'Dr Abdul Subhan at work',
+      lead: 'A tooth is only removed when it is too damaged, infected or stuck to keep. That includes wisdom teeth.',
+      signs: ['A tooth broken or decayed beyond repair', 'A wisdom tooth that keeps causing pain or swelling', 'A very loose tooth', 'A tooth that has to come out to make room for braces'],
+      steps: [['Check', 'An examination, and usually an x-ray, shows whether the tooth can be saved.'], ['Numb', 'Local anaesthetic numbs the area. You feel pressure, not sharp pain.'], ['Remove', 'The tooth is loosened and lifted out.'], ['Protect', 'You bite on gauze to stop the bleeding and leave with aftercare instructions.']],
+      after: 'For 24 hours, do not rinse hard, smoke or use a straw. Then rinse gently with warm salt water. Call the clinic if pain gets worse after a few days, or if you have swelling or fever. If heavy bleeding does not stop with firm pressure, go to the nearest hospital.',
+      faq: [['Do all wisdom teeth need to come out?', 'No. If they are healthy and you can clean them, they can stay.'], ['What should I tell the dentist first?', 'Any illness, allergy or pregnancy, and every medicine you take, especially blood thinners. Do not stop a medicine on your own.'], ['Should I replace the tooth?', 'Often it helps, because the teeth beside a gap can drift. An implant, a bridge or a denture can fill it.']] },
+  },
+  {
+    slug: 'dentures', price: null, img: 'dh-room', w: 1761, h: 1162,
+    en: { name: 'Dentures', short: 'Including complete sets', alt: 'The treatment room at The Dental Hub.', cap: 'The treatment room',
+      lead: 'Dentures replace missing teeth, so you can eat, speak and smile comfortably. The clinic also makes complete sets.',
+      signs: ['Several or all teeth missing', 'Trouble chewing', 'An old denture that is loose, sore or broken'],
+      steps: [['Check', 'The dentist checks your gums, jaw and any teeth you still have.'], ['Measure', 'Impressions are taken and your bite is recorded.'], ['Try', 'You try the set and check how it looks before it is finished.'], ['Fit', 'The denture is fitted, and sore spots are eased at follow-up visits.']],
+      after: 'Expect a few weeks to get used to eating and speaking. Start with soft food. Take the denture out at night, clean it every day and keep it in water.',
+      faq: [['Will it feel natural?', 'It feels bulky at first. Most people adjust over a few weeks.'], ['What if it rubs?', 'Come back and have it eased. Do not file it yourself.'], ['Do I still need check-ups?', 'Yes. Gums change shape over time, so the fit needs checking.']] },
+  },
+];

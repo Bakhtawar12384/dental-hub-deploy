@@ -288,6 +288,8 @@ function init() {
 
   function act(kind) {
     if (kind === 'chatbook') { bubble('me', 'Book a free consultation'); startBooking(); return; }
+    // The refined site keeps questions on their own page
+    if (kind === 'ask' && !document.querySelector('[data-book-form]')) { location.href = '/ask'; return; }
     flow = null;
     close(false);
     const target = document.getElementById('book');

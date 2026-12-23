@@ -528,6 +528,7 @@ export function run(config) {
   const mobileBook = document.querySelector('[data-mobile-book]');
   const progress = document.querySelector('[data-progress]');
   const bookEl = document.getElementById('book');
+  const reelEl = document.getElementById('reel'); // dark from edge to edge
   let lastY = 0;
   function chrome(y, F) {
     const vh = window.innerHeight;
@@ -536,7 +537,8 @@ export function run(config) {
       header.classList.toggle('is-scrolled', y > 40);
       if (down && y > vh * 0.6 && document.body.contains(document.activeElement) && !header.contains(document.activeElement)) header.classList.add('is-hidden');
       if (up || y < vh * 0.6) header.classList.remove('is-hidden');
-      header.classList.toggle('on-dark', !!(F && F.dark));
+      const rr = reelEl && reelEl.getBoundingClientRect();
+      header.classList.toggle('on-dark', !!(F && F.dark) || !!(rr && rr.top < 44 && rr.bottom > 44));
     }
     if (mobileBook) mobileBook.classList.toggle('on', y > vh * 0.8 && bookEl.getBoundingClientRect().top > vh * 0.85);
     if (progress) progress.style.setProperty('--p', (y / Math.max(1, document.documentElement.scrollHeight - vh)).toFixed(4));
@@ -747,8 +749,21 @@ function setupSwipe(sec) {
   }), { threshold: 0.6 });
   cards.forEach((c) => io.observe(c));
 }
+/* Phone treatments: plain page scroll. CSS holds each card while the next one slides over it. */
+function setupDeck(sec) {
+  const row = sec.querySelector('.stack'), cards = [...row.children];
+  sec.classList.add('is-deck');
+  cards.forEach((c) => c.classList.add('is-seen'));
+  // Tabbing to a covered card brings it to the front
+  row.addEventListener('focusin', (e) => {
+    const i = cards.indexOf(e.target.closest('.stack-card'));
+    if (i < 0 || !e.target.matches(':focus-visible')) return;
+    const step = cards[0].offsetHeight + parseFloat(getComputedStyle(row).rowGap);
+    window.scrollTo({ top: row.getBoundingClientRect().top + scrollY + i * step - (parseFloat(getComputedStyle(cards[i]).top) || 80), behavior: 'instant' });
+  });
+}
 function setupStack() {
-  if (document.body.hasAttribute('data-refined') && isMobile()) { document.querySelectorAll('[data-stack]').forEach(setupSwipe); return; }
+  if (document.body.hasAttribute('data-refined') && isMobile()) { document.querySelectorAll('[data-stack]').forEach((s) => (s.id === 'treatments' ? setupDeck : setupSwipe)(s)); return; }
   if (reducedMotion) return;
   document.querySelectorAll('[data-stack]').forEach((sec) => {
     const cards = [...sec.querySelectorAll('.stack-card')];
