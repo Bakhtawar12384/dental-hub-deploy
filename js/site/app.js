@@ -60,43 +60,48 @@ bar.addEventListener('click', (e) => {
   if (navigator.vibrate && !reduced) navigator.vibrate(8);
 });
 
-/* ---- Sheet: a native <dialog>, so focus, Escape and Android's back gesture just work ---- */
-let closing = 0;
-function openSheet() {
-  clearTimeout(closing);
-  status();
-  sheet.style.transform = '';
-  if (!sheet.open) sheet.showModal();
-  requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('up')));
+/* ---- Sheets: native <dialog>s, so focus, Escape and Android's back gesture just work ---- */
+function pullUp(sheet, before = () => {}, after = () => {}) {
+  let closing = 0;
+  const open = () => {
+    clearTimeout(closing); before(); sheet.style.transform = '';
+    if (!sheet.open) sheet.showModal();
+    requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('up')));
+  };
+  const close = () => {
+    if (!sheet.open) return;
+    sheet.classList.remove('up'); sheet.style.transform = '';
+    clearTimeout(closing); closing = setTimeout(() => sheet.close(), reduced ? 0 : 300);
+  };
+  sheet.querySelector('[data-sheet-close]').addEventListener('click', close);
+  sheet.addEventListener('cancel', (e) => { if (e.cancelable) { e.preventDefault(); close(); } });
+  sheet.addEventListener('close', () => { sheet.classList.remove('up'); after(); });
+  sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('a[href^="#"]')) close(); });
+  // Pull down to dismiss, from the top of the sheet
+  const body = sheet.querySelector('.sheet-in');
+  let y0 = null, t0 = 0, dy = 0;
+  body.addEventListener('touchstart', (e) => { y0 = body.scrollTop <= 0 ? e.touches[0].clientY : null; t0 = e.timeStamp; dy = 0; }, { passive: true });
+  body.addEventListener('touchmove', (e) => {
+    if (y0 === null) return;
+    dy = e.touches[0].clientY - y0;
+    if (dy <= 0) { sheet.style.transform = ''; return; }
+    e.preventDefault();
+    sheet.classList.add('drag'); sheet.style.transform = `translateY(${dy}px)`;
+  }, { passive: false });
+  const drop = (e) => {
+    if (y0 === null) return;
+    y0 = null; sheet.classList.remove('drag');
+    if (dy > 110 || (dy > 30 && dy / Math.max(1, e.timeStamp - t0) > 0.5)) close(); else sheet.style.transform = '';
+  };
+  body.addEventListener('touchend', drop); body.addEventListener('touchcancel', drop);
+  return { open, close };
 }
-function closeSheet() {
-  if (!sheet.open) return;
-  sheet.classList.remove('up'); sheet.style.transform = '';
-  clearTimeout(closing); closing = setTimeout(() => sheet.close(), reduced ? 0 : 300);
-}
-$('[data-sheet-open]').addEventListener('click', openSheet);
-$('[data-sheet-close]').addEventListener('click', closeSheet);
-sheet.addEventListener('cancel', (e) => { if (e.cancelable) { e.preventDefault(); closeSheet(); } });
-sheet.addEventListener('close', () => sheet.classList.remove('up'));
-sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('a[href^="#"]')) closeSheet(); });
-
-// Pull down to dismiss, from the top of the sheet
-const body = sheet.querySelector('.sheet-in');
-let y0 = null, t0 = 0, dy = 0;
-body.addEventListener('touchstart', (e) => { y0 = body.scrollTop <= 0 ? e.touches[0].clientY : null; t0 = e.timeStamp; dy = 0; }, { passive: true });
-body.addEventListener('touchmove', (e) => {
-  if (y0 === null) return;
-  dy = e.touches[0].clientY - y0;
-  if (dy <= 0) { sheet.style.transform = ''; return; }
-  e.preventDefault();
-  sheet.classList.add('drag'); sheet.style.transform = `translateY(${dy}px)`;
-}, { passive: false });
-const drop = (e) => {
-  if (y0 === null) return;
-  y0 = null; sheet.classList.remove('drag');
-  if (dy > 110 || (dy > 30 && dy / Math.max(1, e.timeStamp - t0) > 0.5)) closeSheet(); else sheet.style.transform = '';
-};
-body.addEventListener('touchend', drop); body.addEventListener('touchcancel', drop);
+const more = pullUp(sheet, status);
+$('[data-sheet-open]').addEventListener('click', more.open);
+// The Treatments tab lists all of them on the spot; when it closes, the marker returns to where the page is
+const list = pullUp($('[data-sheet-treatments]'), () => light('treatments'), () => light(here));
+$('[data-tab="treatments"]').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); if (navigator.vibrate && !reduced) navigator.vibrate(8); list.open(); });
+addEventListener('pageshow', (e) => { if (e.persisted) list.close(); });
 
 /* ---- Open or closed, in clinic time (Mon to Sat, 9 to 7) ---- */
 function status() {
@@ -138,7 +143,7 @@ if (window.visualViewport) {
 const theme = $('meta[name="theme-color"]'), base = theme.content;
 const paint = () => { const c = !phone.matches ? base : header.classList.contains('on-dark') ? '#1D281D' : '#FBFCFA'; if (theme.content !== c) theme.content = c; };
 new MutationObserver(paint).observe(header, { attributes: true, attributeFilter: ['class'] });
-phone.addEventListener('change', () => { paint(); closeSheet(); }); paint();
+phone.addEventListener('change', () => { paint(); more.close(); list.close(); }); paint();
 
 /* ---- Add to home screen ---- */
 const row = $('[data-install]'), how = $('[data-install-how]');

@@ -1,0 +1,52 @@
+<!doctype html><meta charset="utf-8"><title>Treatment film renderer</title><body style="margin:0;background:#151D16"><canvas id="c"></canvas>
+<script type="module">
+import * as S from './shaders.js';
+import { film as braces } from './braces.js';
+import { film as others } from './treatments.js';
+const film = (n, t) => (n.includes('.') ? others(...n.split('.'), t) : braces(n, t));
+const cv = document.getElementById('c'), gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false, powerPreference: 'high-performance' });
+gl.getExtension('EXT_color_buffer_float'); gl.getExtension('OES_texture_float_linear'); gl.getExtension('EXT_float_blend');
+window.gpu = (() => { const e = gl.getExtension('WEBGL_debug_renderer_info'); return e && gl.getParameter(e.UNMASKED_RENDERER_WEBGL); })();
+const prog = (fs) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, S.quad], [gl.FRAGMENT_SHADER, fs]]) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}; p.u = (n) => (n in u ? u[n] : (u[n] = gl.getUniformLocation(p, n))); return p; };
+gl.bindVertexArray(gl.createVertexArray());
+const tex3 = (f, a, b, c, lin) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_3D, t); gl.texStorage3D(gl.TEXTURE_3D, 1, f, a, b, c); const q = lin ? gl.LINEAR : gl.NEAREST; gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, q); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, q); for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R]) gl.texParameteri(gl.TEXTURE_3D, w, gl.CLAMP_TO_EDGE); return t; };
+const tex2 = (w, h, f = gl.RGBA32F) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, f, w, h); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); return t; };
+const bind = (p, n, u, t, k = gl.TEXTURE_2D) => { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(k, t); gl.uniform1i(p.u(n), u); };
+const pK = prog(S.bakeKinds), pB = prog(S.bakeScene), pT = prog(S.trace), pS = prog(S.show2), pG = prog(S.guide), pP = prog(S.prep), pD = prog(S.smooth_);
+const fb = gl.createFramebuffer(), NK = S.KINDS.length;
+const K = tex3(gl.R32F, 72 * NK, 176, 72, true); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, 72 * NK, 176); gl.useProgram(pK);
+for (let z = 0; z < 72; z++) { gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, K, 0, z); gl.uniform1f(pK.u('uL'), z); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+const wire = tex2(512, 1); let vol = null, acc = null;
+const setScene = (p, s) => { gl.uniform4fv(p.u('uT'), s.T); gl.uniform4fv(p.u('uB'), s.B); gl.uniform1i(p.u('uNT'), s.n); gl.uniform3fv(p.u('uLo'), s.lo); gl.uniform3fv(p.u('uHi'), s.hi); gl.uniform3fv(p.u('uN'), s.vox); gl.uniform1i(p.u('uNW'), s.nw); gl.uniform1i(p.u('uMode'), s.mode); gl.uniform4fv(p.u('uOld'), s.old || new Float32Array(12)); gl.uniform4fv(p.u('uC'), s.C || WHOLE); gl.uniform4fv(p.u('uX'), s.X || NOX); gl.uniform4fv(p.u('uP'), s.P || new Float32Array(216)); gl.uniform1i(p.u('uNP'), s.np || 0); };
+var WHOLE = new Float32Array(168).map((_, i) => (i % 4 === 2 ? 99 : 0)); var NOX = new Float32Array(32); NOX[5] = -99;
+const bake = (s) => {
+  const key = s.vox.join(); if (!vol || vol.key !== key) { if (vol) vol.t.forEach((t) => gl.deleteTexture(t)); vol = { key, t: [tex3(gl.RGBA16F, ...s.vox, true), tex3(gl.RGBA8UI, ...s.vox, false), tex3(gl.RGBA16F, ...s.vox, true)] }; }
+  gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, wire); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 512, 1, gl.RGBA, gl.FLOAT, s.wire);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, s.vox[0], s.vox[1]); gl.useProgram(pB); setScene(pB, s); bind(pB, 'uK', 0, K, gl.TEXTURE_3D); bind(pB, 'uWire', 1, wire);
+  for (let z = 0; z < s.vox[2]; z++) { vol.t.forEach((t, i) => gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, t, 0, z)); gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1, gl.COLOR_ATTACHMENT2]); gl.uniform1f(pB.u('uL'), z); gl.drawArrays(gl.TRIANGLES, 0, 3); if (z % 24 === 0) gl.finish(); }
+  [1, 2].forEach((i) => gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, null, 0, 0)); gl.drawBuffers([gl.COLOR_ATTACHMENT0]);
+};
+const rest = () => new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); });
+window.render = async (name, t, size = 512, spp = 128) => {
+  const s = film(name, t), t0 = performance.now(); bake(s); gl.finish(); const tb = performance.now() - t0;
+  if (!acc || acc.size !== size) { if (acc) acc.t.forEach((x) => gl.deleteTexture(x)); acc = { size, t: [0, 1, 2, 3, 4, 5].map(() => tex2(size, size)), raw: tex2(size, size) }; cv.width = cv.height = size; }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, acc.t[0], 0); gl.clearBufferfv(gl.COLOR, 0, [0, 0, 0, 0]); gl.viewport(0, 0, size, size);
+  const view = (pT) => { gl.useProgram(pT); setScene(pT, s); bind(pT, 'uG', 0, vol.t[0], gl.TEXTURE_3D); bind(pT, 'uI', 1, vol.t[1], gl.TEXTURE_3D); bind(pT, 'uH', 2, vol.t[2], gl.TEXTURE_3D); bind(pT, 'uWire', 3, wire);
+  gl.uniform3fv(pT.u('uEye'), s.eye); gl.uniform3fv(pT.u('uAt'), s.at); gl.uniform1f(pT.u('uFov'), s.fov * Math.PI / 180); gl.uniform1f(pT.u('uLens'), s.lens || 0); gl.uniform1f(pT.u('uFocus'), s.focus || 50); gl.uniform2f(pT.u('uRes'), size, size); gl.uniform3fv(pT.u('uElastic'), s.elastic || [.05, .42, .34]); gl.uniform1f(pT.u('uClean'), s.clean || 0); };
+  view(pT);
+  for (let i = 0; i < spp; i++) { bind(pT, 'uPrev', 4, acc.t[i & 1]); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, acc.t[1 - (i & 1)], 0); gl.uniform1i(pT.u('uS'), i); gl.drawArrays(gl.TRIANGLES, 0, 3); if (i % 4 === 3) { gl.finish(); await rest(); } }
+  const A = acc.t, to = (...x) => { x.forEach((t, k) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + k, gl.TEXTURE_2D, t, 0)); gl.drawBuffers(x.map((_, k) => gl.COLOR_ATTACHMENT0 + k)); };
+  // the noise-free guide: which way each spot faces, what it is, how far
+  const N = 16; to(A[2], A[3]); gl.clearBufferfv(gl.COLOR, 0, [0, 0, 0, 0]); gl.clearBufferfv(gl.COLOR, 1, [0, 0, 0, 0]); view(pG);
+  for (let i = 0; i < N; i++) { const a = i & 1; bind(pG, 'uPrev', 4, A[a ? 4 : 2]); bind(pG, 'uPrevB', 5, A[a ? 5 : 3]); to(A[a ? 2 : 4], A[a ? 3 : 5]); gl.uniform1i(pG.u('uS'), i); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, null, 0); const src = spp & 1; let cur = 1 - src;
+  to(A[cur]); gl.useProgram(pP); bind(pP, 'uPrev', 4, A[src]); gl.uniform1f(pP.u('uN1'), spp); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  to(acc.raw); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.useProgram(pD); bind(pD, 'uRaw', 7, acc.raw); bind(pD, 'uA', 5, A[2]); bind(pD, 'uC', 6, A[3]); gl.uniform2f(pD.u('uRes'), size, size); gl.uniform1f(pD.u('uGN'), N);
+  for (let k = 0; k < 4; k++) { gl.uniform1f(pD.u('uKeep'), k === 3 ? .22 : 0); to(A[1 - cur]); bind(pD, 'uPrev', 4, A[cur]); gl.uniform1i(pD.u('uStep'), 1 << k); gl.uniform1f(pD.u('uSig'), (window.sig || .055) * Math.pow(.7, k)); gl.drawArrays(gl.TRIANGLES, 0, 3); cur = 1 - cur; }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, size, size); gl.useProgram(pS); bind(pS, 'uPrev', 4, A[cur]); gl.uniform1f(pS.u('uExp'), s.exp || 1); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish();
+  window.took = [Math.round(tb), Math.round(performance.now() - t0)]; return cv.toDataURL('image/png');
+};
+cv.addEventListener('webglcontextlost', () => console.error('context lost'));
+window.ok = 1;
+</script>

@@ -91,11 +91,6 @@ const { fineArch } = await import(URL.createObjectURL(new Blob([src], { type: 't
 const M = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: .34, clearcoat: .45, clearcoatRoughness: .2, ...o }), gumC = '#CF8781';
 const only = (g, keep) => { g.children.forEach((c, i) => { c.visible = keep(i, c); }); return g; };
 const both = (tm, gm) => { const g = new THREE.Group(); g.add(fineArch(true, tm, gm), fineArch(false, tm, gm)); return g; };
-scenes.smile = () => {
-  const layers = {}, arch = (up) => fineArch(up, M('#F6F2EA'), M(gumC));
-  for (const up of [1, 0]) { for (let i = 3; i < 11; i++) layers[(up ? 'u' : 'l') + (i - 3)] = only(arch(!!up), (k) => k === i); layers[up ? 'gumu' : 'guml'] = only(arch(!!up), (k) => k >= 14); layers[up ? 'sideu' : 'sidel'] = only(arch(!!up), (k) => k < 3 || (k >= 11 && k < 14)); }
-  return { cam: [2, 1.5, 0], turn: [0, 0, 0], layers };
-};
 scenes.clean = () => {
   const dirty = (amt, stain) => {
     const g = fineArch(false, M('#ffffff', { vertexColors: true }), M(amt ? '#C4524E' : stain ? '#CB716C' : gumC));

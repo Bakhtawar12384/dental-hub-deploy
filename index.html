@@ -22,8 +22,9 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/site/core.css?v=20261218a">
   <link rel="stylesheet" href="css/site/green.css?v=20261218a">
-  <link rel="stylesheet" href="css/site/refine.css?v=20261223zt">
-  <link rel="stylesheet" href="css/site/app.css?v=20261223i" media="(max-width: 820px)">
+  <link rel="stylesheet" href="css/site/refine.css?v=20261223zu">
+  <link rel="stylesheet" href="css/site/menu.css?v=1">
+  <link rel="stylesheet" href="css/site/app.css?v=20261223j" media="(max-width: 820px)">
   <!-- First frame: only the splash and hero are laid out; the rest joins right after it (and before any script measures the page) -->
   <style>.boot main > :not(#top), .boot .footer { display: none; }</style>
   <script>document.documentElement.classList.add('js', 'boot'); requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('boot')));</script>
@@ -107,12 +108,11 @@
       </a>
     </div>
     <nav class="nav" aria-label="Primary">
-      <div class="svc" data-svc><button type="button" class="nav-l" aria-expanded="false" aria-controls="svc-panel" data-nav-for="treatments">Treatments<svg class="smile" viewBox="0 0 40 9" aria-hidden="true"><path d="M2 2Q20 12 38 2"/></svg></button>
-        <div class="svc-panel" id="svc-panel" hidden>
-          <ul><li><a href="#treatments" data-tx="0"><b>Laser fillings</b><span>Repair a decayed tooth</span></a></li><li><a href="#treatments" data-tx="1"><b>Root canal treatment</b><span>Save an infected tooth</span></a></li><li><a href="#treatments" data-tx="2"><b>Scaling &amp; polishing</b><span>Clear tartar and stains</span></a></li><li><a href="#treatments" data-tx="3"><b>Braces</b><span>Straighten teeth, at any age</span></a></li><li><a href="#treatments" data-tx="4"><b>Crowns, bridges, implants &amp; dentures</b><span>Cover or replace a tooth</span></a></li></ul>
-          <div class="svc-side"><img src="assets/images/r-crowns.webp" alt="" loading="lazy" decoding="async"><p><b>Not sure what you need?</b> The first consultation is free.</p><a class="svc-book" href="#book">Book a free consultation</a></div>
-        </div>
-      </div>
+      <!-- treatments menu --><div class="tm-box" data-tm><button type="button" class="tm-btn nav-l" aria-expanded="false" aria-controls="tm" data-nav-for="treatments">Treatments<i class="tm-chev" aria-hidden="true"></i></button>
+        <div class="tm" id="tm">
+          <ul><li><a href="/treatments/root-canal"><img src="/assets/images/menu/root-canal-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Root canal treatment</b><span>Save an infected tooth</span></span></a></li><li><a href="/treatments/laser-fillings"><img src="/assets/images/menu/laser-fillings-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Laser fillings</b><span>Repair a decayed tooth</span></span></a></li><li><a href="/treatments/scaling-polishing"><img src="/assets/images/menu/scaling-polishing-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Scaling and polishing</b><span>Clear tartar and stains</span></span></a></li><li><a href="/treatments/braces"><img src="/assets/images/menu/braces-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Braces</b><span>Straighten teeth, at any age</span></span></a></li><li><a href="/treatments/dental-implants"><img src="/assets/images/menu/dental-implants-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Dental implants</b><span>Replace a missing tooth</span></span></a></li><li><a href="/treatments/crowns-bridges"><img src="/assets/images/menu/crowns-bridges-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Crowns and bridges</b><span>Cover a tooth or close a gap</span></span></a></li><li><a href="/treatments/extractions"><img src="/assets/images/menu/extractions-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Tooth extraction</b><span>Including wisdom teeth</span></span></a></li><li><a href="/treatments/dentures"><img src="/assets/images/menu/dentures-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Dentures</b><span>Including complete sets</span></span></a></li></ul>
+          <div class="tm-foot"><p>Not sure what you need? The first consultation is free.</p><a href="/#book">Book a visit</a></div>
+        </div></div><!-- /treatments menu -->
       <a class="nav-l" href="#people" data-nav-for="people">The dentist<svg class="smile" viewBox="0 0 40 9" aria-hidden="true"><path d="M2 2Q20 12 38 2"/></svg></a>
       <a class="nav-l" href="#studio" data-nav-for="studio">Results<svg class="smile" viewBox="0 0 40 9" aria-hidden="true"><path d="M2 2Q20 12 38 2"/></svg></a>
       <a class="nav-l" href="#visit" data-nav-for="visit">First visit<svg class="smile" viewBox="0 0 40 9" aria-hidden="true"><path d="M2 2Q20 12 38 2"/></svg></a>
@@ -444,11 +444,19 @@
     <svg class="tab-bg" aria-hidden="true"><defs><linearGradient id="tab-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8DB074"/><stop offset="1" stop-color="#24502F"/></linearGradient></defs><path/></svg>
     <i class="tab-ball" aria-hidden="true"></i>
     <a href="#top" data-tab="home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M10.700 3.900 4.900 8.300A2.300 2.300 0 0 0 4 10.100v7.400A2.500 2.500 0 0 0 6.500 20h11a2.500 2.500 0 0 0 2.500-2.500v-7.400a2.300 2.300 0 0 0-.9-1.800l-5.800-4.400a2.200 2.200 0 0 0-2.600 0Z"/><path class="d" d="M9 14.300q3 2.600 6 0"/></svg><span>Home</span></a>
-    <a href="#treatments" data-tab="treatments"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M7.600 3.500C4.700 3.500 3.200 5.900 3.700 8.900c.3 1.900 1.200 2.900 1.500 5 .4 2.600.6 6.600 2.500 6.600 2.100 0 1.600-5.700 4.300-5.700s2.200 5.700 4.300 5.700c1.900 0 2.100-4 2.500-6.600.3-2.100 1.200-3.100 1.500-5 .5-3-1-5.400-3.900-5.400-1.900 0-2.800 1-4.400 1s-2.500-1-4.400-1Z"/></svg><span>Treatments</span></a>
+    <a href="#treatments" data-tab="treatments" role="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M7.600 3.500C4.700 3.500 3.200 5.900 3.700 8.900c.3 1.900 1.200 2.900 1.500 5 .4 2.600.6 6.600 2.500 6.600 2.100 0 1.600-5.700 4.300-5.700s2.200 5.700 4.300 5.700c1.900 0 2.100-4 2.500-6.600.3-2.100 1.200-3.100 1.500-5 .5-3-1-5.400-3.900-5.400-1.900 0-2.800 1-4.400 1s-2.500-1-4.400-1Z"/></svg><span>Treatments</span></a>
     <a href="#book" data-tab="book" class="tab-book"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M6.500 5h11A2.500 2.500 0 0 1 20 7.500v10a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 17.500v-10A2.500 2.500 0 0 1 6.500 5ZM8.500 3v3.500M15.500 3v3.500"/><path class="d" d="M12 10v5.500M9.250 12.750h5.500"/></svg><span>Book</span></a>
     <button type="button" data-tab="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M6.500 4h11A2.500 2.500 0 0 1 20 6.500v7a2.500 2.500 0 0 1-2.500 2.500H11l-4.500 4v-4A2.500 2.500 0 0 1 4 13.500v-7A2.500 2.500 0 0 1 6.500 4Z"/><path class="d" d="M8.500 10h.01M12 10h.01M15.500 10h.01"/></svg><span>Chat</span></button>
     <button type="button" data-tab="more" data-sheet-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M6 4.500h2.500A1.500 1.500 0 0 1 10 6v2.500A1.500 1.500 0 0 1 8.500 10H6a1.500 1.500 0 0 1-1.500-1.500V6A1.500 1.500 0 0 1 6 4.500ZM15.500 4.500H18A1.500 1.500 0 0 1 19.500 6v2.500A1.500 1.500 0 0 1 18 10h-2.500A1.500 1.500 0 0 1 14 8.500V6a1.500 1.500 0 0 1 1.500-1.500ZM6 14h2.500a1.500 1.500 0 0 1 1.500 1.500V18a1.500 1.500 0 0 1-1.500 1.500H6A1.500 1.500 0 0 1 4.500 18v-2.500A1.500 1.500 0 0 1 6 14ZM15.500 14H18a1.500 1.500 0 0 1 1.500 1.500V18a1.500 1.500 0 0 1-1.500 1.500h-2.500A1.500 1.500 0 0 1 14 18v-2.500a1.500 1.500 0 0 1 1.500-1.500Z"/></svg><span>More</span></button>
   </nav>
+  <!-- treatments sheet --><dialog class="sheet" data-sheet-treatments aria-labelledby="sheet-tx-title">
+    <div class="sheet-in" data-lenis-prevent>
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="sheet-head"><h2 id="sheet-tx-title">Treatments</h2><button type="button" class="sheet-x" data-sheet-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <ul class="sheet-list sheet-tx"><li><a href="/treatments/root-canal"><img src="/assets/images/menu/root-canal-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Root canal treatment</b><small>Save an infected tooth</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></li><li><a href="/treatments/laser-fillings"><img src="/assets/images/menu/laser-fillings-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Laser fillings</b><small>Repair a decayed tooth</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></li><li><a href="/treatments/scaling-polishing"><img src="/assets/images/menu/scaling-polishing-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Scaling and polishing</b><small>Clear tartar and stains</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></li><li><a href="/treatments/braces"><img src="/assets/images/menu/braces-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Braces</b><small>Straighten teeth, at any age</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></li><li><a href="/treatments/dental-implants"><img src="/assets/images/menu/dental-implants-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Dental implants</b><small>Replace a missing tooth</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></li><li><a href="/treatments/crowns-bridges"><img src="/assets/images/menu/crowns-bridges-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Crowns and bridges</b><small>Cover a tooth or close a gap</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></li><li><a href="/treatments/extractions"><img src="/assets/images/menu/extractions-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Tooth extraction</b><small>Including wisdom teeth</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></li><li><a href="/treatments/dentures"><img src="/assets/images/menu/dentures-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>Dentures</b><small>Including complete sets</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></li></ul>
+      <a class="sheet-book" href="#book">Book a free consultation</a>
+    </div>
+  </dialog><!-- /treatments sheet -->
   <dialog class="sheet" data-sheet aria-labelledby="sheet-title">
     <div class="sheet-in" data-lenis-prevent>
       <div class="sheet-grab" aria-hidden="true"></div>
@@ -468,6 +476,7 @@
   </dialog>
 
   <noscript><style>.ln > span, .reveal { transform: none !important; opacity: 1 !important; }</style></noscript>
+  <script src="js/site/menu.js?v=1" defer></script>
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="js/vendor/lenis.min.js" defer></script>
@@ -482,15 +491,8 @@
       document.addEventListener('click', (e) => { if (e.target.closest('a[href="#book"]')) load(); }, true);
       if (location.hash === '#book') load();
     })();
-    // Top bar: treatments panel, and a smile under the section you are in
+    // Top bar: a smile under the section you are in
     (() => {
-      const box = document.querySelector('[data-svc]'), btn = box.querySelector('button'), panel = box.querySelector('.svc-panel');
-      const set = (on) => { panel.hidden = !on; btn.setAttribute('aria-expanded', on); };
-      btn.addEventListener('click', () => set(panel.hidden));
-      document.addEventListener('click', (e) => { if (!box.contains(e.target)) set(false); });
-      panel.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); }, true);
-      box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); } });
-      box.addEventListener('focusout', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) set(false); });
       const links = [...document.querySelectorAll('[data-nav-for]')];
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((l) => l.toggleAttribute('data-on', l.dataset.navFor === e.target.id)); }), { rootMargin: '-50% 0px -49% 0px' });
       document.querySelectorAll('main section[id]').forEach((x) => io.observe(x));
@@ -506,6 +508,6 @@
     document.querySelectorAll('[data-tx]').forEach((a) => a.addEventListener('click', (e) => { const b = document.querySelector('[data-stack-go="' + a.dataset.tx + '"]'); if (b && document.querySelector('#treatments.is-stack')) { e.preventDefault(); e.stopImmediatePropagation(); b.click(); } }));
   </script>
   <script type="module" src="js/site/chat.js?v=20261223b"></script>
-  <script type="module" src="js/site/app.js?v=20261223c"></script>
+  <script type="module" src="js/site/app.js?v=20261223d"></script>
 </body>
 </html>

@@ -4,8 +4,22 @@
 import fs from 'fs';
 import { LIST } from './treatments.mjs';
 import { SCENES } from './scenes.mjs';
-const SITE = '', LIVE = false, V = '20261223n';
+const SITE = '', LIVE = false, V = '20261223u';
 
+// the treatments menu: written here once, for the pages below and for index.html (between its two markers)
+const menu = (cls, attrs = '', here = '') => `<div class="tm-box" data-tm><button type="button" class="tm-btn${cls}" aria-expanded="false" aria-controls="tm"${attrs}>Treatments<i class="tm-chev" aria-hidden="true"></i></button>
+        <div class="tm" id="tm">
+          <ul>${LIST.map((x) => `<li><a href="/treatments/${x.slug}"${x.slug === here ? ' aria-current="page"' : ''}><img src="/assets/images/menu/${x.slug}-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>${x.en.name}</b><span>${x.en.short}</span></span></a></li>`).join('')}</ul>
+          <div class="tm-foot"><p>Not sure what you need? The first consultation is free.</p><a href="/#book">Book a visit</a></div>
+        </div></div>`;
+const sheet = () => `<dialog class="sheet" data-sheet-treatments aria-labelledby="sheet-tx-title">
+    <div class="sheet-in" data-lenis-prevent>
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="sheet-head"><h2 id="sheet-tx-title">Treatments</h2><button type="button" class="sheet-x" data-sheet-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <ul class="sheet-list sheet-tx">${LIST.map((x) => `<li><a href="/treatments/${x.slug}"><img src="/assets/images/menu/${x.slug}-1.webp" alt="" width="144" height="144" loading="lazy" decoding="async"><span><b>${x.en.name}</b><small>${x.en.short}</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></li>`).join('')}</ul>
+      <a class="sheet-book" href="#book">Book a free consultation</a>
+    </div>
+  </dialog>`;
 const logo = /<svg class="wm-smile".*?<\/svg>/s.exec(fs.readFileSync('index.html', 'utf8'))[0];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const PHONE = '<bdi dir="ltr">0348 9737489</bdi>', TEL = 'tel:+923489737489', MAP = 'https://www.google.com/maps?cid=15560541739093203290';
@@ -39,6 +53,7 @@ function shell(l, path, { title, desc, body, ld = [], end = true, cls = '', foot
   <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site/pages.css?v=${V}">
+  <link rel="stylesheet" href="/css/site/menu.css?v=1">
 ${ld.map((x) => `  <script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body${cls ? ` class="${cls}"` : ''}>
@@ -47,7 +62,7 @@ ${ld.map((x) => `  <script type="application/ld+json">${JSON.stringify(x).replac
   <header class="top">
     <a class="id" href="/">${logo.replace('<svg', '<svg aria-hidden="true"')}<span><b>${t.site}</b><em>${t.by}</em></span></a>
     <nav aria-label="${t.home}">
-      <a class="wide" href="${t.base}/treatments/">${t.all}</a>
+      ${menu('', '', path.split('/').pop())}
       <a class="btn small wide" href="/#book">Book a visit</a>
     </nav>
   </header>
@@ -62,6 +77,7 @@ ${end ? `    <section class="end">
   </main>
   ${end ? `<footer><p>${t.note}</p></footer>` : ''}
   <nav class="bar" aria-label="${t.bookShort}"><a href="${TEL}">${t.call}</a><a href="https://wa.me/923489737489" target="_blank" rel="noopener">${t.wa}</a><a class="fill" href="/#book">${t.bookShort}</a></nav>${foot}
+  <script src="/js/site/menu.js?v=1" defer></script>
 </body>
 </html>
 `;
@@ -79,13 +95,14 @@ SCENES['root-canal'] = { lead: 'Take out the infection. Keep the tooth.', label:
   end: ['You keep <b>your own tooth.</b>', [['The first few days', 'The tooth can feel tender. That’s normal.'], ['Until the final filling or crown', 'Avoid chewing hard food on that tooth.'], ['If pain or swelling gets worse', 'Don’t wait. CALL.']]] };
 function treatment(x) {
   const l = 'en', t = T.en, c = x.en, s = SCENES[x.slug], call = (p) => p.replace('CALL', `<a href="${TEL}">call ${PHONE}</a>`).replace(/([.] )<a([^>]*)>call/, '$1<a$2>Call');
-  const beat = ([k, h, p, cap, sore], i) => `<div class="rc-beat" data-beat="${k}" data-cap="${cap}"${sore ? ' data-sore' : ''}><h${i ? 3 : 2}>${h}</h${i ? 3 : 2}>${p ? `<p>${p}</p>` : `<ul>${c.signs.map((q) => `<li>${q}</li>`).join('')}</ul>`}</div>`;
+  const beat = ([k, h, p, cap, sore], i) => `<div class="rc-beat" data-beat="${k}" ${s.film ? `data-caps="${esc(JSON.stringify(Array.isArray(cap) ? cap : [[0, cap]]))}"` : `data-cap="${cap}"`}${sore ? ' data-sore' : ''}>${s.film ? '<div class="rc-say">' : ''}<h${i ? 3 : 2}>${h}</h${i ? 3 : 2}>${p ? `<p>${p}</p>` : `<ul>${c.signs.map((q) => `<li>${q}</li>`).join('')}</ul>`}${s.film ? '</div>' : ''}</div>`;
+  const film = s.film && `<div class="rc-film" data-film="${esc(JSON.stringify(s.film))}"><img src="${s.film.base}first.webp" alt="" width="800" height="800" fetchpriority="high">${s.tags.map(([k, w, at]) => `<span class="rc-tag" data-on="${k}" style="${at}">${w}</span>`).join('')}<button type="button" class="rc-again"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.5 10a8 8 0 1 1-.4 5"/></svg>Play again</button></div>`;
   return shell(l, `/treatments/${x.slug}`, { title: t.title(c.name), desc: c.lead, cls: 'scene',
-    foot: `\n  <script>document.documentElement.classList.add('js');</script>\n  <script type="module" src="/js/site/tooth-scene.js?v=${V}"></script>`,
+    foot: `\n  <script>document.documentElement.classList.add('js');</script>\n  <script type="module" src="/js/site/${s.film ? 'film' : 'tooth-scene'}.js?v=${V}"></script>`,
     ld: [{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: l, mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, ...crumbs(l, [[t.home, '/'], [t.all, '/treatments/'], [c.name, `/treatments/${x.slug}`]])],
-    body: `    <section class="rc" data-scene>
+    body: `    <section class="rc${s.film ? ' film' : ''}" data-scene>
       <div class="rc-stage" role="img" aria-label="Illustration of ${s.label}">
-        <div class="rc-tooth${s.tall ? '' : ' sc'}">${s.art}</div>
+        ${film || `<div class="rc-tooth${s.tall ? '' : ' sc'}">${s.art}</div>`}
         <p class="rc-cap" aria-hidden="true"></p>
       </div>
       <div class="rc-text">
@@ -125,6 +142,7 @@ const ask = () => shell('en', '/ask', { title: 'Ask a question · The Dental Hub
       <script src="https://links.growthgenie.pro/js/form_embed.js" async></script>
     </section>` });
 
+fs.writeFileSync('index.html', fs.readFileSync('index.html', 'utf8').replace(/(<!-- treatments menu -->).*?(<!-- \/treatments menu -->)/s, (_, a, b) => a + menu(' nav-l', ' data-nav-for="treatments"') + b).replace(/(<!-- treatments sheet -->).*?(<!-- \/treatments sheet -->)/s, (_, a, b) => a + sheet() + b));
 let n = 0; const put = (f, s) => { fs.mkdirSync(f.replace(/\/[^/]+$/, ''), { recursive: true }); fs.writeFileSync(f, s); n++; };
 fs.writeFileSync('ask.html', ask()); n++;
 put('treatments/index.html', hub('en'));

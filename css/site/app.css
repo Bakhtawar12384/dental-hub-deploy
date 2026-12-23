@@ -45,6 +45,8 @@ body.menu-open .tabs { display: none; }
 .sheet-list a:active, .sheet-list button:active { background: #E0E7DA; } .sheet-list li + li { box-shadow: inset 0 1px 0 rgba(24, 32, 25, .1); } .sheet-list li:has(button[hidden]) { display: none; }
 .sheet-list span { flex: 1; display: grid; gap: 2px; } .sheet-list b { font-size: 17px; font-weight: 550; letter-spacing: -.015em; } .sheet-list small { font-size: 14px; color: #46523F; } .sheet-list img { border-radius: 9px; } .sheet-list .g-logo { width: 30px; height: 30px; margin: 0 2px; stroke: none; }
 .sheet .chev { width: 9px; height: 15px; opacity: .4; stroke-width: 2; } .sheet-how { margin: 0; padding: 0 16px 14px; font-size: 15px; line-height: 1.4; }
+.sheet-tx a { min-height: 62px; padding: 7px 14px 7px 9px; } .sheet-tx img { width: 48px; height: 48px; border-radius: 11px; background: #151D16; } .sheet-list.sheet-tx { margin-top: 0; }
+.sheet-book { display: grid; place-items: center; min-height: 54px; margin-top: 14px; border-radius: 27px; background: #263325; color: #F2F4EF; font-size: 17px; font-weight: 560; text-decoration: none; }
 .sheet-foot { margin: 16px 4px 0; font-size: 14px; line-height: 1.5; color: #46523F; text-align: center; }
 .sheet :focus-visible { outline: 2px solid #263325; outline-offset: -3px; }
 

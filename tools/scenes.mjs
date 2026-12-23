@@ -8,15 +8,6 @@ const L = (id, style = '', first) => { const [l, t, w, h, W, H] = BOX[id]; retur
 const group = (style, ...x) => `<div class="sc-g" style="${style}">${x.join('')}</div>`, soft = (...x) => `<div class="sc-g sc-soft">${x.join('')}</div>`, faded = (cls, ...x) => soft(...x).replace('sc-soft', 'sc-soft ' + cls);
 const LINE = '<i class="rc-line"></i>', PAIN = (style) => `<i class="rc-pain" style="${style}"></i>`;
 
-/* Braces: where each tooth starts (sideways %, down %, turn) before it moves into line */
-const BENT = { u0: [1.2, 1.6, 7], u1: [-1, -1.6, -9], u2: [1.9, 1.7, 12], u3: [-1.3, 0, -7], u4: [1.7, 1.3, 9], u5: [-1.7, -1.4, -13], u6: [1.2, 1.5, 8], u7: [-1, -1, -6], l0: [1, -1, -7], l1: [-1.2, 1.2, 9], l2: [1.6, -1.6, -11], l3: [-1.5, .8, 8], l4: [1.4, -1.2, -9], l5: [-1.5, 1, 12], l6: [1, -1.3, -7], l7: [-1, .6, 6] };
-const braces = () => {
-  const tooth = (k) => { const [l, t, w, h] = BOX['smile-' + k], [x, y, r] = BENT[k], u = k[0] === 'u'; const cx = l + w / 2, cy = t + h * (u ? .56 : .44), i = +k[1], z = [2, 4, 3, 6, 5, 3, 4, 2][i];
-    return { pt: [cx, cy, x, y], html: `<div class="sc-g" style="z-index:${z};transform-origin:${cx}% ${cy}%;transform:translate(calc((1 - var(--move, 0)) * ${x}%),calc((1 - var(--move, 0)) * ${y}%)) rotate(calc((1 - var(--move, 0)) * ${r}deg))">${L('smile-' + k, '', 1)}<b class="sc-bracket" style="left:${cx}%;top:${cy}%;--sx:${Math.min(1, w / 11).toFixed(2)};--d:${(i / 16).toFixed(2)}"></b></div>` }; };
-  const row = (a) => [...Array(8).keys()].map((i) => tooth(a + i)), up = row('u'), lo = row('l');
-  const wires = `<svg class="sc-wire" viewBox="0 0 100 100" data-wire='${JSON.stringify([up, lo].map((r) => r.map((t) => t.pt.map((n) => +n.toFixed(2)))))}'><path pathLength="1"/><path pathLength="1"/></svg>`;
-  return soft(L('smile-sideu', '', 1), L('smile-sidel', '', 1), ...up.map((t) => t.html), ...lo.map((t) => t.html), `<div class="sc-g" style="z-index:7">${L('smile-gumu', '', 1)}${L('smile-guml', '', 1)}</div>`, wires);
-};
 const drop = (b, a, z, far, id) => L(id, `opacity:${v(b, a, a + (z - a) * .35)};transform:translateY(calc((1 - ${v(b, a, z)}) * ${far}%))`);
 
 export const SCENES = {
@@ -33,8 +24,11 @@ export const SCENES = {
     beats: [['pain', 'You may notice this.', null, 'Tartar and sore gums'], ['check', 'We look along the gums.', 'That’s where tartar builds up first, and where brushing misses.', 'Tartar at the gum line'], ['clean', 'The tartar lifts off.', 'It’s cleared above the gum line and just below it.', 'Tartar removed'], ['polish', 'Stains are polished away.', 'The teeth are smoothed, which clears marks from tea, paan and smoking.', 'Teeth polished'], ['advise', 'You learn how to keep it.', 'The dentist shows you the spots you miss and says when to come back.', 'Clean teeth, calmer gums']],
     end: ['Clean teeth. <b>Healthier gums.</b>', [['The first day or two', 'Gums can feel tender and teeth sensitive.'], ['Every day', 'Keep brushing gently, twice a day.'], ['Next visit', 'Most people need a cleaning every 6 to 12 months.']]], photo: 1 },
 
-  braces: { lead: 'Crooked teeth, moved gently into line.', label: 'crooked teeth getting braces and slowly moving into a straight line.', art: braces(),
-    beats: [['pain', 'Does this sound like you?', null, 'Crowded teeth'], ['plan', 'It starts with a plan.', 'The dentist checks your teeth and bite. You hear how long it should take and what it costs.', 'Before braces'], ['fit', 'The braces go on.', 'Small brackets are fixed to the teeth and joined with a wire.', 'Brackets and wire'], ['move', 'Month by month, teeth move.', 'Regular visits keep them moving gently into place.', 'Moving into line'], ['hold', 'The braces come off.', 'A retainer then holds your teeth where they are.', 'Straight teeth']],
+  // Braces is a film, rendered by tools/render, one short clip per step, played by js/site/film.js. Captions change as each clip plays
+  braces: { lead: 'Crooked teeth, moved gently into line.', label: 'braces at work: brackets, a wire and elastics go onto crooked teeth, the roots move through the bone, and the teeth line up.',
+    film: { base: '/assets/films/braces-3/', clips: ['plan', 'fit', 'how', 'move', 'hold'] },
+    tags: [['how', 'Bone makes room', 'left:62%;top:47%'], ['how', 'New bone fills in', 'left:7%;top:67%']],
+    beats: [['pain', 'Does this sound like you?', null, 'Crowded teeth'], ['plan', 'It starts with a plan.', 'The dentist checks your teeth and bite. You hear how long it should take and what it costs.', 'Checked from every side'], ['fit', 'The braces go on.', 'A small bracket is bonded to each tooth. A wire runs through them, and tiny elastics hold it in place.', [[0, 'Brackets bonded on'], [.5, 'The wire goes in'], [.72, 'Elastics hold the wire']]], ['how', 'So how do teeth move?', 'The wire wants to be straight, so it presses gently on each tooth. The bone makes room on one side and fills in behind it on the other.', [[0, 'Inside the jaw'], [.3, 'The root moves through the bone']]], ['move', 'Month by month, they line up.', 'At each visit the dentist adjusts the braces, so the gentle pressure carries on.', [[0, 'Early on'], [.4, 'Halfway'], [.8, 'In line']]], ['hold', 'Then the braces come off.', 'A retainer keeps your teeth where they are now.', [[0, 'Braces coming off'], [.55, 'Straight teeth']]]],
     end: ['Made to move. <b>Kept in place.</b>', [['After each visit', 'Teeth can ache for a few days.'], ['While you wear them', 'Brush around every bracket. Avoid hard or sticky food.'], ['Once they’re off', 'Wear your retainer, because teeth tend to drift back.']]], photo: 1 },
 
   'dental-implants': { lead: 'A new root, with a tooth on top.', label: 'an implant: a post is placed in the jaw where a tooth is missing, the bone holds it, and a crown goes on top.',

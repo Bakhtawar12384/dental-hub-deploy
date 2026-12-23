@@ -5,9 +5,6 @@ if (scene) {
   const beats = Object.fromEntries([...scene.querySelectorAll('[data-beat]')].map((e) => [e.dataset.beat, e]));
   const stage = scene.querySelector('.rc-stage'), cap = scene.querySelector('.rc-cap');
   const still = matchMedia('(prefers-reduced-motion: reduce)'), small = matchMedia('(max-width: 820px)');
-  const wire = scene.querySelector('[data-wire]'), rows = wire ? JSON.parse(wire.dataset.wire) : [], lines = wire ? wire.querySelectorAll('path') : [];
-  // the wire runs through the brackets, wherever the teeth are now
-  const bend = (left) => rows.forEach((row, i) => { const p = row.map(([x, y, dx, dy]) => [x + dx * left, y + dy * left]); lines[i].setAttribute('d', p.reduce((d, [x, y], k) => { if (!k) return `M${x} ${y}`; const [a, b] = p[k - 1], m = (x - a) / 2; return `${d}C${a + m} ${b} ${x - m} ${y} ${x} ${y}`; }, '')); });
   const ease = (t) => t * t * (3 - 2 * t);
   let raf = 0, said = null; const last = {};
   const draw = () => {
@@ -19,7 +16,7 @@ if (scene) {
       if (q > 0.5) now = k;
       if (still.matches) q = q > 0.5 ? 1 : 0;
       const e = ease(q).toFixed(3); if (e === last[k]) continue; // only what moved
-      last[k] = e; stage.style.setProperty('--' + k, e); if (k === 'move' && wire) bend(1 - e);
+      last[k] = e; stage.style.setProperty('--' + k, e);
     }
     stage.classList.toggle('is-sore', !!beats[now] && 'sore' in beats[now].dataset);
     if (now !== said) { said = now; cap.textContent = beats[now]?.dataset.cap || ''; cap.classList.toggle('on', !!beats[now]); for (const k in beats) beats[k].classList.toggle('is-now', k === now); }
