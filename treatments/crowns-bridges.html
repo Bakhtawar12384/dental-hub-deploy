@@ -13,10 +13,10 @@
   <meta name="theme-color" content="#E3E8DE">
   <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/site/pages.css?v=20261223f">
+  <link rel="stylesheet" href="/css/site/pages.css?v=20261223n">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How many visits does it take?","acceptedAnswer":{"@type":"Answer","text":"Usually at least two: one to shape the tooth and take the impression, and one to fit the crown."}},{"@type":"Question","name":"Will it match my teeth?","acceptedAnswer":{"@type":"Answer","text":"The shade is chosen to match the teeth around it."}},{"@type":"Question","name":"How long will it last?","acceptedAnswer":{"@type":"Answer","text":"Often many years, with good cleaning and check-ups. The tooth under it can still decay, so keep brushing."}}]}</script>
 </head>
-<body>
+<body class="scene">
   <!-- Built by tools/build-pages.mjs: edit the words in tools/treatments.mjs, not here -->
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
@@ -27,27 +27,29 @@
     </nav>
   </header>
   <main id="main">
-    <section class="hero">
-      <div class="say">
-        <p class="crumb"><a href="/treatments/">All treatments</a></p>
-        <h1>Crowns and bridges <b>in Mansehra</b></h1>
-        <p class="lead">A crown is a cap that covers and protects a weak tooth. A bridge fills a gap by joining a false tooth to the teeth beside it.</p>
-        <div class="acts"><a class="btn" href="/#book">Book a free consultation</a><a class="btn line" href="https://wa.me/923489737489?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20crowns%20and%20bridges%20at%20The%20Dental%20Hub." target="_blank" rel="noopener">WhatsApp</a></div>
+    <section class="rc" data-scene>
+      <div class="rc-stage" role="img" aria-label="Illustration of a broken tooth being shaped and covered with a crown, then a gap being closed with a bridge.">
+        <div class="rc-tooth sc"><div class="sc-g" style="opacity:calc(1 - clamp(0, (var(--gap, 0) - 0) / 0.6, 1))"><img src="/assets/images/scenes/crown-stub.webp" alt="" width="401" height="669" decoding="async" style="left:27.667%;top:19.444%;width:44.556%;height:74.333%;opacity:clamp(0, (var(--shape, 0) - 0) / 0.05, 1)"><img src="/assets/images/scenes/crown-broken.webp" alt="" width="466" height="778" decoding="async" fetchpriority="high" style="left:22.889%;top:7.333%;width:51.778%;height:86.444%;clip-path:inset(calc(var(--shape, 0) * 100%) -5% -5%)"><img src="/assets/images/scenes/crown-cap.webp" alt="" width="511" height="350" decoding="async" style="left:21.667%;top:6.222%;width:56.778%;height:38.889%;opacity:clamp(0, (var(--fit, 0) - 0) / 0.35, 1);transform:translateY(calc((1 - clamp(0, (var(--fit, 0) - 0) / 1, 1)) * -75%))"><i class="rc-line" style="--s:var(--shape, 0)"></i></div><div class="sc-g" style="opacity:clamp(0, (var(--gap, 0) - 0.4) / 0.6, 1)"><div class="sc-g sc-soft low"><img src="/assets/images/scenes/jaw-stubs.webp" alt="" width="900" height="506" decoding="async" style="left:0%;top:29.222%;width:100%;height:56.222%;"></div><img src="/assets/images/scenes/jaw-bridge.webp" alt="" width="900" height="206" decoding="async" style="left:0%;top:21%;width:100%;height:22.889%;opacity:clamp(0, (var(--bridge, 0) - 0) / 0.35, 1);transform:translateY(calc((1 - clamp(0, (var(--bridge, 0) - 0) / 1, 1)) * -90%))"></div></div>
+        <p class="rc-cap" aria-hidden="true"></p>
       </div>
-      <figure><img src="/assets/images/r-crowns.webp" alt="A dental model showing teeth, an implant and crowns." width="1000" height="1250" fetchpriority="high" decoding="async"><figcaption>Model, for illustration</figcaption></figure>
+      <div class="rc-text">
+        <div class="rc-hero">
+          <h1>Crowns and bridges <b>in Mansehra</b></h1>
+          <p class="lead">Cover a weak tooth. Close a gap.</p>
+          <div class="acts"><a class="btn light" href="/#book">Book a free consultation</a><a class="btn ghost" href="https://wa.me/923489737489?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20crowns%20and%20bridges%20at%20The%20Dental%20Hub." target="_blank" rel="noopener">WhatsApp</a></div>
+        </div>
+        <div class="rc-beat" data-beat="pain" data-cap="A broken tooth"><h2>When a tooth gets weak.</h2><ul><li>A broken or badly worn tooth</li><li>A tooth weakened by a large filling</li><li>A tooth that has had a root canal</li><li>A gap from a missing tooth</li></ul></div>
+        <div class="rc-beat" data-beat="shape" data-cap="Shaped and ready"><h3>We shape the tooth.</h3><p>It’s numbed if needed, then shaped to make room for the crown. An impression is taken, so the crown fits.</p></div>
+        <div class="rc-beat" data-beat="fit" data-cap="Crown in place"><h3>The crown goes on.</h3><p>Colour and bite are checked first. Then it’s fixed in place.</p></div>
+        <div class="rc-beat" data-beat="gap" data-cap="A gap to close"><h3>Missing a tooth?</h3><p>The teeth on each side of the gap can hold a new one between them. They are shaped first.</p></div>
+        <div class="rc-beat" data-beat="bridge" data-cap="Bridge in place"><h3>A bridge closes the gap.</h3><p>It’s made as one piece, with the false tooth joined to the crowns beside it.</p></div>
+      </div>
     </section>
-    <section class="signs">
-      <h2>When you may need it</h2>
-      <ul><li>A broken or badly worn tooth</li><li>A tooth weakened by a large filling</li><li>A tooth that has had a root canal</li><li>A gap from a missing tooth</li></ul>
+    <section class="rc-after">
+      <h2>Strong enough <b>to use again.</b></h2>
+      <ol><li><h3>With a temporary crown</h3><p>Avoid sticky food on that side.</p></li><li><h3>Every day</h3><p>Clean along the gum, and under a bridge.</p></li><li><h3>If it feels loose or high</h3><p>Come back and have it checked. <a href="tel:+923489737489">Call <bdi dir="ltr">0348 9737489</bdi></a>.</p></li></ol>
     </section>
-    <section class="steps">
-      <h2>What happens</h2>
-      <ol><li><h3>Check</h3><p>The dentist checks the tooth, and the teeth beside a gap.</p></li><li><h3>Shape</h3><p>The tooth is numbed if needed and shaped to make room.</p></li><li><h3>Copy</h3><p>An impression is taken so the crown or bridge can be made to fit.</p></li><li><h3>Fit</h3><p>Colour and bite are checked, then it is fixed in place.</p></li></ol>
-    </section>
-    <section class="two">
-      <div><h2>Afterwards</h2><p class="big">If you have a temporary crown, avoid sticky food on that side. Clean along the gum, and under a bridge, every day.</p></div>
-      <div><h2>Common questions</h2><details><summary>How many visits does it take?</summary><p>Usually at least two: one to shape the tooth and take the impression, and one to fit the crown.</p></details><details><summary>Will it match my teeth?</summary><p>The shade is chosen to match the teeth around it.</p></details><details><summary>How long will it last?</summary><p>Often many years, with good cleaning and check-ups. The tooth under it can still decay, so keep brushing.</p></details></div>
-    </section>
+    <section class="rc-faq"><div><h2>Common questions</h2></div><div><details open><summary>How many visits does it take?</summary><p>Usually at least two: one to shape the tooth and take the impression, and one to fit the crown.</p></details><details><summary>Will it match my teeth?</summary><p>The shade is chosen to match the teeth around it.</p></details><details><summary>How long will it last?</summary><p>Often many years, with good cleaning and check-ups. The tooth under it can still decay, so keep brushing.</p></details></div></section>
     <section class="more"><h2>Other treatments</h2><ul class="list"><li><a href="/treatments/root-canal"><b>Root canal treatment</b><span>Save an infected tooth</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/laser-fillings"><b>Laser fillings</b><span>Repair a decayed tooth</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/scaling-polishing"><b>Scaling and polishing</b><span>Clear tartar and stains</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/braces"><b>Braces</b><span>Straighten teeth, at any age</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/dental-implants"><b>Dental implants</b><span>Replace a missing tooth</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/extractions"><b>Tooth extraction</b><span>Including wisdom teeth</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/dentures"><b>Dentures</b><span>Including complete sets</span><i aria-hidden="true"></i></a></li></ul></section>
     <section class="end">
       <h2>Not sure what you need? <b>Just ask.</b></h2>
@@ -58,5 +60,7 @@
   </main>
   <footer><p>This page is general information. Only an examination can tell which treatment you need.</p></footer>
   <nav class="bar" aria-label="Book"><a href="tel:+923489737489">Call</a><a href="https://wa.me/923489737489" target="_blank" rel="noopener">WhatsApp</a><a class="fill" href="/#book">Book</a></nav>
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="/js/site/tooth-scene.js?v=20261223n"></script>
 </body>
 </html>

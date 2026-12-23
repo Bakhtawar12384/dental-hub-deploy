@@ -13,10 +13,10 @@
   <meta name="theme-color" content="#E3E8DE">
   <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/site/pages.css?v=20261223f">
+  <link rel="stylesheet" href="/css/site/pages.css?v=20261223n">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does scaling damage teeth or make gaps?","acceptedAnswer":{"@type":"Answer","text":"No. It removes tartar, not tooth. If tartar was filling a space, that space can feel new for a while."}},{"@type":"Question","name":"How often do I need it?","acceptedAnswer":{"@type":"Answer","text":"Most people need it every 6 to 12 months. The dentist will suggest how often for you."}},{"@type":"Question","name":"Will it whiten my teeth?","acceptedAnswer":{"@type":"Answer","text":"It clears stains and tartar, so teeth often look cleaner. It does not change their natural colour."}}]}</script>
 </head>
-<body>
+<body class="scene">
   <!-- Built by tools/build-pages.mjs: edit the words in tools/treatments.mjs, not here -->
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
@@ -27,27 +27,29 @@
     </nav>
   </header>
   <main id="main">
-    <section class="hero">
-      <div class="say">
-        <p class="crumb"><a href="/treatments/">All treatments</a></p>
-        <h1>Scaling and polishing <b>in Mansehra</b></h1>
-        <p class="lead">Scaling lifts off the hard tartar that brushing cannot shift. Polishing then smooths the teeth and clears surface stains.</p>
-        <div class="acts"><a class="btn" href="/#book">Book a free consultation</a><a class="btn line" href="https://wa.me/923489737489?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20scaling%20and%20polishing%20at%20The%20Dental%20Hub." target="_blank" rel="noopener">WhatsApp</a></div>
+    <section class="rc" data-scene>
+      <div class="rc-stage" role="img" aria-label="Illustration of lower front teeth being cleaned: the tartar is lifted off, then the stains are polished away.">
+        <div class="rc-tooth sc"><div class="sc-g sc-soft"><div class="sc-g" style="transform-origin:50% 62%;transform:scale(calc(1 + (clamp(0, (var(--check, 0) - 0) / 1, 1) - clamp(0, (var(--advise, 0) - 0) / 1, 1)) * .22))"><img src="/assets/images/scenes/clean-clean.webp" alt="" width="900" height="662" decoding="async" style="left:0%;top:26.444%;width:100%;height:73.556%;"><img src="/assets/images/scenes/clean-stained.webp" alt="" width="900" height="662" decoding="async" style="left:0%;top:26.444%;width:100%;height:73.556%;clip-path:inset(0 0 0 calc(var(--polish, 0) * 100%))"><img src="/assets/images/scenes/clean-tartar.webp" alt="" width="900" height="662" decoding="async" fetchpriority="high" style="left:0%;top:26.444%;width:100%;height:73.556%;clip-path:inset(0 0 0 calc(var(--clean, 0) * 100%))"><i class="sc-line" style="--x:var(--clean, 0)"></i><i class="sc-line" style="--x:var(--polish, 0)"></i></div></div></div>
+        <p class="rc-cap" aria-hidden="true"></p>
       </div>
-      <figure><img src="/assets/images/dh-scaling.webp" alt="Lower front teeth with heavy tartar, and the same teeth after cleaning." width="1548" height="1152" fetchpriority="high" decoding="async"><figcaption>Before and after, from the clinic</figcaption></figure>
+      <div class="rc-text">
+        <div class="rc-hero">
+          <h1>Scaling and polishing <b>in Mansehra</b></h1>
+          <p class="lead">Lift the tartar. Clear the stains.</p>
+          <div class="acts"><a class="btn light" href="/#book">Book a free consultation</a><a class="btn ghost" href="https://wa.me/923489737489?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20scaling%20and%20polishing%20at%20The%20Dental%20Hub." target="_blank" rel="noopener">WhatsApp</a></div>
+        </div>
+        <div class="rc-beat" data-beat="pain" data-cap="Tartar and sore gums"><h2>You may notice this.</h2><ul><li>Gums that bleed when you brush</li><li>Bad breath that keeps coming back</li><li>Yellow or brown build-up near the gums</li><li>Stains from tea, paan or smoking</li><li>No cleaning in the past year</li></ul></div>
+        <div class="rc-beat" data-beat="check" data-cap="Tartar at the gum line"><h3>We look along the gums.</h3><p>That’s where tartar builds up first, and where brushing misses.</p></div>
+        <div class="rc-beat" data-beat="clean" data-cap="Tartar removed"><h3>The tartar lifts off.</h3><p>It’s cleared above the gum line and just below it.</p></div>
+        <div class="rc-beat" data-beat="polish" data-cap="Teeth polished"><h3>Stains are polished away.</h3><p>The teeth are smoothed, which clears marks from tea, paan and smoking.</p></div>
+        <div class="rc-beat" data-beat="advise" data-cap="Clean teeth, calmer gums"><h3>You learn how to keep it.</h3><p>The dentist shows you the spots you miss and says when to come back.</p></div>
+      </div>
     </section>
-    <section class="signs">
-      <h2>When you may need it</h2>
-      <ul><li>Gums that bleed when you brush</li><li>Bad breath that keeps coming back</li><li>Yellow or brown build-up near the gums</li><li>Stains from tea, paan or smoking</li><li>No cleaning in the past year</li></ul>
+    <section class="rc-after">
+      <h2>Clean teeth. <b>Healthier gums.</b></h2>
+      <ol><li><h3>The first day or two</h3><p>Gums can feel tender and teeth sensitive.</p></li><li><h3>Every day</h3><p>Keep brushing gently, twice a day.</p></li><li><h3>Next visit</h3><p>Most people need a cleaning every 6 to 12 months.</p></li></ol>
     </section>
-    <section class="steps">
-      <h2>What happens</h2>
-      <ol><li><h3>Check</h3><p>The dentist looks at your gums and where the tartar is.</p></li><li><h3>Scale</h3><p>Tartar is lifted off, above and just below the gum line.</p></li><li><h3>Polish</h3><p>The teeth are smoothed, which also removes surface stains.</p></li><li><h3>Advise</h3><p>You learn where you miss when brushing and when to come back.</p></li></ol>
-    </section>
-    <section class="two">
-      <div><h2>Afterwards</h2><p class="big">Your gums may feel tender and your teeth sensitive for a day or two. Keep brushing gently twice a day.</p></div>
-      <div><h2>Common questions</h2><details><summary>Does scaling damage teeth or make gaps?</summary><p>No. It removes tartar, not tooth. If tartar was filling a space, that space can feel new for a while.</p></details><details><summary>How often do I need it?</summary><p>Most people need it every 6 to 12 months. The dentist will suggest how often for you.</p></details><details><summary>Will it whiten my teeth?</summary><p>It clears stains and tartar, so teeth often look cleaner. It does not change their natural colour.</p></details></div>
-    </section>
+    <section class="rc-faq"><div><h2>Common questions</h2><figure><img src="/assets/images/dh-scaling.webp" alt="Lower front teeth with heavy tartar, and the same teeth after cleaning." width="1548" height="1152" loading="lazy" decoding="async"><figcaption>Before and after, from the clinic</figcaption></figure></div><div><details open><summary>Does scaling damage teeth or make gaps?</summary><p>No. It removes tartar, not tooth. If tartar was filling a space, that space can feel new for a while.</p></details><details><summary>How often do I need it?</summary><p>Most people need it every 6 to 12 months. The dentist will suggest how often for you.</p></details><details><summary>Will it whiten my teeth?</summary><p>It clears stains and tartar, so teeth often look cleaner. It does not change their natural colour.</p></details></div></section>
     <section class="more"><h2>Other treatments</h2><ul class="list"><li><a href="/treatments/root-canal"><b>Root canal treatment</b><span>Save an infected tooth</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/laser-fillings"><b>Laser fillings</b><span>Repair a decayed tooth</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/braces"><b>Braces</b><span>Straighten teeth, at any age</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/dental-implants"><b>Dental implants</b><span>Replace a missing tooth</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/crowns-bridges"><b>Crowns and bridges</b><span>Cover a tooth or close a gap</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/extractions"><b>Tooth extraction</b><span>Including wisdom teeth</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/dentures"><b>Dentures</b><span>Including complete sets</span><i aria-hidden="true"></i></a></li></ul></section>
     <section class="end">
       <h2>Not sure what you need? <b>Just ask.</b></h2>
@@ -58,5 +60,7 @@
   </main>
   <footer><p>This page is general information. Only an examination can tell which treatment you need.</p></footer>
   <nav class="bar" aria-label="Book"><a href="tel:+923489737489">Call</a><a href="https://wa.me/923489737489" target="_blank" rel="noopener">WhatsApp</a><a class="fill" href="/#book">Book</a></nav>
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="/js/site/tooth-scene.js?v=20261223n"></script>
 </body>
 </html>

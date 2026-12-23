@@ -13,10 +13,10 @@
   <meta name="theme-color" content="#E3E8DE">
   <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/site/pages.css?v=20261223f">
+  <link rel="stylesheet" href="/css/site/pages.css?v=20261223n">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does a root canal hurt?","acceptedAnswer":{"@type":"Answer","text":"The tooth is numbed with local anaesthetic first. Tell the dentist if you feel anything, and the treatment pauses."}},{"@type":"Question","name":"Will I need a crown?","acceptedAnswer":{"@type":"Answer","text":"Often, yes, especially on back teeth, because a crown protects the tooth from breaking. The dentist tells you before you start."}},{"@type":"Question","name":"Can I wait if the pain has stopped?","acceptedAnswer":{"@type":"Answer","text":"It is best not to. The pain can stop while the infection is still there, so have the tooth checked."}}]}</script>
 </head>
-<body>
+<body class="scene">
   <!-- Built by tools/build-pages.mjs: edit the words in tools/treatments.mjs, not here -->
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
@@ -27,27 +27,30 @@
     </nav>
   </header>
   <main id="main">
-    <section class="hero">
-      <div class="say">
-        <p class="crumb"><a href="/treatments/">All treatments</a></p>
-        <h1>Root canal treatment <b>in Mansehra</b></h1>
-        <p class="lead">A root canal removes the infected or inflamed nerve inside a tooth, then cleans and seals the space, so you can keep the tooth instead of losing it.</p>
-        <div class="acts"><a class="btn" href="/#book">Book a free consultation</a><a class="btn line" href="https://wa.me/923489737489?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20root%20canal%20treatment%20at%20The%20Dental%20Hub." target="_blank" rel="noopener">WhatsApp</a></div>
+    <section class="rc" data-scene>
+      <div class="rc-stage" role="img" aria-label="Illustration of a tooth being treated: the infected nerve is removed, the canals are filled and a crown is placed.">
+        <div class="rc-tooth"><i class="rc-pain"></i><div class="rc-in"><img class="rc-open" src="/assets/images/root-canal/open.webp" alt="" width="620" height="930" decoding="async"><img class="rc-red" src="/assets/images/root-canal/red.webp" alt="" width="620" height="930" decoding="async"><img class="rc-empty" src="/assets/images/root-canal/empty.webp" alt="" width="620" height="930" decoding="async"><img class="rc-filled" src="/assets/images/root-canal/filled.webp" alt="" width="620" height="930" decoding="async"></div><img class="rc-solid" src="/assets/images/root-canal/solid.webp" alt="" width="620" height="930" decoding="async" fetchpriority="high"><img class="rc-crown" src="/assets/images/root-canal/cap.webp" alt="" width="620" height="930" decoding="async"><i class="rc-line"></i></div>
+        <p class="rc-cap" aria-hidden="true"></p>
       </div>
-      <figure><img src="/assets/images/root-canal.webp" alt="Illustration of a tooth with its nerve and root canals showing inside." width="900" height="1124" fetchpriority="high" decoding="async"><figcaption>Illustration: the nerve inside a tooth</figcaption></figure>
+      <div class="rc-text">
+        <div class="rc-hero">
+          <h1>Root canal treatment <b>in Mansehra</b></h1>
+          <p class="lead">Take out the infection. Keep the tooth.</p>
+          <div class="acts"><a class="btn light" href="/#book">Book a free consultation</a><a class="btn ghost" href="https://wa.me/923489737489?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20root%20canal%20treatment%20at%20The%20Dental%20Hub." target="_blank" rel="noopener">WhatsApp</a></div>
+        </div>
+        <div class="rc-beat" data-beat="pain" data-cap="An aching tooth" data-sore><h2>It often starts like this.</h2><ul><li>Toothache that throbs or wakes you at night</li><li>Pain with hot or cold that lingers</li><li>Pain when you bite</li><li>A swelling or a pimple on the gum</li><li>A tooth that has turned dark</li></ul></div>
+        <div class="rc-beat" data-beat="check" data-cap="Infected nerve" data-sore><h3>First, we look inside.</h3><p>An examination and an x-ray show whether the nerve is affected.</p></div>
+        <div class="rc-beat" data-beat="numb" data-cap="Nerve asleep"><h3>Then the tooth goes numb.</h3><p>Local anaesthetic comes before anything starts. Tell the dentist if you feel something, and the treatment pauses.</p></div>
+        <div class="rc-beat" data-beat="clean" data-cap="Canals cleaned"><h3>The infection comes out.</h3><p>The infected nerve is removed and the canals are cleaned.</p></div>
+        <div class="rc-beat" data-beat="seal" data-cap="Canals sealed"><h3>The canals are sealed.</h3><p>They are filled, and the tooth is closed.</p></div>
+        <div class="rc-beat" data-beat="crown" data-cap="Crown in place"><h3>A crown protects it.</h3><p>Many teeth need one afterwards, so they don’t break. The dentist tells you before you start.</p></div>
+      </div>
     </section>
-    <section class="signs">
-      <h2>When you may need it</h2>
-      <ul><li>Toothache that throbs or wakes you at night</li><li>Pain with hot or cold that lingers</li><li>Pain when you bite</li><li>A swelling or a pimple on the gum</li><li>A tooth that has turned dark</li></ul>
+    <section class="rc-after">
+      <h2>You keep <b>your own tooth.</b></h2>
+      <ol><li><h3>The first few days</h3><p>The tooth can feel tender. That’s normal.</p></li><li><h3>Until the final filling or crown</h3><p>Avoid chewing hard food on that tooth.</p></li><li><h3>If pain or swelling gets worse</h3><p>Don’t wait. <a href="tel:+923489737489">Call <bdi dir="ltr">0348 9737489</bdi></a>.</p></li></ol>
     </section>
-    <section class="steps">
-      <h2>What happens</h2>
-      <ol><li><h3>Check</h3><p>An examination and an x-ray show whether the nerve is affected.</p></li><li><h3>Numb</h3><p>Local anaesthetic numbs the tooth before anything starts.</p></li><li><h3>Clean</h3><p>The infected nerve is removed and the canals are cleaned.</p></li><li><h3>Seal</h3><p>The canals are filled and the tooth is closed. Many teeth need a crown afterwards.</p></li></ol>
-    </section>
-    <section class="two">
-      <div><h2>Afterwards</h2><p class="big">The tooth can feel tender for a few days. Avoid chewing hard food on it until the final filling or crown is in place. Call the clinic if pain or swelling gets worse.</p></div>
-      <div><h2>Common questions</h2><details><summary>Does a root canal hurt?</summary><p>The tooth is numbed with local anaesthetic first. Tell the dentist if you feel anything, and the treatment pauses.</p></details><details><summary>Will I need a crown?</summary><p>Often, yes, especially on back teeth, because a crown protects the tooth from breaking. The dentist tells you before you start.</p></details><details><summary>Can I wait if the pain has stopped?</summary><p>It is best not to. The pain can stop while the infection is still there, so have the tooth checked.</p></details></div>
-    </section>
+    <section class="rc-faq"><div><h2>Common questions</h2></div><div><details open><summary>Does a root canal hurt?</summary><p>The tooth is numbed with local anaesthetic first. Tell the dentist if you feel anything, and the treatment pauses.</p></details><details><summary>Will I need a crown?</summary><p>Often, yes, especially on back teeth, because a crown protects the tooth from breaking. The dentist tells you before you start.</p></details><details><summary>Can I wait if the pain has stopped?</summary><p>It is best not to. The pain can stop while the infection is still there, so have the tooth checked.</p></details></div></section>
     <section class="more"><h2>Other treatments</h2><ul class="list"><li><a href="/treatments/laser-fillings"><b>Laser fillings</b><span>Repair a decayed tooth</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/scaling-polishing"><b>Scaling and polishing</b><span>Clear tartar and stains</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/braces"><b>Braces</b><span>Straighten teeth, at any age</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/dental-implants"><b>Dental implants</b><span>Replace a missing tooth</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/crowns-bridges"><b>Crowns and bridges</b><span>Cover a tooth or close a gap</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/extractions"><b>Tooth extraction</b><span>Including wisdom teeth</span><i aria-hidden="true"></i></a></li><li><a href="/treatments/dentures"><b>Dentures</b><span>Including complete sets</span><i aria-hidden="true"></i></a></li></ul></section>
     <section class="end">
       <h2>Not sure what you need? <b>Just ask.</b></h2>
@@ -58,5 +61,7 @@
   </main>
   <footer><p>This page is general information. Only an examination can tell which treatment you need.</p></footer>
   <nav class="bar" aria-label="Book"><a href="tel:+923489737489">Call</a><a href="https://wa.me/923489737489" target="_blank" rel="noopener">WhatsApp</a><a class="fill" href="/#book">Book</a></nav>
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="/js/site/tooth-scene.js?v=20261223n"></script>
 </body>
 </html>

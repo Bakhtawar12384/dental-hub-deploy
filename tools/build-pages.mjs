@@ -3,7 +3,8 @@
    At launch: put the live address in SITE and set LIVE to true, then run it again. */
 import fs from 'fs';
 import { LIST } from './treatments.mjs';
-const SITE = '', LIVE = false, V = '20261223f';
+import { SCENES } from './scenes.mjs';
+const SITE = '', LIVE = false, V = '20261223n';
 
 const logo = /<svg class="wm-smile".*?<\/svg>/s.exec(fs.readFileSync('index.html', 'utf8'))[0];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -19,7 +20,7 @@ const T = {
 };
 const money = (n) => `Rs ${n.toLocaleString('en-PK')}`;
 
-function shell(l, path, { title, desc, body, ld = [], end = true }) {
+function shell(l, path, { title, desc, body, ld = [], end = true, cls = '', foot = '' }) {
   const t = T[l], here = t.base + path;
   const links = SITE ? `\n  <link rel="canonical" href="${SITE}${here}">` : '';
   return `<!DOCTYPE html>
@@ -40,7 +41,7 @@ function shell(l, path, { title, desc, body, ld = [], end = true }) {
   <link rel="stylesheet" href="/css/site/pages.css?v=${V}">
 ${ld.map((x) => `  <script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
-<body>
+<body${cls ? ` class="${cls}"` : ''}>
   <!-- Built by tools/build-pages.mjs: edit the words in tools/treatments.mjs, not here -->
   <a class="skip" href="#main">${t.skip}</a>
   <header class="top">
@@ -60,7 +61,7 @@ ${end ? `    <section class="end">
     </section>` : ''}
   </main>
   ${end ? `<footer><p>${t.note}</p></footer>` : ''}
-  <nav class="bar" aria-label="${t.bookShort}"><a href="${TEL}">${t.call}</a><a href="https://wa.me/923489737489" target="_blank" rel="noopener">${t.wa}</a><a class="fill" href="/#book">${t.bookShort}</a></nav>
+  <nav class="bar" aria-label="${t.bookShort}"><a href="${TEL}">${t.call}</a><a href="https://wa.me/923489737489" target="_blank" rel="noopener">${t.wa}</a><a class="fill" href="/#book">${t.bookShort}</a></nav>${foot}
 </body>
 </html>
 `;
@@ -69,31 +70,38 @@ const pic = (x, l, eager) => `<figure><img src="/assets/images/${x.img}.webp" al
 const list = (l, items) => `<ul class="list">${items.map((x) => `<li><a href="${T[l].base}/treatments/${x.slug}"><b>${x[l].name}</b><span>${x[l].short}</span>${x.price ? `<small>${T[l].from}: ${money(x.price, l)}</small>` : ''}<i aria-hidden="true"></i></a></li>`).join('')}</ul>`;
 const crumbs = (l, items) => SITE ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + p })) }] : [];
 
-function treatment(l, x) {
-  const t = T[l], c = x[l];
-  return shell(l, `/treatments/${x.slug}`, { title: t.title(c.name), desc: c.lead,
-    ld: [{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: l, mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, ...crumbs(l, [[t.home, '/'], [t.all, `${t.base}/treatments/`], [c.name, `${t.base}/treatments/${x.slug}`]])],
-    body: `    <section class="hero">
-      <div class="say">
-        <p class="crumb"><a href="${t.base}/treatments/">${t.all}</a></p>
-        <h1>${t.h1(c.name)}</h1>
-        <p class="lead">${c.lead}</p>
-        ${x.price ? `<p class="price"><span>${t.from}</span><b>${money(x.price, l)}</b><small>${t.fromNote}</small></p>\n        ` : ''}<div class="acts"><a class="btn" href="/#book">${t.book}</a><a class="btn line" href="${wa(t.ask(c.name))}" target="_blank" rel="noopener">${t.wa}</a></div>
+/* Every treatment page: one picture stays on screen and is treated as the visitor scrolls.
+   The stories are in tools/scenes.mjs. Root canal has its own pictures, below. */
+const RC = (n, cls) => `<img class="${cls}" src="/assets/images/root-canal/${n}.webp" alt="" width="620" height="930" decoding="async"${n === 'solid' ? ' fetchpriority="high"' : ''}>`;
+SCENES['root-canal'] = { lead: 'Take out the infection. Keep the tooth.', label: 'a tooth being treated: the infected nerve is removed, the canals are filled and a crown is placed.', tall: 1,
+  art: `<i class="rc-pain"></i><div class="rc-in">${RC('open', 'rc-open')}${RC('red', 'rc-red')}${RC('empty', 'rc-empty')}${RC('filled', 'rc-filled')}</div>${RC('solid', 'rc-solid')}${RC('cap', 'rc-crown')}<i class="rc-line"></i>`,
+  beats: [['pain', 'It often starts like this.', null, 'An aching tooth', 1], ['check', 'First, we look inside.', 'An examination and an x-ray show whether the nerve is affected.', 'Infected nerve', 1], ['numb', 'Then the tooth goes numb.', 'Local anaesthetic comes before anything starts. Tell the dentist if you feel something, and the treatment pauses.', 'Nerve asleep'], ['clean', 'The infection comes out.', 'The infected nerve is removed and the canals are cleaned.', 'Canals cleaned'], ['seal', 'The canals are sealed.', 'They are filled, and the tooth is closed.', 'Canals sealed'], ['crown', 'A crown protects it.', 'Many teeth need one afterwards, so they don’t break. The dentist tells you before you start.', 'Crown in place']],
+  end: ['You keep <b>your own tooth.</b>', [['The first few days', 'The tooth can feel tender. That’s normal.'], ['Until the final filling or crown', 'Avoid chewing hard food on that tooth.'], ['If pain or swelling gets worse', 'Don’t wait. CALL.']]] };
+function treatment(x) {
+  const l = 'en', t = T.en, c = x.en, s = SCENES[x.slug], call = (p) => p.replace('CALL', `<a href="${TEL}">call ${PHONE}</a>`).replace(/([.] )<a([^>]*)>call/, '$1<a$2>Call');
+  const beat = ([k, h, p, cap, sore], i) => `<div class="rc-beat" data-beat="${k}" data-cap="${cap}"${sore ? ' data-sore' : ''}><h${i ? 3 : 2}>${h}</h${i ? 3 : 2}>${p ? `<p>${p}</p>` : `<ul>${c.signs.map((q) => `<li>${q}</li>`).join('')}</ul>`}</div>`;
+  return shell(l, `/treatments/${x.slug}`, { title: t.title(c.name), desc: c.lead, cls: 'scene',
+    foot: `\n  <script>document.documentElement.classList.add('js');</script>\n  <script type="module" src="/js/site/tooth-scene.js?v=${V}"></script>`,
+    ld: [{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: l, mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, ...crumbs(l, [[t.home, '/'], [t.all, '/treatments/'], [c.name, `/treatments/${x.slug}`]])],
+    body: `    <section class="rc" data-scene>
+      <div class="rc-stage" role="img" aria-label="Illustration of ${s.label}">
+        <div class="rc-tooth${s.tall ? '' : ' sc'}">${s.art}</div>
+        <p class="rc-cap" aria-hidden="true"></p>
       </div>
-      ${pic(x, l, true)}
+      <div class="rc-text">
+        <div class="rc-hero">
+          <h1>${t.h1(c.name)}</h1>
+          <p class="lead">${s.lead}</p>
+          ${x.price ? `<p class="price"><span>${t.from}</span><b>${money(x.price, l)}</b><small>${t.fromNote}</small></p>` : ''}<div class="acts"><a class="btn light" href="/#book">${t.book}</a><a class="btn ghost" href="${wa(t.ask(c.name))}" target="_blank" rel="noopener">${t.wa}</a></div>
+        </div>
+        ${s.beats.map(beat).join('\n        ')}
+      </div>
     </section>
-    <section class="signs">
-      <h2>${t.signs}</h2>
-      <ul>${c.signs.map((s) => `<li>${s}</li>`).join('')}</ul>
+    <section class="rc-after">
+      <h2>${s.end[0]}</h2>
+      <ol>${s.end[1].map(([h, p]) => `<li><h3>${h}</h3><p>${call(p)}</p></li>`).join('')}</ol>
     </section>
-    <section class="steps">
-      <h2>${t.steps}</h2>
-      <ol>${c.steps.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
-    </section>
-    <section class="two">
-      <div><h2>${t.after}</h2><p class="big">${c.after}</p></div>
-      <div><h2>${t.faq}</h2>${c.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
-    </section>
+    <section class="rc-faq"><div><h2>${t.faq}</h2>${s.photo ? pic(x, l) : ''}</div><div>${c.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
     <section class="more"><h2>${t.more}</h2>${list(l, LIST.filter((y) => y !== x))}</section>` });
 }
 const hub = (l) => shell(l, '/treatments/', { title: T[l].hubT, desc: T[l].hubP, body: `    <section class="plain"><h1>${T[l].hubH}</h1><p class="lead">${T[l].hubP}</p></section>
@@ -120,7 +128,7 @@ const ask = () => shell('en', '/ask', { title: 'Ask a question · The Dental Hub
 let n = 0; const put = (f, s) => { fs.mkdirSync(f.replace(/\/[^/]+$/, ''), { recursive: true }); fs.writeFileSync(f, s); n++; };
 fs.writeFileSync('ask.html', ask()); n++;
 put('treatments/index.html', hub('en'));
-for (const x of LIST) put(`treatments/${x.slug}.html`, treatment('en', x));
+for (const x of LIST) put(`treatments/${x.slug}.html`, treatment(x));
 if (SITE && LIVE) { const u = ['/', '/treatments/', '/ask', ...LIST.map((x) => `/treatments/${x.slug}`)];
   fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${u.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`); fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`); }
 console.log(`${n} pages written`);
