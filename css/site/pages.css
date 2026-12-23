@@ -115,3 +115,10 @@ footer { padding: 32px var(--pad) 40px; font-size: 15px; color: var(--soft); }
 /* 404: a smile with one tooth out */
 .lost { display: grid; justify-items: center; align-content: center; gap: 22px; min-height: calc(100svh - 72px); padding: 24px var(--pad) 130px; text-align: center; } .lost svg { width: min(400px, 78vw); height: auto; overflow: visible; } .lost .gum { fill: none; stroke: #F0A3A0; stroke-width: 21; stroke-linecap: round; } .lost rect { fill: #fff; stroke: rgba(24, 32, 25, .22); stroke-width: 1.5; }
 .lost h1 { font-size: clamp(40px, 6vw, 88px); } .lost .acts { justify-content: center; margin-top: 8px; } .lost .out { transform-box: fill-box; transform-origin: 50% 90%; animation: out 3.6s ease-in-out infinite; } @keyframes out { 0%, 62%, 100% { rotate: 0deg; } 70% { rotate: -9deg; } 80% { rotate: 6deg; } 90% { rotate: -3deg; } } @media (prefers-reduced-motion: reduce) { .lost .out { animation: none; } }
+@media (min-width: 821px) and (max-height: 700px) { .lost { min-height: 0; padding-top: 92px; padding-bottom: 32px; gap: 14px; } .lost svg:first-of-type { width: auto; height: 24vh; } .lost h1 { font-size: clamp(38px, 10vh, 64px); } }
+/* Same scale as the home page (refine.css) */
+@media (min-width: 821px) {
+  :root { --t1: clamp(42px, min(5.2vw, 9.6vh), 92px); --t2: clamp(34px, min(3.7vw, 7.2vh), 68px); }
+  h1, .rc-hero h1, .lost h1 { font-size: var(--t1); } .rc-hero h1 { max-width: min(7.6em, 42vw); } .rc-after h2 { font-size: calc(var(--t1) * .92); }
+  .film .rc-beat h2, .film .rc-beat h3, .rc-beat h2, .rc-beat h3 { font-size: var(--t2); } h2 { font-size: clamp(30px, min(3.2vw, 6.4vh), 54px); }
+}

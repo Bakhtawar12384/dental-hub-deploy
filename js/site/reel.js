@@ -52,7 +52,20 @@ if (sec && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   };
   const req = () => { raf ||= requestAnimationFrame(draw); };
   addEventListener('scroll', req, { passive: true });
-  addEventListener('resize', () => { last = -1; req(); });
+  // Any review, at any window size, fits between its label and the edge of the screen
+  const label = sec.querySelector('.kicker');
+  const fit = () => scenes.forEach((s) => {
+    const p = s.querySelector('[data-say]'), c = s.querySelector('figcaption');
+    if (!p || !c) return;
+    p.style.fontSize = '';
+    const from = Math.max(s.offsetTop, label ? label.offsetTop + label.offsetHeight + 12 : 0);
+    const room = s.offsetTop + s.clientHeight - parseFloat(getComputedStyle(s).paddingBottom) - from;
+    let size = parseFloat(getComputedStyle(p).fontSize);
+    while (size > 24 && c.offsetTop + c.offsetHeight - p.offsetTop > room) p.style.fontSize = `${size *= 0.96}px`;
+  });
+  fit();
+  document.fonts?.ready.then(fit);
+  addEventListener('resize', () => { fit(); last = -1; req(); });
   // Tabbing to the button brings its scene on screen
   sec.querySelectorAll('.reel-end a').forEach((a) => a.addEventListener('focus', (e) => {
     if (!e.target.matches(':focus-visible')) return;

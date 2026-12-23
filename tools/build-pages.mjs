@@ -6,7 +6,7 @@ import fs from 'fs';
 import { createHash } from 'crypto';
 import { LIST } from './treatments.mjs';
 import { SCENES } from './scenes.mjs';
-const SITE = '', LIVE = false, V = '20261223w';
+const SITE = '', LIVE = false, V = '20261223x';
 
 // the treatments menu: written here once, for the pages below and for index.html (between its two markers)
 const menu = (cls, attrs = '', here = '') => `<div class="tm-box" data-tm><button type="button" class="tm-btn${cls}" aria-expanded="false" aria-controls="tm"${attrs}>Treatments<i class="tm-chev" aria-hidden="true"></i></button>
