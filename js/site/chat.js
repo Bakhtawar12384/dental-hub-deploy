@@ -320,7 +320,8 @@ function init() {
         quick.append(b);
       });
     }
-    requestAnimationFrame(() => input.focus({ preventScroll: true }));
+    // On touch screens the keyboard stays down until the visitor taps the box
+    requestAnimationFrame(() => (matchMedia('(pointer: coarse)').matches ? root.querySelector('.cb-close') : input).focus({ preventScroll: true }));
   }
   function close(refocus = true) {
     panel.hidden = true;

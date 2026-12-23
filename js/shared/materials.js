@@ -14,11 +14,17 @@ export function createRenderer(canvas, { dprMax = 1.75, alpha = true } = {}) {
 
 /** Soft studio: PMREM room environment + large key, fill and rim lights. */
 export function studioLights(scene, renderer, { warmth = 1, envIntensity = 0.9 } = {}) {
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.035).texture;
-  scene.environment = envTex;
+  const bakeEnv = () => {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.035).texture;
+    pmrem.dispose();
+    return scene.environment;
+  };
+  const envTex = bakeEnv();
   scene.environmentIntensity = envIntensity;
-  pmrem.dispose();
+  // Phones drop the graphics context when the visitor switches apps. three.js restores the models
+  // but not this baked light, so the tooth came back dark. Bake it again.
+  renderer.domElement.addEventListener('webglcontextrestored', () => setTimeout(bakeEnv, 0));
 
   const key = new THREE.DirectionalLight(new THREE.Color().setHSL(0.09, 0.35 * warmth, 0.92), 2.2);
   key.position.set(-3.5, 4.5, 4);

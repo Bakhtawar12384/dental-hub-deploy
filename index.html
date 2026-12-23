@@ -11,15 +11,35 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="The Dental Hub by Dr Abdul Subhan · Mansehra">
   <meta property="og:description" content="General and restorative dentistry in Mansehra, Khyber Pakhtunkhwa.">
-  <meta property="og:image" content="assets/screenshots/green-desktop-hero.jpg">
+  <meta property="og:image" content="assets/images/og.jpg">
   <meta name="theme-color" content="#E3E8DE">
   <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Dental Hub">
+  <meta name="mobile-web-app-capable" content="yes">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/site/core.css?v=20261218a">
   <link rel="stylesheet" href="css/site/green.css?v=20261218a">
-  <script>document.documentElement.classList.add('js');</script>
-  <script type="importmap">{ "imports": { "three": "./js/vendor/three/three.module.js", "three/addons/": "./js/vendor/three/addons/" } }</script>
+  <link rel="stylesheet" href="css/site/refine.css?v=20261223zl">
+  <link rel="stylesheet" href="css/site/app.css?v=20261223g" media="(max-width: 820px)">
+  <!-- First frame: only the splash and hero are laid out; the rest joins right after it (and before any script measures the page) -->
+  <style>.boot main > :not(#top), .boot .footer { display: none; }</style>
+  <script>document.documentElement.classList.add('js', 'boot'); requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('boot')));</script>
+  <script type="importmap">{ "imports": { "three": "./js/vendor/three/three.slim.js", "three/addons/": "./js/vendor/three/addons/" } }</script>
+  <!-- First: the small scripts that open the page. Then, at low priority, the 3D. -->
+  <link rel="modulepreload" href="js/site/green.js?v=20261223ze">
+  <link rel="modulepreload" href="js/site/engine.js?v=20261223za">
+  <link rel="modulepreload" href="js/shared/env.js">
+  <link rel="modulepreload" href="js/site/companion.js?v=20261223d">
+  <link rel="modulepreload" href="js/site/crm.js?v=20261218a">
+  <link rel="modulepreload" href="js/site/clinic.js?v=20261218a">
+  <link rel="modulepreload" href="js/site/slots.js?v=20261218a">
+  <link rel="modulepreload" href="js/vendor/three/three.slim.js" fetchpriority="low">
+  <link rel="modulepreload" href="js/site/stage.js" fetchpriority="low">
+  <link rel="preload" href="assets/models/tooth-m.bin.gz" as="fetch" crossorigin fetchpriority="low" media="(max-width: 820px)">
+  <link rel="preload" href="assets/models/tooth.bin.gz" as="fetch" crossorigin fetchpriority="low" media="(min-width: 821px)">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -28,7 +48,8 @@
       { "@type": "Question", "name": "What happens at a first consultation?", "acceptedAnswer": { "@type": "Answer", "text": "We talk, we examine your teeth, gums and bite, and we outline your options. Nothing is decided on the day unless you want it to be." } },
       { "@type": "Question", "name": "I get nervous at the dentist. Can you help?", "acceptedAnswer": { "@type": "Answer", "text": "Tell us when you book. We explain each step before it happens and agree a signal for when you want to pause." } },
       { "@type": "Question", "name": "How do I know which treatment is right for me?", "acceptedAnswer": { "@type": "Answer", "text": "Only an examination can tell. This site explains the options. Your dentist helps you choose." } },
-      { "@type": "Question", "name": "Will I know the cost before treatment starts?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The dentist explains your options and what each costs before treatment starts." } }
+      { "@type": "Question", "name": "Will I know the cost before treatment starts?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The dentist explains your options and what each costs before treatment starts." } },
+      { "@type": "Question", "name": "Where are you, and is it easy to get in?", "acceptedAnswer": { "@type": "Answer", "text": "Jan Medicose, Kashmir Road, Mansehra 21300. Parking is free and there is wheelchair-accessible seating. Visits are by appointment." } }
     ]
   }
   </script>
@@ -48,13 +69,14 @@
   }
   </script>
 </head>
-<body class="v-green">
+<body class="v-green" data-refined>
   <a class="skip-link" href="#main">Skip to content</a>
   <!-- Intro: a dental arch assembles tooth by tooth while the counter runs, then it tilts up and the screen lifts onto the hero -->
-  <div class="loader arch" data-loader aria-hidden="true">
-    <div class="ld-glow"></div>
-    <div class="ld-stage"><div class="ld-tilt"><svg class="ld-arch" viewBox="0 0 400 300" aria-hidden="true"><g class="ld-t" data-ld-t style="--o:14" transform="translate(50.1 231.1) rotate(-91.6)"><rect class="gh" x="-16.0" y="-15.0" width="32" height="30" rx="10"/><rect class="tf" x="-16.0" y="-15.0" width="32" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:12" transform="translate(52.5 199.0) rotate(-79.5)"><rect class="gh" x="-16.0" y="-15.0" width="32" height="30" rx="10"/><rect class="tf" x="-16.0" y="-15.0" width="32" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:10" transform="translate(61.5 167.4) rotate(-68.0)"><rect class="gh" x="-16.0" y="-15.0" width="32" height="30" rx="10"/><rect class="tf" x="-16.0" y="-15.0" width="32" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:8" transform="translate(76.9 137.5) rotate(-57.1)"><rect class="gh" x="-12.0" y="-12.0" width="24" height="24" rx="8"/><rect class="tf" x="-12.0" y="-12.0" width="24" height="24" rx="8"/></g><g class="ld-t" data-ld-t style="--o:6" transform="translate(97.9 110.7) rotate(-46.3)"><rect class="gh" x="-12.0" y="-12.0" width="24" height="24" rx="8"/><rect class="tf" x="-12.0" y="-12.0" width="24" height="24" rx="8"/></g><g class="ld-t" data-ld-t style="--o:4" transform="translate(123.6 88.2) rotate(-35.5)"><rect class="gh" x="-10.0" y="-10.0" width="20" height="20" rx="9"/><rect class="tf" x="-10.0" y="-10.0" width="20" height="20" rx="9"/></g><g class="ld-t" data-ld-t style="--o:2" transform="translate(152.7 71.4) rotate(-23.8)"><rect class="gh" x="-11.0" y="-7.5" width="22" height="15" rx="6"/><rect class="tf" x="-11.0" y="-7.5" width="22" height="15" rx="6"/></g><g class="ld-t" data-ld-t style="--o:0" transform="translate(184.0 61.6) rotate(-9.8)"><rect class="gh" x="-13.0" y="-7.5" width="26" height="15" rx="6"/><rect class="tf" x="-13.0" y="-7.5" width="26" height="15" rx="6"/></g><g class="ld-t" data-ld-t style="--o:1" transform="translate(216.0 61.6) rotate(10.5)"><rect class="gh" x="-13.0" y="-7.5" width="26" height="15" rx="6"/><rect class="tf" x="-13.0" y="-7.5" width="26" height="15" rx="6"/></g><g class="ld-t" data-ld-t style="--o:3" transform="translate(247.3 71.4) rotate(24.3)"><rect class="gh" x="-11.0" y="-7.5" width="22" height="15" rx="6"/><rect class="tf" x="-11.0" y="-7.5" width="22" height="15" rx="6"/></g><g class="ld-t" data-ld-t style="--o:5" transform="translate(276.4 88.2) rotate(36.0)"><rect class="gh" x="-10.0" y="-10.0" width="20" height="20" rx="9"/><rect class="tf" x="-10.0" y="-10.0" width="20" height="20" rx="9"/></g><g class="ld-t" data-ld-t style="--o:7" transform="translate(302.1 110.7) rotate(46.8)"><rect class="gh" x="-12.0" y="-12.0" width="24" height="24" rx="8"/><rect class="tf" x="-12.0" y="-12.0" width="24" height="24" rx="8"/></g><g class="ld-t" data-ld-t style="--o:9" transform="translate(323.1 137.5) rotate(57.6)"><rect class="gh" x="-12.0" y="-12.0" width="24" height="24" rx="8"/><rect class="tf" x="-12.0" y="-12.0" width="24" height="24" rx="8"/></g><g class="ld-t" data-ld-t style="--o:11" transform="translate(338.5 167.4) rotate(68.6)"><rect class="gh" x="-16.0" y="-15.0" width="32" height="30" rx="10"/><rect class="tf" x="-16.0" y="-15.0" width="32" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:13" transform="translate(347.5 199.0) rotate(80.1)"><rect class="gh" x="-16.0" y="-15.0" width="32" height="30" rx="10"/><rect class="tf" x="-16.0" y="-15.0" width="32" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:15" transform="translate(349.9 231.1) rotate(92.2)"><rect class="gh" x="-16.0" y="-15.0" width="32" height="30" rx="10"/><rect class="tf" x="-16.0" y="-15.0" width="32" height="30" rx="10"/></g></svg></div><span class="ld-count" data-loader-num>00</span></div>
-    <div class="ld-brand"><p class="ld-title">The Dental Hub</p><p class="ld-by">by Dr Abdul Subhan</p></div>
+  <!-- Splash: sixteen teeth land as the page loads, close into the logo, and the logo flies to the header -->
+  <div class="loader bite" data-loader aria-hidden="true">
+    <div class="ld-bg"></div>
+    <svg class="ld-mark" viewBox="0 0 400 300"><path class="gum" pathLength="1" d="M124.0 106.8L130.0 108.2L136.0 109.4L142.0 110.6L148.0 111.7L154.0 112.6L160.0 113.4L166.0 114.2L172.0 114.7L178.0 115.2L184.0 115.6L190.0 115.8L196.0 116.0L202.0 116.0L208.0 115.9L214.0 115.7L220.0 115.4L226.0 114.9L232.0 114.4L238.0 113.7L244.0 112.9L250.0 112.0L256.0 111.0L262.0 109.8L268.0 108.6L274.0 107.2"/><path class="gum" pathLength="1" d="M133.0 172.5L139.0 173.9L145.0 175.3L151.0 176.4L157.0 177.5L163.0 178.4L169.0 179.2L175.0 179.8L181.0 180.3L187.0 180.7L193.0 180.9L199.0 181.0L205.0 181.0L211.0 180.8L217.0 180.5L223.0 180.0L229.0 179.4L235.0 178.7L241.0 177.8L247.0 176.8L253.0 175.7L259.0 174.4L265.0 173.0"/><g class="ld-t" data-ld-t style="--o:15.0" data-a="50.7,217.8,-85.5,29,30" data-b="123.9,123.7,13.7,15.5,27.0" data-row="-1" transform="translate(50.7 217.8) rotate(-85.5)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:13.0" data-a="56.5,182.0,-76.3,29,30" data-b="134.9,158.0,13.9,16.5,24.0" data-row="1" transform="translate(56.5 182.0) rotate(-76.3)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:11.0" data-a="67.7,148.3,-66.7,29,30" data-b="142.6,127.7,10.4,18.5,33.0" data-row="-1" transform="translate(67.7 148.3) rotate(-66.7)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:9.0" data-a="84.0,118.0,-56.5,29,30" data-b="153.6,161.9,10.0,17.5,28.0" data-row="1" transform="translate(84.0 118.0) rotate(-56.5)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:7.0" data-a="104.8,92.2,-45.5,29,30" data-b="163.4,130.9,6.7,20.0,32.0" data-row="-1" transform="translate(104.8 92.2) rotate(-45.5)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:5.0" data-a="129.3,72.0,-33.5,29,30" data-b="172.4,164.6,6.0,17.0,26.5" data-row="1" transform="translate(129.3 72.0) rotate(-33.5)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:3.0" data-a="156.5,58.0,-20.6,29,30" data-b="187.0,132.7,2.4,24.0,36.0" data-row="-1" transform="translate(156.5 58.0) rotate(-20.6)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:1.0" data-a="185.3,50.9,-7.0,29,30" data-b="190.8,165.8,2.0,16.5,26.0" data-row="1" transform="translate(185.3 50.9) rotate(-7.0)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:1.5" data-a="214.7,50.9,7.0,29,30" data-b="213.0,132.7,-2.4,24.0,36.0" data-row="-1" transform="translate(214.7 50.9) rotate(7.0)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:3.5" data-a="243.5,58.0,20.6,29,30" data-b="209.2,165.8,-2.0,16.5,26.0" data-row="1" transform="translate(243.5 58.0) rotate(20.6)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:5.5" data-a="270.7,72.0,33.5,29,30" data-b="236.6,130.9,-6.7,20.0,32.0" data-row="-1" transform="translate(270.7 72.0) rotate(33.5)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:7.5" data-a="295.2,92.2,45.5,29,30" data-b="227.6,164.6,-6.0,17.0,26.5" data-row="1" transform="translate(295.2 92.2) rotate(45.5)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:9.5" data-a="316.0,118.0,56.5,29,30" data-b="257.4,127.7,-10.4,18.5,33.0" data-row="-1" transform="translate(316.0 118.0) rotate(56.5)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:11.5" data-a="332.3,148.3,66.7,29,30" data-b="246.4,161.9,-10.0,17.5,28.0" data-row="1" transform="translate(332.3 148.3) rotate(66.7)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:13.5" data-a="343.5,182.0,76.3,29,30" data-b="276.1,123.7,-13.7,15.5,27.0" data-row="-1" transform="translate(343.5 182.0) rotate(76.3)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g><g class="ld-t" data-ld-t style="--o:15.5" data-a="349.3,217.8,85.5,29,30" data-b="265.1,158.0,-13.9,16.5,24.0" data-row="1" transform="translate(349.3 217.8) rotate(85.5)"><rect class="gh" x="-14.5" y="-15" width="29" height="30" rx="10"/><rect class="tf" x="-14.5" y="-15" width="29" height="30" rx="10"/></g></svg>
+    <div class="ld-words"><p class="ld-n"><span>The Dental Hub</span></p><p class="ld-b"><span>by Dr Abdul Subhan</span></p></div>
   </div>
   </div>
 
@@ -65,7 +87,7 @@
     <div class="contours" data-contours><svg class="contour c-a" viewBox="-10 -10 120 140" aria-hidden="true"><path d="M22 14C10 17 6 34 12 52C16 64 18 78 20 96C21 110 32 112 35 99L41 72C43 64 57 64 59 72L65 99C68 112 79 110 80 96C82 78 84 64 88 52C94 34 90 17 78 14C68 11 60 19 50 18C40 19 32 11 22 14Z" transform="translate(50.0 60.0) scale(1.0) translate(-50 -60)" vector-effect="non-scaling-stroke"/><path d="M22 14C10 17 6 34 12 52C16 64 18 78 20 96C21 110 32 112 35 99L41 72C43 64 57 64 59 72L65 99C68 112 79 110 80 96C82 78 84 64 88 52C94 34 90 17 78 14C68 11 60 19 50 18C40 19 32 11 22 14Z" transform="translate(51.2 62.2) scale(0.86) translate(-50 -60)" vector-effect="non-scaling-stroke"/><path d="M22 14C10 17 6 34 12 52C16 64 18 78 20 96C21 110 32 112 35 99L41 72C43 64 57 64 59 72L65 99C68 112 79 110 80 96C82 78 84 64 88 52C94 34 90 17 78 14C68 11 60 19 50 18C40 19 32 11 22 14Z" transform="translate(52.4 64.4) scale(0.72) translate(-50 -60)" vector-effect="non-scaling-stroke"/><path d="M22 14C10 17 6 34 12 52C16 64 18 78 20 96C21 110 32 112 35 99L41 72C43 64 57 64 59 72L65 99C68 112 79 110 80 96C82 78 84 64 88 52C94 34 90 17 78 14C68 11 60 19 50 18C40 19 32 11 22 14Z" transform="translate(53.6 66.6) scale(0.58) translate(-50 -60)" vector-effect="non-scaling-stroke"/><path d="M22 14C10 17 6 34 12 52C16 64 18 78 20 96C21 110 32 112 35 99L41 72C43 64 57 64 59 72L65 99C68 112 79 110 80 96C82 78 84 64 88 52C94 34 90 17 78 14C68 11 60 19 50 18C40 19 32 11 22 14Z" transform="translate(54.8 68.8) scale(0.43999999999999995) translate(-50 -60)" vector-effect="non-scaling-stroke"/><path d="M22 14C10 17 6 34 12 52C16 64 18 78 20 96C21 110 32 112 35 99L41 72C43 64 57 64 59 72L65 99C68 112 79 110 80 96C82 78 84 64 88 52C94 34 90 17 78 14C68 11 60 19 50 18C40 19 32 11 22 14Z" transform="translate(56.0 71.0) scale(0.29999999999999993) translate(-50 -60)" vector-effect="non-scaling-stroke"/><path d="M22 14C10 17 6 34 12 52C16 64 18 78 20 96C21 110 32 112 35 99L41 72C43 64 57 64 59 72L65 99C68 112 79 110 80 96C82 78 84 64 88 52C94 34 90 17 78 14C68 11 60 19 50 18C40 19 32 11 22 14Z" transform="translate(57.2 73.2) scale(0.15999999999999992) translate(-50 -60)" vector-effect="non-scaling-stroke"/></svg><svg class="contour c-b" viewBox="-10 -10 120 140" aria-hidden="true"><path d="M22 14C10 17 6 34 12 52C16 64 18 78 20 96C21 110 32 112 35 99L41 72C43 64 57 64 59 72L65 99C68 112 79 110 80 96C82 78 84 64 88 52C94 34 90 17 78 14C68 11 60 19 50 18C40 19 32 11 22 14Z" transform="translate(50.0 60.0) scale(1.0) translate(-50 -60)" vector-effect="non-scaling-stroke"/><path d="M22 14C10 17 6 34 12 52C16 64 18 78 20 96C21 110 32 112 35 99L41 72C43 64 57 64 59 72L65 99C68 112 79 110 80 96C82 78 84 64 88 52C94 34 90 17 78 14C68 11 60 19 50 18C40 19 32 11 22 14Z" transform="translate(48.6 61.6) scale(0.86) translate(-50 -60)" vector-effect="non-scaling-stroke"/><path d="M22 14C10 17 6 34 12 52C16 64 18 78 20 96C21 110 32 112 35 99L41 72C43 64 57 64 59 72L65 99C68 112 79 110 80 96C82 78 84 64 88 52C94 34 90 17 78 14C68 11 60 19 50 18C40 19 32 11 22 14Z" transform="translate(47.2 63.2) scale(0.72) translate(-50 -60)" vector-effect="non-scaling-stroke"/><path d="M22 14C10 17 6 34 12 52C16 64 18 78 20 96C21 110 32 112 35 99L41 72C43 64 57 64 59 72L65 99C68 112 79 110 80 96C82 78 84 64 88 52C94 34 90 17 78 14C68 11 60 19 50 18C40 19 32 11 22 14Z" transform="translate(45.8 64.8) scale(0.58) translate(-50 -60)" vector-effect="non-scaling-stroke"/><path d="M22 14C10 17 6 34 12 52C16 64 18 78 20 96C21 110 32 112 35 99L41 72C43 64 57 64 59 72L65 99C68 112 79 110 80 96C82 78 84 64 88 52C94 34 90 17 78 14C68 11 60 19 50 18C40 19 32 11 22 14Z" transform="translate(44.4 66.4) scale(0.43999999999999995) translate(-50 -60)" vector-effect="non-scaling-stroke"/><path d="M22 14C10 17 6 34 12 52C16 64 18 78 20 96C21 110 32 112 35 99L41 72C43 64 57 64 59 72L65 99C68 112 79 110 80 96C82 78 84 64 88 52C94 34 90 17 78 14C68 11 60 19 50 18C40 19 32 11 22 14Z" transform="translate(43.0 68.0) scale(0.29999999999999993) translate(-50 -60)" vector-effect="non-scaling-stroke"/><path d="M22 14C10 17 6 34 12 52C16 64 18 78 20 96C21 110 32 112 35 99L41 72C43 64 57 64 59 72L65 99C68 112 79 110 80 96C82 78 84 64 88 52C94 34 90 17 78 14C68 11 60 19 50 18C40 19 32 11 22 14Z" transform="translate(41.6 69.6) scale(0.15999999999999992) translate(-50 -60)" vector-effect="non-scaling-stroke"/></svg></div>
     <div class="stage-wipe"></div>
     <canvas class="stage-canvas" id="stage-canvas"></canvas>
-    <img class="stage-fallback" src="assets/fallback/molar-line.svg" alt="" width="400" height="500">
+    <img class="stage-fallback" loading="lazy" src="assets/fallback/molar-line.svg" alt="" width="400" height="500">
   </div>
   <div class="annotations" aria-hidden="true">
     <div class="anno anno-sm" data-anno="crown" data-group="hero" data-side="right"><span class="anno-dot"></span><span class="anno-line"></span><span class="anno-text"><b>Porcelain crown</b>Shaded by hand</span></div>
@@ -81,19 +103,25 @@
   <header class="site-header nav-x" data-header>
     <div class="nav-id">
       <a class="wordmark" href="#top" aria-label="The Dental Hub by Dr Abdul Subhan, home">
-        <span class="wm-jaw" data-nav-jaw aria-hidden="true"><svg viewBox="-11 -10 22 24" width="18" height="18"><path d="M-6-7C-9-6-10-2-8 2-7 5-7 8-6 10-5 12-3 12-3 9L-2 5C-1 3 1 3 2 5L3 9C3 12 5 12 6 10 7 8 7 5 8 2 10-2 9-6 6-7 4-8 2-6 0-6-2-6-4-8-6-7Z"/></svg></span><span class="wm-type"><span class="wm-name">The Dental Hub</span></span>
+        <span class="wm-jaw" data-nav-jaw aria-hidden="true"><svg class="wm-smile" viewBox="85 35 230 230"><path class="gum" d="M124.0 106.8L130.0 108.2L136.0 109.4L142.0 110.6L148.0 111.7L154.0 112.6L160.0 113.4L166.0 114.2L172.0 114.7L178.0 115.2L184.0 115.6L190.0 115.8L196.0 116.0L202.0 116.0L208.0 115.9L214.0 115.7L220.0 115.4L226.0 114.9L232.0 114.4L238.0 113.7L244.0 112.9L250.0 112.0L256.0 111.0L262.0 109.8L268.0 108.6L274.0 107.2"/><path class="gum" d="M133.0 172.5L139.0 173.9L145.0 175.3L151.0 176.4L157.0 177.5L163.0 178.4L169.0 179.2L175.0 179.8L181.0 180.3L187.0 180.7L193.0 180.9L199.0 181.0L205.0 181.0L211.0 180.8L217.0 180.5L223.0 180.0L229.0 179.4L235.0 178.7L241.0 177.8L247.0 176.8L253.0 175.7L259.0 174.4L265.0 173.0"/><g transform="translate(123.9 123.7) rotate(13.7)"><rect x="-7.8" y="-13.5" width="15.5" height="27.0" rx="5.0"/></g><g transform="translate(142.6 127.7) rotate(10.4)"><rect x="-9.2" y="-16.5" width="18.5" height="33.0" rx="5.9"/></g><g transform="translate(163.4 130.9) rotate(6.7)"><rect x="-10.0" y="-16.0" width="20.0" height="32.0" rx="6.4"/></g><g transform="translate(187.0 132.7) rotate(2.4)"><rect x="-12.0" y="-18.0" width="24.0" height="36.0" rx="7.7"/></g><g transform="translate(213.0 132.7) rotate(-2.4)"><rect x="-12.0" y="-18.0" width="24.0" height="36.0" rx="7.7"/></g><g transform="translate(236.6 130.9) rotate(-6.7)"><rect x="-10.0" y="-16.0" width="20.0" height="32.0" rx="6.4"/></g><g transform="translate(257.4 127.7) rotate(-10.4)"><rect x="-9.2" y="-16.5" width="18.5" height="33.0" rx="5.9"/></g><g transform="translate(276.1 123.7) rotate(-13.7)"><rect x="-7.8" y="-13.5" width="15.5" height="27.0" rx="5.0"/></g><g transform="translate(134.9 158.0) rotate(13.9)"><rect x="-8.2" y="-12.0" width="16.5" height="24.0" rx="5.3"/></g><g transform="translate(153.6 161.9) rotate(10.0)"><rect x="-8.8" y="-14.0" width="17.5" height="28.0" rx="5.6"/></g><g transform="translate(172.4 164.6) rotate(6.0)"><rect x="-8.5" y="-13.2" width="17.0" height="26.5" rx="5.4"/></g><g transform="translate(190.8 165.8) rotate(2.0)"><rect x="-8.2" y="-13.0" width="16.5" height="26.0" rx="5.3"/></g><g transform="translate(209.2 165.8) rotate(-2.0)"><rect x="-8.2" y="-13.0" width="16.5" height="26.0" rx="5.3"/></g><g transform="translate(227.6 164.6) rotate(-6.0)"><rect x="-8.5" y="-13.2" width="17.0" height="26.5" rx="5.4"/></g><g transform="translate(246.4 161.9) rotate(-10.0)"><rect x="-8.8" y="-14.0" width="17.5" height="28.0" rx="5.6"/></g><g transform="translate(265.1 158.0) rotate(-13.9)"><rect x="-8.2" y="-12.0" width="16.5" height="24.0" rx="5.3"/></g></svg></span><span class="wm-type"><span class="wm-name">The Dental Hub</span><em class="wm-by">by Dr Abdul Subhan</em></span>
       </a>
-      <div class="jump" data-jump><button class="nav-now" type="button" aria-expanded="false" aria-controls="jump-list" aria-label="Jump to a section" data-jump-btn><span class="nav-now-no" data-nav-no>01</span><span class="nav-now-label"><span data-nav-label>Welcome</span></span><i class="nav-now-chev" aria-hidden="true"></i></button><ol class="jump-list" id="jump-list" data-jump-list hidden><li><a href="#top"><span>01</span>Welcome</a></li><li><a href="#craft"><span>02</span>The craft</a></li><li><a href="#depth"><span>03</span>Below the surface</a></li><li><a href="#treatments"><span>04</span>Treatments</a></li><li><a href="#people"><span>05</span>The dentist</a></li><li><a href="#studio"><span>06</span>Before and after</a></li><li><a href="#scan"><span>07</span>X-rays</a></li><li><a href="#visit"><span>08</span>First visit</a></li><li><a href="#faq"><span>09</span>Questions</a></li><li><a href="#book"><span>10</span>Book a visit</a></li></ol></div>
     </div>
     <nav class="nav" aria-label="Primary">
-      <a href="#treatments"><span class="roll"><span data-t="Treatments">Treatments</span></span></a>
-      <a href="#visit"><span class="roll"><span data-t="First visit">First visit</span></span></a>
-      <a href="#faq"><span class="roll"><span data-t="Questions">Questions</span></span></a>
+      <div class="svc" data-svc><button type="button" class="nav-l" aria-expanded="false" aria-controls="svc-panel" data-nav-for="treatments">Treatments<svg class="smile" viewBox="0 0 40 9" aria-hidden="true"><path d="M2 2Q20 12 38 2"/></svg></button>
+        <div class="svc-panel" id="svc-panel" hidden>
+          <ul><li><a href="#treatments" data-tx="0"><b>Laser fillings</b><span>Repair a decayed tooth</span></a></li><li><a href="#treatments" data-tx="1"><b>Root canal treatment</b><span>Save an infected tooth</span></a></li><li><a href="#treatments" data-tx="2"><b>Scaling &amp; polishing</b><span>Clear tartar and stains</span></a></li><li><a href="#treatments" data-tx="3"><b>Braces</b><span>Straighten teeth, at any age</span></a></li><li><a href="#treatments" data-tx="4"><b>Crowns, bridges, implants &amp; dentures</b><span>Cover or replace a tooth</span></a></li></ul>
+          <div class="svc-side"><img src="assets/images/r-crowns.webp" alt="" loading="lazy" decoding="async"><p><b>Not sure what you need?</b> The first consultation is free.</p><a class="svc-book" href="#book">Book a free consultation</a></div>
+        </div>
+      </div>
+      <a class="nav-l" href="#people" data-nav-for="people">The dentist<svg class="smile" viewBox="0 0 40 9" aria-hidden="true"><path d="M2 2Q20 12 38 2"/></svg></a>
+      <a class="nav-l" href="#studio" data-nav-for="studio">Results<svg class="smile" viewBox="0 0 40 9" aria-hidden="true"><path d="M2 2Q20 12 38 2"/></svg></a>
+      <a class="nav-l" href="#visit" data-nav-for="visit">First visit<svg class="smile" viewBox="0 0 40 9" aria-hidden="true"><path d="M2 2Q20 12 38 2"/></svg></a>
     </nav>
     <div class="header-actions">
-      <a class="hdr-phone" href="#" data-phone-link hidden></a>
+      <a class="nav-wa nav-call" href="tel:+923489737489" aria-label="Call the clinic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3.500h2.800l1.500 4.200-2 1.500a12 12 0 0 0 6 6l1.500-2 4.200 1.500v2.800a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200Z"/></svg></a>
+      <a class="nav-wa" href="https://wa.me/923489737489" target="_blank" rel="noopener" aria-label="Message the clinic on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-open><span>Menu</span><i aria-hidden="true"></i></button>
-      <a class="hdr-cta nav-cta" href="#book"><span class="roll"><span data-t="Book a visit">Book a visit</span></span><span class="nav-cta-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="hdr-cta nav-cta" href="#book"><span class="roll"><span data-t="Book a visit">Book a visit</span></span></a>
     </div>
   </header>
 
@@ -102,7 +130,7 @@
       <ol class="menu-links menu-links-all">
         <li><a href="#top"><span>01</span>Welcome</a></li>
         <li><a href="#craft"><span>02</span>The craft</a></li>
-        <li><a href="#depth"><span>03</span>Below the surface</a></li>
+        <li><a href="#depth"><span>03</span>The exam</a></li>
         <li><a href="#treatments"><span>04</span>Treatments</a></li>
         <li><a href="#people"><span>05</span>The dentist</a></li>
         <li><a href="#studio"><span>06</span>Before and after</a></li>
@@ -113,12 +141,11 @@
       </ol>
       <div class="menu-side">
         <p class="label">Visit</p>
-        <p><a href="https://share.google/tJVbxlNZqHaSsEj5I" target="_blank" rel="noopener">Jan Medicose, Kashmir Road<br>Mansehra 21300</a></p>
+        <p><a href="https://www.google.com/maps?cid=15560541739093203290" target="_blank" rel="noopener">Jan Medicose, Kashmir Road<br>Mansehra 21300</a></p>
         <p class="label">Hours</p>
         <p>Mon to Sat, 9am to 7pm<br>Sunday closed · by appointment</p>
         <p class="label">Phone and WhatsApp</p>
         <p><a href="tel:+923489737489">0348 9737489</a><br><a href="mailto:subhanabdul1196@gmail.com">subhanabdul1196@gmail.com</a></p>
-        <a class="text-link" href="planned.html?p=new-patient-forms&amp;from=green.html">Patient forms <span aria-hidden="true">→</span></a>
       </div>
       <button class="menu-close" type="button" data-menu-close>Close <span aria-hidden="true">×</span></button>
       <p class="menu-mark" aria-hidden="true">HUB</p>
@@ -130,14 +157,18 @@
     <!-- 01 HERO: implant crown centre stage, headline wrapped around it -->
     <section class="hero" id="top" data-nav="Welcome" aria-labelledby="hero-title" data-drag-spin>
       <h1 class="display hero-h1" id="hero-title" data-intro data-chars data-hero-recede>
-        <span class="h1-a"><span class="ln"><span>Fillings, crowns</span></span><span class="ln"><span>and implants</span></span></span>
-        <span class="h1-b"><span class="ln"><span><b>that match</b></span></span><span class="ln"><span><b>your teeth.</b></span></span></span>
+        <span class="h1-a"><span class="ln"><span>The best</span></span><span class="ln"><span>dental clinic</span></span></span>
+        <span class="h1-b"><span class="ln"><span><b>in Mansehra.</b></span></span></span>
       </h1>
       <div class="hero-foot" data-hero-recede>
-        <p class="hero-sub" data-intro-fade>Dr Abdul Subhan’s dental clinic in Mansehra.</p>
+        <p class="hero-sub" data-intro-fade>Fillings, root canals, braces, crowns and implants by Dr Abdul Subhan.<span class="sub-2"> You’ll know the cost before anything starts.</span></p>
         <div class="hero-ctas" data-intro-fade>
-          <a class="btn-ghost" href="#craft"><span class="ring" aria-hidden="true">↓</span> See how it's made</a>
+          <a class="btn btn-solid btn-lg hero-book" href="#book">Book a free consultation</a>
+          <a class="hero-more" href="#treatments">See all treatments</a>
         </div>
+        <a class="g-card" data-intro-fade href="https://share.google/tJVbxlNZqHaSsEj5I" target="_blank" rel="noopener" aria-label="Rated 4.8 out of 5 on Google from 70 reviews. Read them on Google.">
+          <span class="g-badge"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.100-.4-4.500H24v8.500h11.800c-.5 2.800-2.100 5.100-4.400 6.700v5.500h7.100c4.200-3.800 6.600-9.500 6.600-16.200Z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7.100-5.500c-2 1.300-4.500 2.100-7.400 2.100-5.700 0-10.500-3.800-12.300-9H4.400v5.700A22 22 0 0 0 24 46Z"/><path fill="#FBBC05" d="M11.700 28.300a13.200 13.200 0 0 1 0-8.500v-5.700H4.400a22 22 0 0 0 0 19.800l7.300-5.600Z"/><path fill="#EA4335" d="M24 10.800c3.200 0 6.100 1.100 8.400 3.300l6.300-6.300A22 22 0 0 0 4.400 14.100l7.300 5.700c1.800-5.200 6.600-9 12.300-9Z"/></svg></span><span class="g-num">4.8</span><span class="g-body"><svg class="g-stars" viewBox="0 0 128 24" aria-hidden="true"><defs><clipPath id="gs1"><rect width="122.2" height="24"/></clipPath></defs><g class="off"><path transform="translate(0 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(26 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(52 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(78 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(104 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/></g><g class="on" clip-path="url(#gs1)"><path transform="translate(0 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(26 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(52 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(78 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(104 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/></g></svg><span class="g-count">70 Google reviews</span></span><span class="g-go" aria-hidden="true">Read</span>
+        </a>
       </div>
     </section>
 
@@ -153,10 +184,10 @@
     </section>
 
     <!-- 03 BELOW THE SURFACE: x-ray -->
-    <section class="chapter tall ch-depth" id="depth" data-nav="Below the surface" aria-labelledby="depth-title">
+    <section class="chapter tall ch-depth" id="depth" data-nav="The exam" aria-labelledby="depth-title">
       <div class="sticky">
         <div class="copy">
-          <p class="kicker"><span>03</span>Below the surface</p>
+          <p class="kicker"><span>03</span>The exam</p>
           <h2 class="display h2 reveal-lines" data-chars id="depth-title"><span class="ln"><span>Gums and bite</span></span><span class="ln"><span><b>before looks.</b></span></span></h2>
           <p class="lede reveal">Cosmetic work on unhealthy teeth doesn't last, so the exam comes first.</p>
         </div>
@@ -164,8 +195,21 @@
     </section>
 
     <!-- STATEMENT -->
-    <section class="statement" id="promise" aria-label="How we work">
-      <p class="display statement-text" data-words data-skew>Treating patients in Mansehra since November 2023.</p>
+    <section class="statement" id="promise" aria-label="Google reviews">
+      <a class="g-wall" href="https://share.google/tJVbxlNZqHaSsEj5I" target="_blank" rel="noopener" aria-label="Rated 4.8 out of 5 on Google from 70 reviews. Read them on Google.">
+        <span class="g-wall-num display">4.8</span>
+        <span class="g-wall-side"><svg class="g-stars" viewBox="0 0 128 24" aria-hidden="true"><defs><clipPath id="gs2"><rect width="122.2" height="24"/></clipPath></defs><g class="off"><path transform="translate(0 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(26 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(52 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(78 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(104 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/></g><g class="on" clip-path="url(#gs2)"><path transform="translate(0 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(26 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(52 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(78 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(104 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/></g></svg><span class="g-wall-t">out of 5, from 70 reviews</span></span>
+      </a>
+      <!-- Reviews. To add one, copy a <figure class="say">; the scroll length adjusts itself. -->
+      <div class="reel" id="reel" data-reel>
+        <div class="reel-stage">
+          <p class="kicker">Google reviews</p>
+          <figure class="say" data-scene><blockquote><p data-say>“I was very scared about root canal but Dr Subhan made it so easy.”</p></blockquote><figcaption><i aria-hidden="true">S</i><span><b>Sudais A.</b>Google review</span></figcaption></figure>
+          <figure class="say" data-scene><blockquote><p data-say>“Always makes me feel safe and comfortable.”</p></blockquote><figcaption><i aria-hidden="true">K</i><span><b>Khadija A.</b>Google review</span></figcaption></figure>
+          <figure class="say" data-scene><blockquote><p data-say>Siraj recommends the clinic to Mansehra for its hygiene and its experienced team.</p></blockquote><figcaption><i aria-hidden="true">S</i><span><b>Siraj U.</b>Google review</span></figcaption></figure>
+          <div class="reel-end" data-scene><svg class="g-stars" viewBox="0 0 128 24" aria-hidden="true"><defs><clipPath id="gs3"><rect width="122.2" height="24"/></clipPath></defs><g class="off"><path transform="translate(0 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(26 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(52 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(78 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(104 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/></g><g class="on" clip-path="url(#gs3)"><path transform="translate(0 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(26 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(52 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(78 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/><path transform="translate(104 0)" d="M12 1.800l3.150 6.600 7.250.95-5.300 5 1.330 7.200L12 18.050 5.570 21.550l1.330-7.200-5.300-5 7.250-.95z"/></g></svg><p>And 67 more.</p><div class="reel-go"><a class="is-main" href="#book">Book a visit</a><a href="https://share.google/tJVbxlNZqHaSsEj5I" target="_blank" rel="noopener"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.100-.4-4.500H24v8.500h11.800c-.5 2.800-2.100 5.100-4.400 6.700v5.500h7.100c4.200-3.800 6.600-9.500 6.600-16.200Z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7.100-5.500c-2 1.300-4.500 2.100-7.400 2.100-5.700 0-10.500-3.800-12.300-9H4.400v5.700A22 22 0 0 0 24 46Z"/><path fill="#FBBC05" d="M11.700 28.300a13.200 13.200 0 0 1 0-8.500v-5.700H4.400a22 22 0 0 0 0 19.800l7.300-5.600Z"/><path fill="#EA4335" d="M24 10.800c3.200 0 6.100 1.100 8.400 3.300l6.300-6.300A22 22 0 0 0 4.400 14.100l7.300 5.700c1.800-5.200 6.600-9 12.300-9Z"/></svg>View all 70 reviews</a></div></div>
+        </div>
+      </div>
     </section>
 
     <!-- 04 TREATMENTS: a centred card stack. Each card lands on top as you scroll; the last one slides back. -->
@@ -184,38 +228,38 @@
         </div>
         <ol class="stack">
         <li class="stack-card" style="--i:0">
-          <a href="planned.html?p=fillings&amp;from=green.html">
+          <a href="https://wa.me/923489737489?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20laser%20fillings%20at%20The%20Dental%20Hub." target="_blank" rel="noopener">
             <figure><img src="assets/images/dh-filling.webp" alt="A dental mirror shows filled back teeth (clinic photo)." loading="lazy" decoding="async" width="900" height="1100"></figure>
             <span class="stack-no" aria-hidden="true">01</span>
-            <h3>Laser fillings</h3>
+            <div class="stack-text"><h3>Laser fillings</h3><p>Decay is removed and the tooth is rebuilt in tooth-coloured material.</p><span class="stack-ask">Ask on WhatsApp <span aria-hidden="true">→</span></span></div>
           </a>
         </li>
         <li class="stack-card" style="--i:1">
-          <a href="planned.html?p=root-canal-treatment&amp;from=green.html">
-            <figure><img src="assets/images/r-crowns.webp" alt="" loading="lazy" decoding="async" width="900" height="1100"></figure>
+          <a href="https://wa.me/923489737489?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20root%20canal%20treatment%20at%20The%20Dental%20Hub." target="_blank" rel="noopener">
+            <figure><img src="assets/images/root-canal.webp" alt="Illustration of a tooth with its nerve and root canals showing inside." loading="lazy" decoding="async" width="900" height="1100"></figure>
             <span class="stack-no" aria-hidden="true">02</span>
-            <h3>Root canal treatment</h3>
+            <div class="stack-text"><h3>Root canal treatment</h3><p>The infected nerve comes out, the canals are cleaned and sealed, and you keep the tooth.</p><span class="stack-ask">Ask on WhatsApp <span aria-hidden="true">→</span></span></div>
           </a>
         </li>
         <li class="stack-card" style="--i:2">
-          <a href="planned.html?p=scaling-polishing&amp;from=green.html">
+          <a href="https://wa.me/923489737489?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20scaling%20and%20polishing%20at%20The%20Dental%20Hub." target="_blank" rel="noopener">
             <figure><img src="assets/images/dh-stains.webp" alt="Front teeth with brown stains, and the same teeth after cleaning (clinic photo)." loading="lazy" decoding="async" width="900" height="1100"></figure>
             <span class="stack-no" aria-hidden="true">03</span>
-            <h3>Scaling &amp; polishing</h3>
+            <div class="stack-text"><h3>Scaling &amp; polishing</h3><p>Hardened tartar and stains are lifted off. Brushing alone can’t do that.</p><span class="stack-ask">Ask on WhatsApp <span aria-hidden="true">→</span></span></div>
           </a>
         </li>
         <li class="stack-card" style="--i:3">
-          <a href="planned.html?p=orthodontics&amp;from=green.html">
+          <a href="https://wa.me/923489737489?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20braces%20at%20The%20Dental%20Hub." target="_blank" rel="noopener">
             <figure><img src="assets/images/dh-braces.webp" alt="Fixed braces on upper and lower teeth (clinic photo)." loading="lazy" decoding="async" width="900" height="1100"></figure>
             <span class="stack-no" aria-hidden="true">04</span>
-            <h3>Braces and orthodontics</h3>
+            <div class="stack-text"><h3>Braces and orthodontics</h3><p>Fixed braces ease teeth into line over months. Adults can have them too.</p><span class="stack-ask">Ask on WhatsApp <span aria-hidden="true">→</span></span></div>
           </a>
         </li>
         <li class="stack-card" style="--i:4">
-          <a href="planned.html?p=dental-implants&amp;from=green.html">
+          <a href="https://wa.me/923489737489?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20crowns%2C%20bridges%2C%20implants%20or%20dentures%20at%20The%20Dental%20Hub." target="_blank" rel="noopener">
             <figure><img src="assets/images/r-implant.webp" alt="" loading="lazy" decoding="async" width="900" height="1100"></figure>
             <span class="stack-no" aria-hidden="true">05</span>
-            <h3>Crowns, bridges, implants &amp; dentures</h3>
+            <div class="stack-text"><h3>Crowns, bridges, implants &amp; dentures</h3><p>For covering a damaged tooth, closing a gap or replacing a missing one.</p><span class="stack-ask">Ask on WhatsApp <span aria-hidden="true">→</span></span></div>
           </a>
         </li>
         </ol>
@@ -225,20 +269,27 @@
 
     <!-- 05 THE DENTIST: the treatment room fills the section, Dr Subhan's portrait sits
          in front of it, and the heading and his details sit along the bottom -->
-    <section class="dent2" id="people" data-nav="The dentist" aria-labelledby="people-title">
-      <figure class="dent2-bg" data-dent-room><img src="assets/images/dh-room.webp" alt="The treatment room at The Dental Hub: a dental chair, a red curtain and wooden cabinets." loading="lazy" decoding="async" width="1717" height="1162"></figure>
-      <div class="dent2-shade" aria-hidden="true"></div>
-      <figure class="dent2-portrait"><img src="assets/images/dh-dentist.webp" alt="Dr Abdul Subhan, in green scrubs and a mask, treating a patient." loading="lazy" decoding="async" width="1060" height="1432"><figcaption>Dr Abdul Subhan</figcaption></figure>
-      <div class="dent2-foot">
-        <div class="dent2-title">
-          <p class="kicker"><span>05</span>The dentist</p>
-          <h2 class="display h2 reveal-lines" data-chars id="people-title"><span class="ln"><span>Who you'll</span></span><span class="ln"><span><b>see.</b></span></span></h2>
+    <section class="cover" id="people" data-nav="The dentist" aria-labelledby="people-title">
+      <!-- Studio cover: the name stands behind him, the headline in front -->
+      <div class="cover-scene" data-dent-room>
+        <h2 class="cover-name" id="people-title"><span class="cover-first">Dr Abdul</span> <span class="cover-last">Subhan</span></h2>
+        <img class="cover-man" src="assets/images/dr-subhan-portrait.webp" alt="Dr Abdul Subhan standing in navy scrubs and glasses, hands in his pockets." loading="lazy" decoding="async" width="1024" height="1536">
+        <div class="cover-lines">
+          <p class="cover-kick">The dentist</p>
+          <p class="cover-deck reveal">One dentist sees you from the first look to the last polish.</p>
         </div>
-        <div class="dent2-id reveal">
-          <h3 class="dent2-name">Dr Abdul Subhan</h3>
-          <p class="dent2-role">BDS (Peshawar) · RDS (Pakistan) · General dentist</p>
-          <blockquote class="dent2-quote"><p>“Transforming smiles with gentle, expert care, so every visit feels comfortable, painless and confidence-boosting.”</p></blockquote>
-          <a class="dent-link" href="#book"><span class="roll"><span data-t="Ask him a question">Ask him a question</span></span> <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="feature">
+        <blockquote class="feature-quote"><p data-words>“Transforming smiles with gentle, expert care, so every visit feels comfortable, painless and confidence-boosting.”</p></blockquote>
+        <figure class="feature-shot reveal"><img src="assets/images/dh-dentist.webp" alt="Dr Abdul Subhan, in green scrubs and a mask, treating a patient." loading="lazy" decoding="async" width="1060" height="1432"><figcaption>In the treatment room</figcaption></figure>
+        <div class="feature-side reveal">
+          <dl class="feature-facts">
+            <div><dt>Trained</dt><dd>BDS, Peshawar</dd></div>
+            <div><dt>Registered</dt><dd>RDS, Pakistan</dd></div>
+            <div><dt>In Mansehra since</dt><dd>November 2023</dd></div>
+            <div><dt>Google rating</dt><dd>4.8 from 70 reviews</dd></div>
+          </dl>
+          <a class="btn btn-lg feature-book" href="#book">Book with Dr Subhan</a>
         </div>
       </div>
     </section>
@@ -247,7 +298,7 @@
     <section class="stack-section stack-post" id="studio" data-nav="Before and after" aria-labelledby="studio-title" data-stack>
       <div class="stack-sticky">
         <div class="stack-head">
-          <p class="kicker">From the clinic</p>
+          <p class="kicker"><span>06</span>From the clinic</p>
           <h2 class="display h2" id="studio-title">Before<br><b>and after.</b></h2>
           <p class="post-lede">Photos The Dental Hub has shared of its own patients' treatment. Results differ from person to person.</p>
         </div>
@@ -264,7 +315,7 @@
     <section class="chapter tall ch-scan" id="scan" data-no-contours data-nav="X-rays" aria-labelledby="scan-title">
       <div class="sticky">
         <div class="copy">
-          <p class="kicker"><span>06</span>X-rays</p>
+          <p class="kicker"><span>07</span>X-rays</p>
           <h2 class="display h2 reveal-lines" data-chars id="scan-title"><span class="ln"><span>See below</span></span><span class="ln"><span><b>the</b> <span class="fade">surface.</span></span></span></h2>
           <p class="lede reveal">Dental x-rays are taken at the clinic, so roots and bone are checked as well as what you can see.</p>
         </div>
@@ -275,15 +326,14 @@
     <section class="stack-section stack-steps" id="visit" data-nav="First visit" aria-labelledby="visit-title" data-stack>
       <div class="stack-sticky">
         <div class="stack-head">
-          <p class="kicker"><span>07</span>Three steps</p>
+          <p class="kicker"><span>08</span>Three steps</p>
           <h2 class="display h2" id="visit-title">Your first<br><b>visit.</b></h2>
         </div>
         <ol class="stack">
-          <li class="stack-card step"><div class="step-card has-vid"><video class="step-vid" data-autoplay muted loop playsinline preload="metadata" poster="assets/video/visit-talk.jpg" aria-label="A dentist welcomes a patient into the treatment room (stock video)"><source src="assets/video/visit-talk.mp4" type="video/mp4"></video><span class="step-no">01</span><h3>Talk</h3><p>Tell us what bothers you, or what you'd like to change.</p><span class="step-stamp" aria-hidden="true">Step 1 of 3</span></div></li>
-          <li class="stack-card step"><div class="step-card has-vid"><video class="step-vid" data-autoplay muted loop playsinline preload="metadata" poster="assets/video/visit-look.jpg" aria-label="A dentist checks a patient's teeth with a mirror (stock video)"><source src="assets/video/visit-look.mp4" type="video/mp4"></video><span class="step-no">02</span><h3>Look</h3><p>Teeth, gums and bite, checked properly. X-rays if needed.</p><span class="step-stamp" aria-hidden="true">Step 2 of 3</span></div></li>
-          <li class="stack-card step"><div class="step-card has-vid"><video class="step-vid" data-autoplay muted loop playsinline preload="metadata" poster="assets/video/visit-plan.jpg" aria-label="A dentist goes through an x-ray with a patient (stock video)"><source src="assets/video/visit-plan.mp4" type="video/mp4"></video><span class="step-no">03</span><h3>Plan</h3><p>Options and costs explained. Decide when you're ready.</p><span class="step-stamp" aria-hidden="true">Step 3 of 3</span></div></li>
+          <li class="stack-card step"><div class="step-card v-card v-1"><div class="v-talk" aria-hidden="true"><span class="v-me" style="--i:0">It hurts when I drink something cold.</span><span class="v-dr" style="--i:1">Which side?</span><span class="v-me" style="--i:2">Top left, at the back.</span></div><div class="v-copy"><span class="step-stamp" aria-hidden="true">Step 1 of 3</span><h3>Talk</h3><p>Tell us what bothers you, or what you’d like to change.</p></div></div></li>
+          <li class="stack-card step"><div class="step-card v-card v-2"><svg class="v-chart" viewBox="18 12 264 376" aria-hidden="true"><g class="t" transform="translate(136.5 37.1) rotate(-9.2)" style="--i:0"><path d="M-12.4 -3.6Q-12.4 -10.4 0 -10.4Q12.4 -10.4 12.4 -3.6Q7.4 10.4 0 10.4Q-7.4 10.4 -12.4 -3.6Z"/></g><g class="t" transform="translate(113.2 44.3) rotate(-25.0)" style="--i:1"><path d="M-10.1 -3.2Q-10.1 -9.2 0 -9.2Q10.1 -9.2 10.1 -3.2Q6.0 9.2 0 9.2Q-6.0 9.2 -10.1 -3.2Z"/></g><g class="t" transform="translate(93.5 56.5) rotate(-38.0)" style="--i:2"><path d="M-11.2 0Q-7.8 -11.9 0 -11.9Q7.8 -11.9 11.2 0Q7.8 10.7 0 10.7Q-7.8 10.7 -11.2 0Z"/></g><g class="t" transform="translate(76.8 72.5) rotate(-49.1)" style="--i:3"><path d="M-10.1 -6.8Q-10.1 -13.7 -5.0 -13.7Q0 -13.7 5.0 -13.7Q10.1 -13.7 10.1 -6.8Q9.4 0 10.1 6.8Q10.1 13.7 5.0 13.7Q0 13.7 -5.0 13.7Q-10.1 13.7 -10.1 6.8Q-9.4 0 -10.1 -6.8Z"/><path class="fis" d="M-5.0 0H5.0"/></g><g class="t" transform="translate(63.9 90.1) rotate(-58.2)" style="--i:4"><path d="M-10.1 -6.8Q-10.1 -13.7 -5.0 -13.7Q0 -13.7 5.0 -13.7Q10.1 -13.7 10.1 -6.8Q9.4 0 10.1 6.8Q10.1 13.7 5.0 13.7Q0 13.7 -5.0 13.7Q-10.1 13.7 -10.1 6.8Q-9.4 0 -10.1 -6.8Z"/><path class="fis" d="M-5.0 0H5.0"/></g><g class="t" transform="translate(51.9 113.7) rotate(-67.7)" style="--i:5"><path d="M-14.7 -5.6Q-14.7 -16.3 -5.0 -16.3Q0 -14.0 5.0 -16.3Q14.7 -16.3 14.7 -5.6Q13.6 0 14.7 5.6Q14.7 16.3 5.0 16.3Q0 14.0 -5.0 16.3Q-14.7 16.3 -14.7 5.6Q-13.6 0 -14.7 -5.6Z"/><path class="fis" d="M-8.5 1.6Q0 -2.6 8.5 1.6M-1.8 -9.0Q1.5 0 -1.5 9.0"/></g><g class="t" transform="translate(42.5 143.8) rotate(-77.6)" style="--i:6"><path d="M-14.1 -5.5Q-14.1 -16.0 -4.8 -16.0Q0 -13.8 4.8 -16.0Q14.1 -16.0 14.1 -5.5Q13.1 0 14.1 5.5Q14.1 16.0 4.8 16.0Q0 13.8 -4.8 16.0Q-14.1 16.0 -14.1 5.5Q-13.1 0 -14.1 -5.5Z"/><path class="fis" d="M-8.2 1.6Q0 -2.6 8.2 1.6M-1.7 -8.8Q1.4 0 -1.4 8.8"/></g><g class="t" transform="translate(38.5 172.3) rotate(-86.1)" style="--i:7"><path d="M-12.6 -4.8Q-12.6 -14.2 -4.3 -14.2Q0 -12.3 4.3 -14.2Q12.6 -14.2 12.6 -4.8Q11.8 0 12.6 4.8Q12.6 14.2 4.3 14.2Q0 12.3 -4.3 14.2Q-12.6 14.2 -12.6 4.8Q-11.8 0 -12.6 -4.8Z"/><path class="fis" d="M-7.3 1.4Q0 -2.3 7.3 1.4M-1.5 -7.8Q1.3 0 -1.3 7.8"/></g><g class="t" transform="translate(163.5 37.1) rotate(9.2)" style="--i:0"><path d="M-12.4 -3.6Q-12.4 -10.4 0 -10.4Q12.4 -10.4 12.4 -3.6Q7.4 10.4 0 10.4Q-7.4 10.4 -12.4 -3.6Z"/></g><g class="t" transform="translate(186.8 44.3) rotate(25.0)" style="--i:1"><path d="M-10.1 -3.2Q-10.1 -9.2 0 -9.2Q10.1 -9.2 10.1 -3.2Q6.0 9.2 0 9.2Q-6.0 9.2 -10.1 -3.2Z"/></g><g class="t" transform="translate(206.5 56.5) rotate(38.0)" style="--i:2"><path d="M-11.2 0Q-7.8 -11.9 0 -11.9Q7.8 -11.9 11.2 0Q7.8 10.7 0 10.7Q-7.8 10.7 -11.2 0Z"/></g><g class="t" transform="translate(223.2 72.5) rotate(49.1)" style="--i:3"><path d="M-10.1 -6.8Q-10.1 -13.7 -5.0 -13.7Q0 -13.7 5.0 -13.7Q10.1 -13.7 10.1 -6.8Q9.4 0 10.1 6.8Q10.1 13.7 5.0 13.7Q0 13.7 -5.0 13.7Q-10.1 13.7 -10.1 6.8Q-9.4 0 -10.1 -6.8Z"/><path class="fis" d="M-5.0 0H5.0"/></g><g class="t" transform="translate(236.1 90.1) rotate(58.2)" style="--i:4"><path d="M-10.1 -6.8Q-10.1 -13.7 -5.0 -13.7Q0 -13.7 5.0 -13.7Q10.1 -13.7 10.1 -6.8Q9.4 0 10.1 6.8Q10.1 13.7 5.0 13.7Q0 13.7 -5.0 13.7Q-10.1 13.7 -10.1 6.8Q-9.4 0 -10.1 -6.8Z"/><path class="fis" d="M-5.0 0H5.0"/></g><g class="t t-hit" transform="translate(248.1 113.7) rotate(67.7)" style="--i:5"><path d="M-14.7 -5.6Q-14.7 -16.3 -5.0 -16.3Q0 -14.0 5.0 -16.3Q14.7 -16.3 14.7 -5.6Q13.6 0 14.7 5.6Q14.7 16.3 5.0 16.3Q0 14.0 -5.0 16.3Q-14.7 16.3 -14.7 5.6Q-13.6 0 -14.7 -5.6Z"/><path class="fis" d="M-8.5 1.6Q0 -2.6 8.5 1.6M-1.8 -9.0Q1.5 0 -1.5 9.0"/></g><g class="t" transform="translate(257.5 143.8) rotate(77.6)" style="--i:6"><path d="M-14.1 -5.5Q-14.1 -16.0 -4.8 -16.0Q0 -13.8 4.8 -16.0Q14.1 -16.0 14.1 -5.5Q13.1 0 14.1 5.5Q14.1 16.0 4.8 16.0Q0 13.8 -4.8 16.0Q-14.1 16.0 -14.1 5.5Q-13.1 0 -14.1 -5.5Z"/><path class="fis" d="M-8.2 1.6Q0 -2.6 8.2 1.6M-1.7 -8.8Q1.4 0 -1.4 8.8"/></g><g class="t" transform="translate(261.5 172.3) rotate(86.1)" style="--i:7"><path d="M-12.6 -4.8Q-12.6 -14.2 -4.3 -14.2Q0 -12.3 4.3 -14.2Q12.6 -14.2 12.6 -4.8Q11.8 0 12.6 4.8Q12.6 14.2 4.3 14.2Q0 12.3 -4.3 14.2Q-12.6 14.2 -12.6 4.8Q-11.8 0 -12.6 -4.8Z"/><path class="fis" d="M-7.3 1.4Q0 -2.3 7.3 1.4M-1.5 -7.8Q1.3 0 -1.3 7.8"/></g><g class="t" transform="translate(141.8 353.6) rotate(6.0)" style="--i:8"><path d="M-7.4 3.0Q-7.4 8.5 0 8.5Q7.4 8.5 7.4 3.0Q4.5 -8.5 0 -8.5Q-4.5 -8.5 -7.4 3.0Z"/></g><g class="t" transform="translate(125.2 350.0) rotate(18.3)" style="--i:9"><path d="M-8.3 3.1Q-8.3 9.0 0 9.0Q8.3 9.0 8.3 3.1Q5.0 -9.0 0 -9.0Q-5.0 -9.0 -8.3 3.1Z"/></g><g class="t" transform="translate(107.7 341.9) rotate(30.9)" style="--i:10"><path d="M-9.5 0Q-6.6 10.8 0 10.8Q6.6 10.8 9.5 0Q6.6 -9.7 0 -9.7Q-6.6 -9.7 -9.5 0Z"/></g><g class="t" transform="translate(91.1 329.4) rotate(42.8)" style="--i:11"><path d="M-9.8 -5.5Q-9.8 -11.1 -4.9 -11.1Q0 -11.1 4.9 -11.1Q9.8 -11.1 9.8 -5.5Q9.1 0 9.8 5.5Q9.8 11.1 4.9 11.1Q0 11.1 -4.9 11.1Q-9.8 11.1 -9.8 5.5Q-9.1 0 -9.8 -5.5Z"/><path class="fis" d="M-4.9 0H4.9"/></g><g class="t" transform="translate(76.7 313.3) rotate(53.2)" style="--i:12"><path d="M-9.9 -5.8Q-9.9 -11.7 -5.0 -11.7Q0 -11.7 5.0 -11.7Q9.9 -11.7 9.9 -5.8Q9.2 0 9.9 5.8Q9.9 11.7 5.0 11.7Q0 11.7 -5.0 11.7Q-9.9 11.7 -9.9 5.8Q-9.2 0 -9.9 -5.8Z"/><path class="fis" d="M-5.0 0H5.0"/></g><g class="t" transform="translate(62.6 289.9) rotate(64.4)" style="--i:13"><path d="M-15.4 -5.0Q-15.4 -14.8 -5.2 -14.8Q0 -12.7 5.2 -14.8Q15.4 -14.8 15.4 -5.0Q14.3 0 15.4 5.0Q15.4 14.8 5.2 14.8Q0 12.7 -5.2 14.8Q-15.4 14.8 -15.4 5.0Q-14.3 0 -15.4 -5.0Z"/><path class="fis" d="M-8.9 1.5Q0 -2.4 8.9 1.5M-1.8 -8.1Q1.5 0 -1.5 8.1"/></g><g class="t" transform="translate(51.5 259.0) rotate(75.8)" style="--i:14"><path d="M-14.6 -4.9Q-14.6 -14.5 -5.0 -14.5Q0 -12.5 5.0 -14.5Q14.6 -14.5 14.6 -4.9Q13.6 0 14.6 4.9Q14.6 14.5 5.0 14.5Q0 12.5 -5.0 14.5Q-14.6 14.5 -14.6 4.9Q-13.6 0 -14.6 -4.9Z"/><path class="fis" d="M-8.5 1.4Q0 -2.3 8.5 1.4M-1.8 -8.0Q1.5 0 -1.5 8.0"/></g><g class="t" transform="translate(46.6 228.6) rotate(85.5)" style="--i:15"><path d="M-13.8 -4.6Q-13.8 -13.6 -4.7 -13.6Q0 -11.7 4.7 -13.6Q13.8 -13.6 13.8 -4.6Q12.8 0 13.8 4.6Q13.8 13.6 4.7 13.6Q0 11.7 -4.7 13.6Q-13.8 13.6 -13.8 4.6Q-12.8 0 -13.8 -4.6Z"/><path class="fis" d="M-8.0 1.4Q0 -2.2 8.0 1.4M-1.7 -7.5Q1.4 0 -1.4 7.5"/></g><g class="t" transform="translate(158.2 353.6) rotate(-6.0)" style="--i:8"><path d="M-7.4 3.0Q-7.4 8.5 0 8.5Q7.4 8.5 7.4 3.0Q4.5 -8.5 0 -8.5Q-4.5 -8.5 -7.4 3.0Z"/></g><g class="t" transform="translate(174.8 350.0) rotate(-18.3)" style="--i:9"><path d="M-8.3 3.1Q-8.3 9.0 0 9.0Q8.3 9.0 8.3 3.1Q5.0 -9.0 0 -9.0Q-5.0 -9.0 -8.3 3.1Z"/></g><g class="t" transform="translate(192.3 341.9) rotate(-30.9)" style="--i:10"><path d="M-9.5 0Q-6.6 10.8 0 10.8Q6.6 10.8 9.5 0Q6.6 -9.7 0 -9.7Q-6.6 -9.7 -9.5 0Z"/></g><g class="t" transform="translate(208.9 329.4) rotate(-42.8)" style="--i:11"><path d="M-9.8 -5.5Q-9.8 -11.1 -4.9 -11.1Q0 -11.1 4.9 -11.1Q9.8 -11.1 9.8 -5.5Q9.1 0 9.8 5.5Q9.8 11.1 4.9 11.1Q0 11.1 -4.9 11.1Q-9.8 11.1 -9.8 5.5Q-9.1 0 -9.8 -5.5Z"/><path class="fis" d="M-4.9 0H4.9"/></g><g class="t" transform="translate(223.3 313.3) rotate(-53.2)" style="--i:12"><path d="M-9.9 -5.8Q-9.9 -11.7 -5.0 -11.7Q0 -11.7 5.0 -11.7Q9.9 -11.7 9.9 -5.8Q9.2 0 9.9 5.8Q9.9 11.7 5.0 11.7Q0 11.7 -5.0 11.7Q-9.9 11.7 -9.9 5.8Q-9.2 0 -9.9 -5.8Z"/><path class="fis" d="M-5.0 0H5.0"/></g><g class="t" transform="translate(237.4 289.9) rotate(-64.4)" style="--i:13"><path d="M-15.4 -5.0Q-15.4 -14.8 -5.2 -14.8Q0 -12.7 5.2 -14.8Q15.4 -14.8 15.4 -5.0Q14.3 0 15.4 5.0Q15.4 14.8 5.2 14.8Q0 12.7 -5.2 14.8Q-15.4 14.8 -15.4 5.0Q-14.3 0 -15.4 -5.0Z"/><path class="fis" d="M-8.9 1.5Q0 -2.4 8.9 1.5M-1.8 -8.1Q1.5 0 -1.5 8.1"/></g><g class="t" transform="translate(248.5 259.0) rotate(-75.8)" style="--i:14"><path d="M-14.6 -4.9Q-14.6 -14.5 -5.0 -14.5Q0 -12.5 5.0 -14.5Q14.6 -14.5 14.6 -4.9Q13.6 0 14.6 4.9Q14.6 14.5 5.0 14.5Q0 12.5 -5.0 14.5Q-14.6 14.5 -14.6 4.9Q-13.6 0 -14.6 -4.9Z"/><path class="fis" d="M-8.5 1.4Q0 -2.3 8.5 1.4M-1.8 -8.0Q1.5 0 -1.5 8.0"/></g><g class="t" transform="translate(253.4 228.6) rotate(-85.5)" style="--i:15"><path d="M-13.8 -4.6Q-13.8 -13.6 -4.7 -13.6Q0 -11.7 4.7 -13.6Q13.8 -13.6 13.8 -4.6Q12.8 0 13.8 4.6Q13.8 13.6 4.7 13.6Q0 11.7 -4.7 13.6Q-13.8 13.6 -13.8 4.6Q-12.8 0 -13.8 -4.6Z"/><path class="fis" d="M-8.0 1.4Q0 -2.2 8.0 1.4M-1.7 -7.5Q1.4 0 -1.4 7.5"/></g><circle class="v-ring" cx="248.1" cy="113.7" r="25.3" pathLength="100"/><path class="v-lead" d="M220.8 113.7H202.8"/><text x="197.8" y="110.7" text-anchor="end">Upper left</text><text x="197.8" y="126.7" text-anchor="end">molar</text></svg><div class="v-copy"><span class="step-stamp" aria-hidden="true">Step 2 of 3</span><h3>Look</h3><p>Teeth, gums and bite, checked properly. X-rays if needed.</p></div></div></li>
+          <li class="stack-card step"><div class="step-card v-card v-3"><div class="v-plan" aria-hidden="true"><p>Your plan <i>Example</i></p><dl><div style="--i:0"><dt>Tooth</dt><dd>Upper left molar</dd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.500 10.500 8.500 14.500 15.500 6"/></svg></div><div style="--i:1"><dt>Treatment</dt><dd>Tooth-coloured filling</dd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.500 10.500 8.500 14.500 15.500 6"/></svg></div><div style="--i:2"><dt>Cost</dt><dd>Known before we start</dd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.500 10.500 8.500 14.500 15.500 6"/></svg></div><div style="--i:3"><dt>Start</dt><dd>When you’re ready</dd><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.500 10.500 8.500 14.500 15.500 6"/></svg></div></dl></div><div class="v-copy"><span class="step-stamp" aria-hidden="true">Step 3 of 3</span><h3>Plan</h3><p>Options and costs explained. Decide when you’re ready.</p></div></div></li>
         </ol>
-        <div class="stack-count" aria-hidden="true"><span data-stack-no>01</span><span class="stack-of">/ 03</span></div>
       </div>
     </section>
 
@@ -291,7 +341,7 @@
          conversation, patient asking and dentist answering the open question -->
     <section class="faq2" id="faq" data-nav="Questions" aria-labelledby="faq-title">
       <div class="faq2-side">
-        <p class="kicker"><span>08</span>Ask anything</p>
+        <p class="kicker"><span>09</span>Ask anything</p>
         <h2 class="display h2" id="faq-title">Questions</h2>
         <div class="chat" data-chat aria-hidden="true">
           <svg class="chat-art" viewBox="0 0 420 300" role="presentation">
@@ -334,6 +384,10 @@
           <summary><span class="q-no">04</span><span class="q-text">Will I know the cost before treatment starts?</span><span class="q-ico" aria-hidden="true"></span></summary>
           <div class="q-body"><p>Yes. The dentist explains your options and what each costs before treatment starts.</p></div>
         </details>
+        <details class="q-card" name="faq" data-q="4" data-short="Kashmir Road, with free parking.">
+          <summary><span class="q-no">05</span><span class="q-text">Where are you, and is it easy to get in?</span><span class="q-ico" aria-hidden="true"></span></summary>
+          <div class="q-body"><p>Jan Medicose, Kashmir Road, Mansehra 21300. Parking is free and there is wheelchair-accessible seating. Visits are by appointment. You can also email <a href="mailto:subhanabdul1196@gmail.com">subhanabdul1196@gmail.com</a>.</p></div>
+        </details>
       </div>
     </section>
 
@@ -341,19 +395,13 @@
     <section class="book book2 book3" id="book" data-nav="Book a visit" aria-labelledby="book-title">
       <div class="book2-glow" aria-hidden="true"></div>
       <div class="book-copy book-head">
-        <p class="kicker"><span>09</span>Book</p>
+        <p class="kicker"><span>10</span>Book</p>
         <h2 class="display h2 reveal-lines" data-chars id="book-title"><span class="ln"><span>Book a visit,</span></span><span class="ln"><span><b>or just ask.</b></span></span></h2>
-        <p class="reach-line">
-          <a href="https://wa.me/923489737489"><span>WhatsApp</span> 0348 9737489</a>
-          <a href="tel:+923489737489"><span>Call</span> 0348 9737489</a>
-          <a href="mailto:subhanabdul1196@gmail.com"><span>Email</span> subhanabdul1196@gmail.com</a>
-          <a class="reach-addr" href="https://share.google/tJVbxlNZqHaSsEj5I" target="_blank" rel="noopener"><span>Visit</span> Jan Medicose, Kashmir Road, Mansehra 21300</a>
-          <span class="reach-addr"><span>Hours</span> Mon to Sat, 9am to 7pm · Sunday closed</span>
+        <p class="bk-go">
+          <a class="is-main" href="https://wa.me/923489737489" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>WhatsApp</a>
+          <a href="tel:+923489737489" aria-label="Call 0348 9737489"><svg viewBox="0 0 24 24"><path d="M6.500 3.500h2.800l1.500 4.200-2 1.500a12 12 0 0 0 6 6l1.500-2 4.200 1.500v2.800a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200Z"/></svg>Call</a>
         </p>
-        <p class="reach-meta">
-          <a href="https://share.google/tJVbxlNZqHaSsEj5I" target="_blank" rel="noopener"><b aria-hidden="true">★</b> 4.8 on Google <span>(70 reviews)</span></a>
-          <span>By appointment</span><span>Free parking</span><span>Wheelchair-accessible seating</span>
-        </p>
+        <p class="bk-when">Monday to Saturday, 9am to 7pm<br><a href="https://www.google.com/maps?cid=15560541739093203290" target="_blank" rel="noopener">Kashmir Road, Mansehra</a></p>
       </div>
 
       <!-- Wall calendar frame around the live GoHighLevel booking calendar (Free Consultation).
@@ -368,7 +416,7 @@
               <p class="wc-title" id="wc-title">Book a free consultation</p>
               <p class="wc-note">30 minutes · times in your time zone</p>
             </div>
-            <iframe class="ghl-frame ghl-cal" src="https://links.growthgenie.pro/widget/booking/fd0TZUWicyEtpzkS3IhZ" title="Book a free consultation at The Dental Hub" id="fd0TZUWicyEtpzkS3IhZ_cal"></iframe>
+            <iframe class="ghl-frame ghl-cal" loading="lazy" src="https://links.growthgenie.pro/widget/booking/fd0TZUWicyEtpzkS3IhZ" title="Book a free consultation at The Dental Hub" id="fd0TZUWicyEtpzkS3IhZ_cal"></iframe>
             <p class="wc-alt">Calendar not loading? <a href="https://links.growthgenie.pro/widget/booking/fd0TZUWicyEtpzkS3IhZ" target="_blank" rel="noopener">Open it in a new tab</a> or WhatsApp <a href="https://wa.me/923489737489">0348 9737489</a>.</p>
           </div>
         </div>
@@ -377,31 +425,90 @@
       <!-- Questions: the GoHighLevel "Website Enquiry" form (starts workflow 01 New website enquiry) -->
       <div class="book-form ask-form ghl-ask" data-book-form aria-labelledby="ask-title" tabindex="-1">
         <div class="form-top"><p class="form-title" id="ask-title">Ask a question</p><p class="form-sub">Reception calls or messages you back.</p></div>
-        <iframe class="ghl-frame ghl-form" src="https://links.growthgenie.pro/widget/form/kuHXcUD8r2BvTCRtM3oG" title="Ask The Dental Hub a question" id="inline-kuHXcUD8r2BvTCRtM3oG" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="Website Enquiry" data-height="620" data-layout-iframe-id="inline-kuHXcUD8r2BvTCRtM3oG" data-form-id="kuHXcUD8r2BvTCRtM3oG"></iframe>
+        <iframe class="ghl-frame ghl-form" loading="lazy" src="https://links.growthgenie.pro/widget/form/kuHXcUD8r2BvTCRtM3oG" title="Ask The Dental Hub a question" id="inline-kuHXcUD8r2BvTCRtM3oG" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="Website Enquiry" data-height="620" data-layout-iframe-id="inline-kuHXcUD8r2BvTCRtM3oG" data-form-id="kuHXcUD8r2BvTCRtM3oG"></iframe>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-cols">
-      <nav aria-label="Treatments"><p>Treatments</p><a href="planned.html?p=scaling-polishing&amp;from=green.html">Scaling &amp; polishing</a><a href="planned.html?p=root-canal-treatment&amp;from=green.html">Root canal treatment</a><a href="planned.html?p=fillings&amp;from=green.html">Laser fillings</a><a href="planned.html?p=restorative-dentistry&amp;from=green.html">Crowns &amp; bridges</a><a href="planned.html?p=dental-implants&amp;from=green.html">Implants</a><a href="planned.html?p=orthodontics&amp;from=green.html">Orthodontic treatment</a><a href="planned.html?p=extractions&amp;from=green.html">Extractions</a><a href="planned.html?p=dentures&amp;from=green.html">Dentures</a></nav>
-      <nav aria-label="Practice"><p>Practice</p><a href="planned.html?p=meet-the-dentist&amp;from=green.html">Dr Abdul Subhan</a><a href="planned.html?p=new-patients&amp;from=green.html">New patients</a><a href="planned.html?p=contact&amp;from=green.html">Contact</a><a href="planned.html?p=privacy&amp;from=green.html">Privacy</a></nav>
-      <p class="footer-note">The Dental Hub by Dr Abdul Subhan · Jan Medicose, Kashmir Road, Mansehra 21300 · 0348 9737489 · Mon to Sat, 9am to 7pm · <a href="https://www.facebook.com/p/Dr-Abdul-Subhan-61583826400131/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@drabdulsubhan" target="_blank" rel="noopener">TikTok</a>. The 3D teeth are illustrations. Site by Growth Genie.</p>
+  <footer class="footer foot">
+    <div class="foot-grid">
+      <div class="foot-id"><svg class="foot-smile" aria-hidden="true" viewBox="104 98 192 92"><path class="gum" d="M124.0 106.8L130.0 108.2L136.0 109.4L142.0 110.6L148.0 111.7L154.0 112.6L160.0 113.4L166.0 114.2L172.0 114.7L178.0 115.2L184.0 115.6L190.0 115.8L196.0 116.0L202.0 116.0L208.0 115.9L214.0 115.7L220.0 115.4L226.0 114.9L232.0 114.4L238.0 113.7L244.0 112.9L250.0 112.0L256.0 111.0L262.0 109.8L268.0 108.6L274.0 107.2"/><path class="gum" d="M133.0 172.5L139.0 173.9L145.0 175.3L151.0 176.4L157.0 177.5L163.0 178.4L169.0 179.2L175.0 179.8L181.0 180.3L187.0 180.7L193.0 180.9L199.0 181.0L205.0 181.0L211.0 180.8L217.0 180.5L223.0 180.0L229.0 179.4L235.0 178.7L241.0 177.8L247.0 176.8L253.0 175.7L259.0 174.4L265.0 173.0"/><g transform="translate(123.9 123.7) rotate(13.7)"><rect x="-7.8" y="-13.5" width="15.5" height="27.0" rx="5.0"/></g><g transform="translate(142.6 127.7) rotate(10.4)"><rect x="-9.2" y="-16.5" width="18.5" height="33.0" rx="5.9"/></g><g transform="translate(163.4 130.9) rotate(6.7)"><rect x="-10.0" y="-16.0" width="20.0" height="32.0" rx="6.4"/></g><g transform="translate(187.0 132.7) rotate(2.4)"><rect x="-12.0" y="-18.0" width="24.0" height="36.0" rx="7.7"/></g><g transform="translate(213.0 132.7) rotate(-2.4)"><rect x="-12.0" y="-18.0" width="24.0" height="36.0" rx="7.7"/></g><g transform="translate(236.6 130.9) rotate(-6.7)"><rect x="-10.0" y="-16.0" width="20.0" height="32.0" rx="6.4"/></g><g transform="translate(257.4 127.7) rotate(-10.4)"><rect x="-9.2" y="-16.5" width="18.5" height="33.0" rx="5.9"/></g><g transform="translate(276.1 123.7) rotate(-13.7)"><rect x="-7.8" y="-13.5" width="15.5" height="27.0" rx="5.0"/></g><g transform="translate(134.9 158.0) rotate(13.9)"><rect x="-8.2" y="-12.0" width="16.5" height="24.0" rx="5.3"/></g><g transform="translate(153.6 161.9) rotate(10.0)"><rect x="-8.8" y="-14.0" width="17.5" height="28.0" rx="5.6"/></g><g transform="translate(172.4 164.6) rotate(6.0)"><rect x="-8.5" y="-13.2" width="17.0" height="26.5" rx="5.4"/></g><g transform="translate(190.8 165.8) rotate(2.0)"><rect x="-8.2" y="-13.0" width="16.5" height="26.0" rx="5.3"/></g><g transform="translate(209.2 165.8) rotate(-2.0)"><rect x="-8.2" y="-13.0" width="16.5" height="26.0" rx="5.3"/></g><g transform="translate(227.6 164.6) rotate(-6.0)"><rect x="-8.5" y="-13.2" width="17.0" height="26.5" rx="5.4"/></g><g transform="translate(246.4 161.9) rotate(-10.0)"><rect x="-8.8" y="-14.0" width="17.5" height="28.0" rx="5.6"/></g><g transform="translate(265.1 158.0) rotate(-13.9)"><rect x="-8.2" y="-12.0" width="16.5" height="24.0" rx="5.3"/></g></svg><p class="foot-name">The Dental Hub</p><p class="foot-by">by Dr Abdul Subhan</p></div>
+      <nav class="foot-tx" aria-labelledby="ft-t"><h2 id="ft-t">Treatments</h2><div><a href="#treatments" data-tx="0">Laser fillings</a><a href="#treatments" data-tx="1">Root canal</a><a href="#treatments" data-tx="2">Scaling &amp; polishing</a><a href="#treatments" data-tx="3">Braces</a><a href="#treatments" data-tx="4">Crowns &amp; bridges</a><a href="#treatments" data-tx="4">Implants</a><a href="#treatments" data-tx="4">Dentures</a><a href="#book">Extractions</a></div></nav>
+      <nav class="foot-cl" aria-labelledby="ft-c"><h2 id="ft-c">The clinic</h2><div><a href="#people">Dr Abdul Subhan</a><a href="#visit">First visit</a><a href="#faq">Questions</a><a href="#book">Book a visit</a></div></nav>
+      <section class="foot-ct" aria-label="Contact">
+        <a href="tel:+923489737489"><i class="fi line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.500 3.500h2.800l1.500 4.200-2 1.500a12 12 0 0 0 6 6l1.500-2 4.200 1.500v2.800a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200Z"/></svg></i><span><small>Call</small><b>0348 9737489</b></span></a>
+        <a href="https://wa.me/923489737489" target="_blank" rel="noopener"><i class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg></i><span><small>WhatsApp</small><b>Message us</b></span></a>
+        <a class="foot-map" href="https://www.google.com/maps?cid=15560541739093203290" target="_blank" rel="noopener" aria-label="Directions to Jan Medicose, Kashmir Road, Mansehra"><i class="fi line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21ZM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z"/></svg></i><span><small>Kashmir Road, Mansehra</small><b>Get directions</b></span></a>
+        <div><i class="fi line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5.200l3.300 2"/></svg></i><span><small>Monday to Saturday</small><b>9am to 7pm</b></span></div>
+      </section>
+    </div>
+    <div class="foot-end">
+      <p class="foot-soc"><a href="https://www.facebook.com/p/Dr-Abdul-Subhan-61583826400131/" target="_blank" rel="noopener"><i class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 8.500V6.800c0-.8.5-1 .9-1H17V2.100L14 2c-3.300 0-4 2.400-4 4v2.500H7.500v3.800H10V22h4v-9.700h2.900l.4-3.800z"/></svg></i>Facebook</a><a href="https://www.tiktok.com/@drabdulsubhan" target="_blank" rel="noopener"><i class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></i>TikTok</a></p>
+      <p>The 3D teeth are illustrations. Site by Growth Genie.</p>
     </div>
     <p class="footer-mark footer-tone" aria-hidden="true"><b>The Dental</b>&nbsp;<i>Hub.</i></p>
   </footer>
 
-  <div class="mobile-book mb-duo" data-mobile-book>
-    <a class="btn btn-solid" href="https://wa.me/923489737489"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>WhatsApp</a>
-    <a class="btn mb-call" href="tel:+923489737489">Call</a>
-  </div>
+  <!-- Phones only: app-style tabs and sheet (js/site/app.js) -->
+  <nav class="tabs" data-tabs aria-label="App">
+    <svg class="tab-bg" aria-hidden="true"><defs><linearGradient id="tab-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8DB074"/><stop offset="1" stop-color="#24502F"/></linearGradient></defs><path/></svg>
+    <i class="tab-ball" aria-hidden="true"></i>
+    <a href="#top" data-tab="home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M10.700 3.900 4.900 8.300A2.300 2.300 0 0 0 4 10.100v7.400A2.500 2.500 0 0 0 6.500 20h11a2.500 2.500 0 0 0 2.500-2.500v-7.400a2.300 2.300 0 0 0-.9-1.800l-5.800-4.400a2.200 2.200 0 0 0-2.600 0Z"/><path class="d" d="M9 14.300q3 2.600 6 0"/></svg><span>Home</span></a>
+    <a href="#treatments" data-tab="treatments"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M7.600 3.500C4.700 3.500 3.200 5.900 3.700 8.900c.3 1.900 1.200 2.900 1.500 5 .4 2.600.6 6.600 2.500 6.600 2.100 0 1.600-5.700 4.300-5.700s2.200 5.700 4.300 5.700c1.900 0 2.100-4 2.500-6.600.3-2.100 1.200-3.100 1.500-5 .5-3-1-5.400-3.900-5.400-1.900 0-2.800 1-4.400 1s-2.500-1-4.400-1Z"/></svg><span>Treatments</span></a>
+    <a href="#book" data-tab="book" class="tab-book"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M6.500 5h11A2.500 2.500 0 0 1 20 7.500v10a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 17.500v-10A2.500 2.500 0 0 1 6.500 5ZM8.500 3v3.500M15.500 3v3.500"/><path class="d" d="M12 10v5.500M9.250 12.750h5.500"/></svg><span>Book</span></a>
+    <button type="button" data-tab="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M6.500 4h11A2.500 2.500 0 0 1 20 6.500v7a2.500 2.500 0 0 1-2.500 2.500H11l-4.500 4v-4A2.500 2.500 0 0 1 4 13.500v-7A2.500 2.500 0 0 1 6.500 4Z"/><path class="d" d="M8.500 10h.01M12 10h.01M15.500 10h.01"/></svg><span>Chat</span></button>
+    <button type="button" data-tab="more" data-sheet-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M6 4.500h2.500A1.500 1.500 0 0 1 10 6v2.500A1.500 1.500 0 0 1 8.500 10H6a1.500 1.500 0 0 1-1.500-1.500V6A1.500 1.500 0 0 1 6 4.500ZM15.500 4.500H18A1.500 1.500 0 0 1 19.500 6v2.500A1.500 1.500 0 0 1 18 10h-2.500A1.500 1.500 0 0 1 14 8.500V6a1.500 1.500 0 0 1 1.500-1.500ZM6 14h2.500a1.500 1.500 0 0 1 1.500 1.500V18a1.500 1.500 0 0 1-1.500 1.500H6A1.500 1.500 0 0 1 4.500 18v-2.500A1.500 1.500 0 0 1 6 14ZM15.500 14H18a1.500 1.500 0 0 1 1.500 1.500V18a1.500 1.500 0 0 1-1.500 1.500h-2.500A1.500 1.500 0 0 1 14 18v-2.500a1.500 1.500 0 0 1 1.500-1.500Z"/></svg><span>More</span></button>
+  </nav>
+  <dialog class="sheet" data-sheet aria-labelledby="sheet-title">
+    <div class="sheet-in" data-lenis-prevent>
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="sheet-head"><div><h2 id="sheet-title">The Dental Hub</h2><p class="sheet-status" data-status>Mon to Sat, 9am to 7pm</p></div><button type="button" class="sheet-x" data-sheet-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="sheet-acts">
+        <a href="tel:+923489737489"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3.500h2.800l1.500 4.200-2 1.500a12 12 0 0 0 6 6l1.500-2 4.200 1.500v2.800a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200Z"/></svg>Call</a>
+        <a class="fill" href="https://wa.me/923489737489" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>WhatsApp</a>
+        <a href="https://share.google/tJVbxlNZqHaSsEj5I" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21ZM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z"/></svg>Directions</a>
+      </div>
+      <ul class="sheet-list"><li><a href="#people"><span><b>Dr Abdul Subhan</b><small>Meet the dentist</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></li><li><a href="#studio"><span><b>Before and after</b><small>Photos from the clinic</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></li><li><a href="#visit"><span><b>Your first visit</b><small>Three steps</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></li><li><a href="#faq"><span><b>Questions</b><small>Costs, pain, timings</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></li></ul>
+      <ul class="sheet-list">
+        <li><a href="https://share.google/tJVbxlNZqHaSsEj5I" target="_blank" rel="noopener"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.100-.4-4.500H24v8.500h11.800c-.5 2.800-2.100 5.100-4.400 6.700v5.500h7.100c4.200-3.800 6.600-9.500 6.600-16.200Z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7.100-5.500c-2 1.300-4.500 2.100-7.400 2.100-5.700 0-10.500-3.800-12.300-9H4.400v5.700A22 22 0 0 0 24 46Z"/><path fill="#FBBC05" d="M11.700 28.300a13.200 13.200 0 0 1 0-8.500v-5.700H4.400a22 22 0 0 0 0 19.800l7.300-5.600Z"/><path fill="#EA4335" d="M24 10.800c3.200 0 6.100 1.100 8.400 3.300l6.300-6.300A22 22 0 0 0 4.400 14.100l7.300 5.700c1.800-5.200 6.600-9 12.300-9Z"/></svg><span><b>4.8 on Google</b><small>70 reviews</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></li>
+        <li><button type="button" data-install hidden><img src="assets/icons/icon-192.png" alt="" width="34" height="34" loading="lazy"><span><b>Add to home screen</b><small>Open the clinic like an app</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></button><p class="sheet-how" data-install-how hidden>Tap your browser’s Share button, then choose “Add to Home Screen”.</p></li>
+      </ul>
+      <p class="sheet-foot">Jan Medicose, Kashmir Road, Mansehra 21300<br>Mon to Sat, 9am to 7pm. Sunday closed.</p>
+    </div>
+  </dialog>
 
   <noscript><style>.ln > span, .reveal { transform: none !important; opacity: 1 !important; }</style></noscript>
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="js/vendor/lenis.min.js" defer></script>
-  <script type="module" src="js/site/green.js?v=20261218a"></script>
-  <script src="https://links.growthgenie.pro/js/form_embed.js" defer></script>
-  <script type="module" src="js/site/chat.js?v=20261218a"></script>
+  <script type="module" src="js/site/green.js?v=20261223ze"></script>
+  <script type="module" src="js/site/reel.js?v=20261223d"></script>
+  <script src="https://links.growthgenie.pro/js/form_embed.js" async></script>
+  <script>
+    // Booking calendar and form: loaded once the page has settled, or as soon as someone heads there
+    (() => {
+      const load = () => document.querySelectorAll('.ghl-frame').forEach((f) => { f.loading = 'eager'; });
+      addEventListener('load', () => setTimeout(load, 9000));
+      document.addEventListener('click', (e) => { if (e.target.closest('a[href="#book"]')) load(); }, true);
+      if (location.hash === '#book') load();
+    })();
+    // Top bar: treatments panel, and a smile under the section you are in
+    (() => {
+      const box = document.querySelector('[data-svc]'), btn = box.querySelector('button'), panel = box.querySelector('.svc-panel');
+      const set = (on) => { panel.hidden = !on; btn.setAttribute('aria-expanded', on); };
+      btn.addEventListener('click', () => set(panel.hidden));
+      document.addEventListener('click', (e) => { if (!box.contains(e.target)) set(false); });
+      panel.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); }, true);
+      box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); } });
+      box.addEventListener('focusout', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) set(false); });
+      const links = [...document.querySelectorAll('[data-nav-for]')];
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((l) => l.toggleAttribute('data-on', l.dataset.navFor === e.target.id)); }), { rootMargin: '-50% 0px -49% 0px' });
+      document.querySelectorAll('main section[id]').forEach((x) => io.observe(x));
+    })();
+    // Footer treatment links open the matching card
+    document.querySelectorAll('[data-tx]').forEach((a) => a.addEventListener('click', (e) => { const b = document.querySelector('[data-stack-go="' + a.dataset.tx + '"]'); if (b && document.querySelector('#treatments.is-stack')) { e.preventDefault(); e.stopImmediatePropagation(); b.click(); } const row = document.querySelector('#treatments.is-swipe .stack'); if (row) { const c = row.children[a.dataset.tx]; row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2 }); } }));
+  </script>
+  <script type="module" src="js/site/chat.js?v=20261223a"></script>
+  <script type="module" src="js/site/app.js?v=20261223c"></script>
 </body>
 </html>

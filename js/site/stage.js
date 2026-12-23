@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import {
   buildMolarSet, buildMolarWhole, buildIncisorSet, buildAligner,
   buildImplantGeometry, buildAbutmentGeometry, buildRibbonGeometry, samplePoints, CEJ_Y,
-  polygonize, molarCrownSDF,
+  polygonize, molarCrownSDF, setNatural, loadNaturalMolar,
 } from '../shared/dental-geometry.js';
 import {
   createRenderer, studioLights, porcelainMaterial, dentinMaterial, pulpMaterial,
@@ -28,6 +28,7 @@ const DEFAULT_THEME = {
 
 export async function createStage({ canvas, quality = 1, reduced = false, onReady, theme: th = {} }) {
   const theme = { ...DEFAULT_THEME, ...th };
+  setNatural(theme.natural);
   const renderer = createRenderer(canvas, { dprMax: quality >= 1 ? 1.75 : 1.3 });
   renderer.localClippingEnabled = true;
   const scene = new THREE.Scene();
@@ -40,6 +41,8 @@ export async function createStage({ canvas, quality = 1, reduced = false, onRead
   lights.fill.color.set(theme.fill);
   lights.amb.color.set(theme.hemiSky);
   lights.amb.groundColor.set(theme.hemiGround);
+
+  if (theme.natural) { lights.key.intensity = 2.05; lights.fill.intensity = 0.35; lights.amb.intensity = 0.3; }
 
   /* ---------- Materials ---------- */
   const enamelUpper = porcelainMaterial();
@@ -216,13 +219,18 @@ export async function createStage({ canvas, quality = 1, reduced = false, onRead
     return { group, hingeUp, hingeLo, teeth, matUp, matLo, wire, wireMat, wireCount };
   }
 
+  const toNatural = (m) => { if (theme.natural) { m.vertexColors = true; m.sheen = 0.12; m.clearcoat = 0.7; m.roughness = 0.3; m.color.set('#fdfaf4'); } return m; };
+  if (theme.natural) { pulpMat.color.set('#cf6a5c'); pulpMat.sheen = 0.15; tiMat.color.set('#d3d3cf'); tiMat.roughness = 0.3; tiMat.side = THREE.DoubleSide; abutMat.color.set('#dcdad3'); }
+  toNatural(enamelUpper); toNatural(enamelLower);
   /* ---------- Build geometry progressively (prototype procedural assets) ---------- */
   const q = quality;
   const meshes = {};
   await tick();
-  const wholeGeo = buildMolarWhole(q);
+  let ready = null;
+  if (theme.natural) try { ready = await loadNaturalMolar(theme.model || 'assets/models/tooth.bin.gz'); } catch (e) { console.warn('[stage] pre-built tooth unavailable, building it here.', e); }
+  const wholeGeo = ready ? ready.whole : buildMolarWhole(q);
   addCylindricalUV(wholeGeo);
-  const enamelWhole = porcelainMaterial();
+  const enamelWhole = toNatural(porcelainMaterial());
   meshes.whole = new THREE.Mesh(wholeGeo, enamelWhole);
   meshes.whole.renderOrder = 3;
   molar.add(meshes.whole);
@@ -247,11 +255,11 @@ export async function createStage({ canvas, quality = 1, reduced = false, onRead
   meshes.holo.renderOrder = 7;
   molar.add(meshes.holo);
   resize();
-  onReady && onReady();
+  if (!theme.natural) onReady && onReady();
 
   const rest = (async () => {
   await tick();
-  const set = buildMolarSet(q);
+  const set = ready || buildMolarSet(q);
   ['upper', 'lower'].forEach((k) => addCylindricalUV(set[k]));
   meshes.upper = new THREE.Mesh(set.upper, enamelUpper);
   meshes.lower = new THREE.Mesh(set.lower, enamelLower);
@@ -270,6 +278,7 @@ export async function createStage({ canvas, quality = 1, reduced = false, onRead
 
   // Remaining assets stream in after the hero is on screen
   await tick();
+  if (!theme.natural) { // the refined page never shows these three
   const inc = buildIncisorSet(q);
   addCylindricalUV(inc.tooth);
   meshes.incisor = new THREE.Mesh(inc.tooth, incisorMat);
@@ -279,15 +288,16 @@ export async function createStage({ canvas, quality = 1, reduced = false, onRead
   meshes.aligner = new THREE.Mesh(buildAligner(q * 0.9), alignerMat);
   meshes.aligner.renderOrder = 6;
   molar.add(meshes.aligner);
+  }
   await tick();
 
   // Digital-impression scan: solid tooth clipped below the scan plane, points above it
   const whole = wholeGeo;
   scanPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1.2);
-  scanSolidMat = porcelainMaterial();
+  scanSolidMat = toNatural(porcelainMaterial());
   scanSolidMat.clippingPlanes = [scanPlane];
   meshes.scanSolid = new THREE.Mesh(whole, scanSolidMat);
-  const pts = samplePoints(whole, quality >= 1 ? 16000 : 9000);
+  const pts = samplePoints(whole.index ? whole.toNonIndexed() : whole, quality >= 1 ? 16000 : 9000);
   const pGeo = new THREE.BufferGeometry();
   pGeo.setAttribute('position', new THREE.BufferAttribute(pts, 3));
   pointsMat = new THREE.ShaderMaterial({
@@ -319,6 +329,11 @@ export async function createStage({ canvas, quality = 1, reduced = false, onRead
   scanGroup.add(meshes.scanSolid, meshes.points, ring);
   rig.add(scanGroup);
   })().catch((e) => console.error('[stage] asset build failed', e));
+  if (theme.natural) { // shaders compile in the background, so the page never freezes on the first frame
+    await rest;
+    if (renderer.compileAsync) await Promise.race([renderer.compileAsync(scene, camera), new Promise((r) => setTimeout(r, 4000))]);
+    onReady && onReady();
+  }
 
   /* ---------- Annotation anchors ---------- */
   const anchors = () => ({

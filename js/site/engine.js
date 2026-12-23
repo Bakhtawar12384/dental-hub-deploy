@@ -13,6 +13,7 @@ import {
   reducedMotion, coarsePointer, isMobile, hasWebGL, qualityTier, libs, setupScroll, wireAnchors,
   lerp, clamp01, smooth,
 } from '../shared/env.js';
+import { setupCompanion } from './companion.js?v=20261223d';
 import { sendToCrm } from './crm.js?v=20261218a';
 
 const NUM_KEYS = ['shiftX', 'shiftY', 'scale', 'dist', 'elev', 'orbit', 'lookY', 'molar', 'enamel', 'crownLift', 'implant',
@@ -29,6 +30,7 @@ const BASE = {
 
 export function run(config) {
   const root = document.documentElement;
+  root.classList.remove('boot'); // everything must be laid out before it is measured
   if (reducedMotion) root.classList.add('reduced');
   const { gsap, ScrollTrigger } = libs();
   if (!gsap) root.classList.add('no-gsap');
@@ -267,11 +269,21 @@ export function run(config) {
   let loaderP = 0, loaderTarget = 0.35, loaderDone = false;
   const loaderTeeth = loader ? [...loader.querySelectorAll('[data-ld-t]')].sort((a, b) => parseFloat(a.style.getPropertyValue('--o')) - parseFloat(b.style.getPropertyValue('--o'))) : [];
   const loaderStart = performance.now();
+  // Slow connection or phone: play a short splash straight away and build the 3D after the words are up
+  const late = document.body.hasAttribute('data-refined') && loaderStart > 1500;
+  let wordsUp; const wordsReady = new Promise((r) => { wordsUp = r; });
+  const brisk = document.body.hasAttribute('data-refined'), LD = brisk ? (late || seenSplash() ? 350 : 800) : 2000; // the refined page opens sooner
   function finishLoader() {
     if (!loader || loaderDone) return;
     loaderDone = true;
     loaderTarget = 1;
     const jaw = loader.classList.contains('jaw');
+    if (loader.classList.contains('bite')) {
+      if (!loader.isConnected) { introText(); return; } // reduced motion: no splash was shown
+      loaderP = 1;
+      setTimeout(() => { loaderP = 1; playSmile(loader, gsap, () => { introText(); revealModel(); }, late || seenSplash() ? 1.6 : 1); }, Math.max(60, LD + 200 - (performance.now() - loaderStart)));
+      return;
+    }
     if (loader.classList.contains('arch')) {
       // let the counter reach 100 and the last teeth land, then the arch tilts up and the screen lifts
       setTimeout(() => {
@@ -281,7 +293,7 @@ export function run(config) {
         gsap.timeline({ onComplete: () => loader.remove() })
           .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1.05, ease: 'expo.inOut' }, 0.55)
           .call(introText, null, 0.9);
-      }, Math.max(650, 2250 - (performance.now() - loaderStart)));
+      }, brisk ? Math.max(150, 1050 - (performance.now() - loaderStart)) : Math.max(650, 2250 - (performance.now() - loaderStart)));
       return;
     }
     // let the name, tooth and closing jaw finish arriving (CSS) before it opens; never wait more than 2.5s for that
@@ -312,14 +324,21 @@ export function run(config) {
     }, jaw ? 450 : 380));
   }
   if (loader && (reducedMotion || !gsap)) { loader.remove(); }
+  // The model's own entrance waits until the splash is lifting, so it is seen
+  let modelReady = false, lifted = !(loader && loader.isConnected && loader.classList.contains('bite'));
+  function revealModel(ready) {
+    if (ready) modelReady = true; else lifted = true;
+    if (!modelReady || !lifted) return;
+    if (gsap && !reducedMotion) gsap.to(intro, { p: 1, duration: late ? 1.4 : 2.8, ease: 'power2.out' }); else intro.p = 1;
+  }
   function tickLoader() {
     if (!loader || !loader.isConnected) return;
     loaderP += (loaderTarget - loaderP) * 0.08;
     // the arch loader shows its count over at least ~2s, so the teeth visibly assemble
-    const shownP = loaderTeeth.length ? Math.min(loaderP, (performance.now() - loaderStart) / 2000) : loaderP;
+    const shownP = loaderTeeth.length ? Math.min(loaderP, (performance.now() - loaderStart) / LD) : loaderP;
     if (loaderNum) loaderNum.textContent = String(Math.round(shownP * 100)).padStart(2, '0');
     if (loaderTeeth.length) { const k = Math.round(shownP * loaderTeeth.length); loaderTeeth.forEach((t, i) => t.classList.toggle('on', i < k)); }
-    if (!loaderDone && performance.now() - loaderStart > 2400) finishLoader();
+    if (!loaderDone && performance.now() - loaderStart > (late ? 450 : brisk ? 1700 : 2400)) finishLoader();
     requestAnimationFrame(tickLoader);
   }
   if (loader && loader.isConnected) requestAnimationFrame(tickLoader);
@@ -371,12 +390,13 @@ export function run(config) {
   let introRan = false;
   function introText() {
     if (introRan) return; introRan = true;
+    setTimeout(wordsUp, 4000); // normally sooner: when the headline has landed
     const h = document.querySelector('[data-intro]');
     const lines = document.querySelectorAll('[data-intro] .ln > span');
     if (gsap && !reducedMotion) {
       if (h && h.classList.contains('is-split')) {
         gsap.set(lines, { yPercent: 0, y: 0 });
-        gsap.fromTo(h.querySelectorAll('.ch'), { yPercent: 115, rotate: 7 }, { yPercent: 0, rotate: 0, duration: 1.3, ease: 'expo.out', stagger: 0.022, delay: 0.1, onComplete: () => root.classList.add('intro-done') });
+        gsap.fromTo(h.querySelectorAll('.ch'), { yPercent: 115, rotate: 7 }, { yPercent: 0, rotate: 0, duration: late ? 0.8 : 1.3, ease: 'expo.out', stagger: late ? 0.012 : 0.022, delay: late ? 0 : 0.1, onComplete: () => { root.classList.add('intro-done'); wordsUp(); } });
       } else
       gsap.fromTo(lines, { y: 0, yPercent: 110 }, { yPercent: 0, duration: 1.4, ease: 'expo.out', stagger: 0.1, delay: 0.15, onComplete: () => root.classList.add('intro-done') });
       gsap.from('[data-intro-fade]', { opacity: 0, y: 18, duration: 1.1, ease: 'power3.out', stagger: 0.07, delay: 0.55, clearProps: 'opacity,transform' });
@@ -528,6 +548,9 @@ export function run(config) {
   const canvas = document.getElementById('stage-canvas');
   const intro = { p: reducedMotion ? 1 : 0 };
   let Fsm = null;
+  const stageEls = [...document.querySelectorAll('.stage-bg, .stage-glow, .stage-wipe')], skewEls = [...document.querySelectorAll('[data-skew]')];
+  const varNow = {};
+  const setVar = (els, k, v) => { if (varNow[k] === v) return; varNow[k] = v; els.forEach((el) => el.style.setProperty(k, v)); };
   let lastFrameY = window.scrollY, velS = 0;
 
   function frame(t, dt) {
@@ -545,21 +568,23 @@ export function run(config) {
     lastFrameY = y;
     velS += (Math.max(-4000, Math.min(4000, rawV)) - velS) * Math.min(1, dt * 6);
     G.vel = reducedMotion ? 0 : velS / 2200;
-    root.style.setProperty('--vel', G.vel.toFixed(3));
-    root.style.setProperty('--wipe', G.wipe.toFixed(4));
-    root.style.setProperty('--split', `${G.split.toFixed(2)}%`);
-    root.style.setProperty('--stageL', `rgb(${G.stageL.map(Math.round).join(',')})`);
-    root.style.setProperty('--stageR', `rgb(${G.stageR.map(Math.round).join(',')})`);
-    root.style.setProperty('--glow', G.glow.toFixed(3));
-    root.style.setProperty('--sun', G.sun.toFixed(3));
-    root.style.setProperty('--sunY', G.sunY.toFixed(3));
+    // Set only on the few elements that read them, and only when they change. On <html> every
+    // write made the browser restyle the whole page, on every frame.
+    setVar(skewEls, '--vel', G.vel.toFixed(2));
+    setVar(stageEls, '--wipe', G.wipe.toFixed(4));
+    setVar(stageEls, '--split', `${G.split.toFixed(2)}%`);
+    setVar(stageEls, '--stageL', `rgb(${G.stageL.map(Math.round).join(',')})`);
+    setVar(stageEls, '--stageR', `rgb(${G.stageR.map(Math.round).join(',')})`);
+    setVar(stageEls, '--glow', G.glow.toFixed(3));
+    setVar(stageEls, '--sun', G.sun.toFixed(3));
+    setVar(stageEls, '--sunY', G.sunY.toFixed(3));
     const lum = (c) => (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]);
     G.dark = lum(G.stageL) < 110 && G.split < 60;
     chrome(y, G);
     config.onFrame && config.onFrame(G, y, dt);
 
     if (stage) {
-      canvas.style.opacity = G.canvas.toFixed(3);
+      const cv = G.canvas.toFixed(3); if (varNow.canvas !== cv) canvas.style.opacity = varNow.canvas = cv;
       if (G.canvas > 0.01) stage.render(G, t, intro, dt);
       const onNow = G.canvas > 0.5 && (G.molar > 0.5 || G.incisor > 0.5 || G.scan > 0.5 || G.implant > 0.5);
       if (onNow !== modelOnScreen) { modelOnScreen = onNow; root.classList.toggle('model-on', onNow); }
@@ -568,14 +593,15 @@ export function run(config) {
       annoEls.forEach((el) => {
         const g = el.dataset.group; const grp = G['lbl' + g.charAt(0).toUpperCase() + g.slice(1)] || 0;
         const o = grp * G.canvas * (G.molar > 0.5 ? 1 : 0);
-        if (o < 0.02) { el.style.opacity = 0; return; }
+        if (o < 0.02) { if (el.style.opacity !== '0') el.style.opacity = 0; return; }
+        if (!el._w || el._vw !== window.innerWidth) { el._w = el.offsetWidth; el._h = el.offsetHeight; el._vw = window.innerWidth; } // measured once, not every frame
         const p = stage.project(el.dataset.anno);
         if (!p) return;
-        const ew = el.offsetWidth;
+        const ew = el._w;
         let left = el.dataset.side === 'right' ? false : el.dataset.side === 'left' ? true : p.x < center.x;
         if (!left && p.x + ew > window.innerWidth - 16) left = true;
         if (left && p.x - ew < 16) left = false;
-        placed.push({ el, o, left, x: p.x - (left ? ew : 0), y: p.y - el.offsetHeight / 2, h: el.offsetHeight });
+        placed.push({ el, o, left, x: p.x - (left ? ew : 0), y: p.y - el._h / 2, h: el._h });
       });
       // Labels on the same side never stack on top of each other.
       [true, false].forEach((side) => {
@@ -620,6 +646,7 @@ export function run(config) {
 
     if (!hasWebGL()) { root.classList.add('no-webgl'); finishLoader(); return; }
     try {
+      if (late) await wordsReady;
       const { createStage } = await import('./stage.js');
       const tier = qualityTier();
       stage = await createStage({
@@ -627,8 +654,7 @@ export function run(config) {
         onReady: () => {
           finishLoader();
           canvas.classList.add('ready');
-          if (gsap && !reducedMotion) gsap.to(intro, { p: 1, duration: 2.8, ease: 'power2.out' });
-          else intro.p = 1;
+          revealModel(true);
         },
       });
       const pressed = document.querySelector('[data-shades] [aria-pressed="true"]');
@@ -644,10 +670,85 @@ export function run(config) {
   boot();
 }
 
+function seenSplash() { try { return sessionStorage.getItem('dh-splash') === '1'; } catch { return false; } }
+
+/* Splash: the arch of teeth closes into the logo's two rows, bites once, the name rises beside it,
+   then mark, name and byline each travel to their exact place in the header. */
+function playSmile(loader, gsap, onLift, speed = 1) {
+  const root = document.documentElement;
+  const mark = loader.querySelector('.ld-mark'), bg = loader.querySelector('.ld-bg'), gums = loader.querySelectorAll('.gum');
+  const lerpN = (a, b, t) => a + (b - a) * t;
+  const teeth = [...loader.querySelectorAll('[data-ld-t]')].map((g, i) => ({ g, tf: g.querySelector('.tf'), a: g.dataset.a.split(',').map(Number), b: g.dataset.b.split(',').map(Number), row: +g.dataset.row, late: Math.abs(i - 7.5) / 7.5 }));
+  const st = { m: 0, gap: 13 };
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const draw = () => teeth.forEach(({ g, tf, a, b, row, late }) => {
+    const t = ease(Math.max(0, Math.min(1, st.m * 1.35 - late * 0.35)));
+    const [x, y, r, w, h] = a.map((v, k) => lerpN(v, b[k], t));
+    g.setAttribute('transform', `translate(${x.toFixed(2)} ${(y + row * st.gap * t).toFixed(2)}) rotate(${r.toFixed(2)})`);
+    tf.setAttribute('x', -w / 2); tf.setAttribute('y', -h / 2); tf.setAttribute('width', w); tf.setAttribute('height', h); tf.setAttribute('rx', lerpN(10, w * 0.32, t));
+  });
+  const textBox = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+  const name = loader.querySelector('.ld-n'), by = loader.querySelector('.ld-b');
+  const nameIn = name.firstElementChild, byIn = by.firstElementChild;
+  const slot = document.querySelector('.site-header .wm-jaw'), hName = document.querySelector('.site-header .wm-name'), hBy = document.querySelector('.site-header .wm-by');
+  loader.classList.add('is-closing');
+  root.classList.add('splash-on', 'splash-hold');
+  const done = () => { root.classList.remove('splash-on'); loader.remove(); try { sessionStorage.setItem('dh-splash', '1'); } catch { /* private mode */ } };
+  const tl = gsap.timeline();
+  tl.to(st, { m: 1, duration: 0.85, ease: 'none', onUpdate: draw }, 0)
+    .fromTo(gums, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out' }, 0.62)
+    .fromTo(mark, { scale: 1 }, { scale: 1.34, duration: 0.85, ease: 'power2.inOut' }, 0)
+    .to(gums[0], { y: -13, duration: 0.01 }, 0).to(gums[1], { y: 13, duration: 0.01 }, 0)
+    .to(st, { gap: 0, duration: 0.2, ease: 'power3.in', onUpdate: draw }, 0.98)
+    .to(gums, { y: 0, duration: 0.2, ease: 'power3.in' }, 0.98)
+    .fromTo(mark, { scale: 1.34 }, { scale: 1.4, immediateRender: false, duration: 0.09, yoyo: true, repeat: 1, ease: 'power1.out' }, 1.17)
+    .fromTo(nameIn, { yPercent: 115, y: 0 }, { yPercent: 0, y: 0, duration: 0.6, ease: 'expo.out' }, 0.9)
+    .fromTo(byIn, { yPercent: 130, y: 0 }, { yPercent: 0, y: 0, duration: 0.6, ease: 'expo.out' }, 1.0)
+    .add(() => {
+      // Measured now, so it lands exactly on the header at this screen size
+      const fly = gsap.timeline({ onComplete: done }).timeScale(speed), D = 0.95, E = 'power3.inOut';
+      const go = (el, from, to, col) => {
+        gsap.set(el, { transformOrigin: '0 0' });
+        const box = el.getBoundingClientRect(), k = to.width / from.width;
+        fly.to(el, { x: to.left - box.left - (from.left - box.left) * k, y: to.top - box.top - (from.top - box.top) * k, scale: k, duration: D - 0.09, ease: E }, 0.09);
+        fly.to(el, { color: col, duration: 0.2, ease: 'none' }, D * 0.56);
+      };
+      name.style.overflow = by.style.overflow = 'visible';
+      go(name, textBox(nameIn), textBox(hName), getComputedStyle(hName).color);
+      go(by, textBox(byIn), textBox(hBy), getComputedStyle(hBy).color);
+      const m = mark.getBoundingClientRect(), s = slot.getBoundingClientRect(), n = textBox(hName);
+      const shown = s.width > 0, w = shown ? s.width : 34, cx = shown ? s.left + s.width / 2 : n.left - 10, cy = shown ? s.top + s.height / 2 : n.top + n.height;
+      fly.to(mark, { x: cx - (m.left + m.width / 2), y: cy - (m.top + m.height / 2), scale: (w / 230) / (m.width / 1.34 / 400), opacity: shown ? 1 : 0, duration: D - 0.14, ease: E }, 0);
+      fly.to(bg, { yPercent: -100, duration: D, ease: E }, 0);
+      fly.call(() => { root.classList.remove('splash-hold'); onLift(); }, null, D * 0.5);
+    }, 1.45);
+  tl.timeScale(speed);
+}
+
 /* Card stack: cards land one on top of another in the centre as the section scrolls.
    Scroll-linked (it reverses exactly when scrolling back). Without JS or with
    reduced motion the cards stay a plain, readable grid. */
+/* Phones: card stacks become rows you swipe with a thumb, as in an app. */
+function setupSwipe(sec) {
+  const row = sec.querySelector('.stack'), cards = [...row.children], no = sec.querySelector('[data-stack-no]');
+  sec.classList.add('is-swipe');
+  row.tabIndex = 0;
+  const dots = document.createElement('div');
+  dots.className = 'swipe-dots'; dots.setAttribute('aria-hidden', 'true');
+  dots.innerHTML = cards.map(() => '<i></i>').join('');
+  row.after(dots);
+  let cur = -1;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('is-seen');
+    cur = cards.indexOf(e.target);
+    [...dots.children].forEach((d, i) => d.classList.toggle('on', i === cur));
+    if (no) no.textContent = String(cur + 1).padStart(2, '0');
+  }), { threshold: 0.6 });
+  cards.forEach((c) => io.observe(c));
+}
 function setupStack() {
+  if (document.body.hasAttribute('data-refined') && isMobile()) { document.querySelectorAll('[data-stack]').forEach(setupSwipe); return; }
   if (reducedMotion) return;
   document.querySelectorAll('[data-stack]').forEach((sec) => {
     const cards = [...sec.querySelectorAll('.stack-card')];
@@ -662,6 +763,8 @@ function setupStack() {
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
     const ease = (t) => 1 - Math.pow(1 - t, 3);
     let last = -1, shown = -1;
+    const lean = document.body.hasAttribute('data-refined');
+    if (lean) sec.style.setProperty('--sh', '1');
     const draw = () => {
       const r = sec.getBoundingClientRect();
       const span = Math.max(1, r.height - window.innerHeight);
@@ -680,15 +783,18 @@ function setupStack() {
           const k = Math.min(d, 3.2);
           y = -k * 5.5 * shrink; s = 1 - k * 0.07 * shrink; rz = (i % 2 ? 1 : -1) * Math.min(k, 1) * 2.2 * tilt; o = d > 3 ? clamp(4 - d, 0, 1) : 1; sh = 1; b = 1 - Math.min(k, 3) * 0.12;
         }
-        c.style.transform = `translate3d(-50%, calc(-50% + ${y.toFixed(2)}%), 0) rotate(${rz.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+        const tf = `translate3d(-50%, calc(-50% + ${y.toFixed(2)}%), 0) rotate(${rz.toFixed(2)}deg) scale(${s.toFixed(4)})`, key = tf + o.toFixed(3);
+        if (c._k === key) return; // this card has not moved
+        c._k = key;
+        c.style.transform = tf;
         c.style.opacity = o.toFixed(3);
-        c.style.setProperty('--b', b.toFixed(3));
-        c.style.setProperty('--sh', sh.toFixed(3));
+        // The refined page keeps shadows fixed: animating them repaints every card on every frame
+        if (!lean) { c.style.setProperty('--b', b.toFixed(3)); c.style.setProperty('--sh', sh.toFixed(3)); }
         c.style.zIndex = String(i + 1);
         c.style.pointerEvents = o > 0.5 ? '' : 'none';
       });
       const cur = clamp(Math.round(f), 0, n - 1);
-      if (cur !== shown) { shown = cur; if (no) no.textContent = String(cur + 1).padStart(2, '0'); list.forEach((b, j) => b.toggleAttribute('aria-current', j === cur)); }
+      if (cur !== shown) { shown = cur; cards.forEach((c, i) => { if (i <= cur) c.classList.add('is-seen'); }); if (no) no.textContent = String(cur + 1).padStart(2, '0'); list.forEach((b, j) => b.toggleAttribute('aria-current', j === cur)); }
     };
     let raf = 0;
     const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
@@ -806,6 +912,8 @@ function setupJourney() {
   const svg = document.querySelector('[data-journey]');
   const main = svg && svg.parentElement;
   if (!svg || !main) return;
+  // Refined page: no line in the margin; the teeth sit in the section headings instead
+  if (document.body.hasAttribute('data-refined') && hasWebGL()) { svg.remove(); setupCompanion(() => afterFirstScreen(() => import('./jaw.js?v=20261223a'))); return; }
   const NS = 'http://www.w3.org/2000/svg';
   const base = svg.querySelector('.j-base'), draw = svg.querySelector('.j-draw'), dot = svg.querySelector('.j-dot'), stopsG = svg.querySelector('.j-stops');
   const TOOTH = 'M-6-7C-9-6-10-2-8 2-7 5-7 8-6 10-5 12-3 12-3 9L-2 5C-1 3 1 3 2 5L3 9C3 12 5 12 6 10 7 8 7 5 8 2 10-2 9-6 6-7 4-8 2-6 0-6-2-6-4-8-6-7Z';
@@ -841,27 +949,29 @@ function setupJourney() {
     const secs = [...main.querySelectorAll(':scope > section, :scope > div > section')].filter((x) => x.offsetHeight > 120);
     const mr = main.getBoundingClientRect().top + window.scrollY;
     let d = '', side = 0, prev = null;
+    // the points along the line are worked out here; asking the SVG for each one froze the page
+    samples = []; L = 0;
+    const add = (x, y) => { const q = samples.length ? samples[samples.length - 1][1] : null; if (q) L += Math.hypot(x - q.x, y - q.y); samples.push([L, { x, y }]); };
     stops = [];
     secs.forEach((sec, i) => {
       const r = sec.getBoundingClientRect();
       const top = r.top + window.scrollY - mr, bot = top + sec.offsetHeight;
       const x = gutter || side ? W - m : m;
       const y1 = top + Math.min(140, sec.offsetHeight * 0.2), y2 = bot - Math.min(120, sec.offsetHeight * 0.15);
-      if (!prev) d = `M${x} ${Math.max(90, y1)}`;
+      if (!prev) { d = `M${x} ${Math.max(90, y1)}`; add(x, Math.max(90, y1)); }
       else {
         const dy = (y1 - prev.y) * 0.55;
         d += ` C${prev.x} ${prev.y + dy} ${x} ${y1 - dy} ${x} ${y1}`;
+        for (let k = 1; k <= 80; k++) { const t = k / 80, u = 1 - t; add(u * u * u * prev.x + 3 * u * u * t * prev.x + 3 * u * t * t * x + t * t * t * x, u * u * u * prev.y + 3 * u * u * t * (prev.y + dy) + 3 * u * t * t * (y1 - dy) + t * t * t * y1); }
       }
       d += ` L${x} ${y2}`;
+      { const y0 = samples[samples.length - 1][1].y; for (let y = y0 + 24; y < y2; y += 24) add(x, y); add(x, y2); }
       stops.push({ x, y: y1 });
       prev = { x, y: y2 };
       side = 1 - side;
     });
     base.setAttribute('d', d); draw.setAttribute('d', d);
-    L = draw.getTotalLength();
     draw.style.strokeDasharray = `${L} ${L}`;
-    samples = [];
-    for (let l = 0; l <= L; l += 24) samples.push([l, draw.getPointAtLength(l)]);
     stopsG.replaceChildren(...stops.map((s) => {
       const g = document.createElementNS(NS, 'g');
       g.setAttribute('transform', `translate(${s.x} ${s.y})`);
@@ -922,9 +1032,23 @@ function setupContours() {
   draw();
 }
 
+/* On the refined page the small jaws wait until the intro has lifted and the browser is idle */
+let jawTurn = 0;
+function afterFirstScreen(load) {
+  if (!document.body.hasAttribute('data-refined')) return load();
+  const turn = jawTurn++;
+  return new Promise((res) => {
+    const t0 = performance.now();
+    const poll = () => (document.querySelector('[data-loader]') && performance.now() - t0 < 8000 ? setTimeout(poll, 150)
+      : setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(() => res(load()), { timeout: 2500 }) : res(load())), 1200 + turn * 900));
+    poll();
+  });
+}
+
 /* Wordmark mark: a tiny 3D jaw beside "The Dental Hub" (SVG tooth without WebGL) */
 function setupNavJaw() {
   const el = document.querySelector('[data-nav-jaw]');
   if (!el || !hasWebGL()) return;
-  import('./jaw.js').then((m) => { m.mountJaw(el, { still: false, nav: true }); el.classList.add('is-3d'); }).catch(() => {});
+  const fine = document.body.hasAttribute('data-refined');
+  afterFirstScreen(() => import('./jaw.js?v=20261223a')).then((m) => { m.mountJaw(el, { still: false, nav: true, fine, onDraw: () => el.classList.add('is-3d') }); }).catch(() => {});
 }

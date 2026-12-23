@@ -1,0 +1,22 @@
+{
+  "name": "The Dental Hub by Dr Abdul Subhan",
+  "short_name": "Dental Hub",
+  "description": "Dental clinic in Mansehra. Book a free consultation, see treatments and message the clinic.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#182019",
+  "theme_color": "#FBFCFA",
+  "lang": "en",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Book a visit", "url": "/#book" },
+    { "name": "Treatments", "url": "/#treatments" }
+  ]
+}

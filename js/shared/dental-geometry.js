@@ -60,7 +60,48 @@ function sdRoundCone(px, py, pz, ax, ay, az, bx, by, bz, r1, r2) {
 /* ---------- Molar (stylised lower first molar, crown up) ---------- */
 export const CEJ_Y = 0.06; // stylised cemento-enamel junction height
 
+/* "Natural" mode: pointed cusps, ridges and real grooves, plus baked crease
+   shading and a warm root. Off by default; a page opts in through its theme. */
+let natural = false;
+export function setNatural(on) { natural = !!on; }
+const CUSPS = [[-1, 1, 0.765], [1, 1, 0.74], [-1, -1, 0.735], [1, -1, 0.705]];
+function naturalCrownSDF(x, y, z) {
+  let d = sdEllipsoid(x, y - 0.35, z, 0.61, 0.36, 0.545);
+  d = smin(d, sdRoundBox(x, y - 0.42, z, 0.29, 0.09, 0.25, 0.23), 0.1);
+  for (const [sx, sz, h] of CUSPS) {
+    d = smin(d, sdRoundCone(x, y, z, sx * 0.29, 0.5, sz * 0.24, sx * 0.265, h, sz * 0.215, 0.215, 0.105), 0.09);
+    d = smin(d, sdRoundCone(x, y, z, sx * 0.25, h - 0.02, sz * 0.2, sx * 0.07, 0.645, sz * 0.055, 0.085, 0.04), 0.05);
+  }
+  d = smax(d, -sdSphere(x, y - 1.02, z, 0.3), 0.07);
+  d = smin(d, sdCapsule(x, y, z, -0.47, 0.64, -0.12, -0.47, 0.64, 0.12, 0.075), 0.08);
+  d = smin(d, sdCapsule(x, y, z, 0.47, 0.62, -0.12, 0.47, 0.62, 0.12, 0.075), 0.08);
+  // main groove wanders a little, side grooves run over the cheek and tongue faces
+  const zg = z - 0.03 * Math.sin(x * 9);
+  d = smax(d, -sdCapsule(x, y, zg, -0.4, 0.745, 0, 0.4, 0.735, 0, 0.03), 0.055);
+  d = smax(d, -sdCapsule(x, y, z, 0.02, 0.73, 0, 0.03, 0.75, 0.36, 0.03), 0.055);
+  d = smax(d, -sdCapsule(x, y, z, 0.03, 0.75, 0.36, 0.02, 0.42, 0.585, 0.026), 0.05);
+  d = smax(d, -sdCapsule(x, y, z, 0, 0.73, 0, -0.02, 0.73, -0.36, 0.028), 0.055);
+  d = smax(d, -sdCapsule(x, y, z, -0.02, 0.73, -0.36, 0, 0.52, -0.56, 0.022), 0.05);
+  return d;
+}
+/* Crease shading and natural colour, stored per vertex so it costs nothing to draw */
+function bakeTooth(g, sdf) {
+  const p = g.attributes.position.array, n = g.attributes.normal.array, c = new Float32Array(p.length);
+  const sm = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  for (let i = 0; i < p.length; i += 3) {
+    let ao = 0;
+    for (const s of [0.035, 0.09, 0.2]) ao += clamp(sdf(p[i] + n[i] * s, p[i + 1] + n[i + 1] * s, p[i + 2] + n[i + 2] * s) / s, 0, 1);
+    ao = Math.pow(ao / 3, 1.25);
+    const y = p[i + 1], root = 1 - sm(-0.1, 0.06, y), neck = 1 - sm(0.05, 0.5, y);
+    const r = 1 - 0.01 * neck - 0.09 * root, gr = 0.99 - 0.03 * neck - 0.13 * root, b = 0.965 - 0.07 * neck - 0.21 * root;
+    c[i] = r * (0.56 + 0.44 * ao); c[i + 1] = gr * (0.44 + 0.56 * ao); c[i + 2] = b * (0.34 + 0.66 * ao);
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(c, 3));
+  return g;
+}
+
 export function molarCrownSDF(x, y, z) {
+  if (natural) return naturalCrownSDF(x, y, z);
   let d = sdEllipsoid(x, y - 0.4, z, 0.63, 0.36, 0.56);
   d = smin(d, sdRoundBox(x, y - 0.44, z, 0.3, 0.1, 0.26, 0.24), 0.1);
   // four cusps
@@ -88,7 +129,7 @@ export function molarSDF(x, y, z) {
   d = smin(d, smin(r1, r2, 0.04), 0.15);
   return d;
 }
-export const molarDentinSDF = (x, y, z) => molarSDF(x, y, z) + 0.085;
+export const molarDentinSDF = (x, y, z) => molarSDF(x, y, z) + (natural ? 0.026 + 0.059 * clamp((y + 0.3) / 0.4, 0, 1) : 0.085);
 export function molarPulpSDF(x, y, z) {
   let d = sdEllipsoid(x, y - 0.24, z, 0.25, 0.13, 0.2);
   d = smin(d, sdSphere(x - 0.15, y - 0.36, z - 0.12, 0.06), 0.08);
@@ -158,7 +199,10 @@ export function polygonize(sdf, { resolution = 64, center = [0, 0, 0], half = 1.
       const row = k * n * n + j * n;
       for (let i = 0; i < n; i++) {
         const x = cx + ((i - hs) / hs) * half;
-        f[row + i] = -sdf(x, y, z); // positive inside
+        const d = sdf(x, y, z);
+        f[row + i] = -d; // positive inside
+        // far from the surface the next few samples cannot matter: skip them
+        if (natural) { let far = Math.floor((Math.abs(d) * 0.55 * hs) / half) - 4; while (far-- > 0 && i < n - 1) f[row + ++i] = -d; }
       }
     }
   }
@@ -202,9 +246,45 @@ export function polygonize(sdf, { resolution = 64, center = [0, 0, 0], half = 1.
   return g;
 }
 
+/* ---------- Pre-built natural tooth ----------
+   The same shapes as buildMolarWhole/buildMolarSet in natural mode, built ahead of time
+   so visitors never wait for them. Returns { whole, upper, lower, dentin, pulp }. */
+export async function loadNaturalMolar(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('model ' + res.status);
+  let buf = await res.arrayBuffer();
+  const sig = new Uint8Array(buf, 0, 2);
+  if (sig[0] === 0x1f && sig[1] === 0x8b) buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const u = new Uint8Array(buf), hl = new DataView(buf).getUint32(0, true);
+  const metas = JSON.parse(new TextDecoder().decode(u.subarray(4, 4 + hl)));
+  let o = 4 + hl; const out = {};
+  const bytes = (v, stride, off) => { const a = new Uint8Array(v * stride); for (let s = 0; s < stride; s++) for (let i = 0, pr = 0; i < v; i++) { pr = (pr + u[off + s * v + i]) & 255; a[i * stride + s] = pr; } return a; };
+  for (const m of metas) {
+    const v = m.v, pos = new Float32Array(v * 3), lo = o, hi = o + v * 3;
+    for (let s = 0; s < 3; s++) for (let i = 0, pr = 0; i < v; i++) { const k = s * v + i; pr = (pr + u[lo + k] + (u[hi + k] << 8)) & 65535; pos[i * 3 + s] = (pr / 65535) * 2.6 - 1.3; }
+    o += v * 6;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(bytes(v, 3, o).buffer), 3, true)); o += v * 3;
+    if (m.c) { g.setAttribute('color', new THREE.BufferAttribute(bytes(v, 3, o), 3, true)); o += v * 3; }
+    const idx = new Uint32Array(m.i);
+    for (let i = 0, pr = 0; i < m.i; i++) { const z = u[o + i] | (u[o + m.i + i] << 8) | (u[o + 2 * m.i + i] << 16); pr += z & 1 ? -(z + 1) / 2 : z / 2; idx[i] = pr; }
+    o += m.i * 3;
+    g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeBoundingSphere();
+    out[m.k] = g;
+  }
+  return out;
+}
+
 /* ---------- Convenience builders (swap for GLB in production) ---------- */
 export function buildMolarSet(quality = 1) {
   const r = (v) => Math.max(24, Math.round(v * quality));
+  if (natural) return {
+    upper: bakeTooth(polygonize(molarUpperSDF, { resolution: r(108), center: [0, 0.45, 0], half: 0.7 }), molarUpperSDF),
+    lower: bakeTooth(polygonize(molarLowerSDF, { resolution: r(84), center: [0, -0.48, 0], half: 0.72 }), molarSDF),
+    dentin: polygonize(molarDentinSDF, { resolution: r(72), center: [0, -0.1, 0], half: 1.05 }),
+    pulp: polygonize(molarPulpSDF, { resolution: r(56), center: [0, -0.3, 0], half: 0.75 }),
+  };
   return {
     upper: polygonize(molarUpperSDF, { resolution: r(84), center: [0, 0.45, 0], half: 0.7 }),
     lower: polygonize(molarLowerSDF, { resolution: r(84), center: [0, -0.48, 0], half: 0.72 }),
@@ -213,6 +293,7 @@ export function buildMolarSet(quality = 1) {
   };
 }
 export function buildMolarWhole(quality = 1) {
+  if (natural) return bakeTooth(polygonize(molarSDF, { resolution: Math.max(24, Math.round(136 * quality)), center: [0, -0.12, 0], half: 1.1 }), molarSDF);
   return polygonize(molarSDF, { resolution: Math.max(24, Math.round(100 * quality)), center: [0, -0.12, 0], half: 1.1 });
 }
 export function buildIncisorSet(quality = 1) {
@@ -228,6 +309,21 @@ export function buildAligner(quality = 1) {
 
 /* Implant fixture: threaded, tapered post (lathe) */
 export function buildImplantGeometry() {
+  if (natural) { // a true helical thread on a tapered core
+    const R = 260, S = 72, pos = [], idx = [];
+    for (let j = 0; j <= R; j++) for (let i = 0; i <= S; i++) {
+      const t = j / R, a = (i / S) * Math.PI * 2, y = -t;
+      const f = (t * 13 - i / S + 100) % 1, tri = Math.pow(Math.max(0, 1 - Math.abs(f - 0.5) * 3.1), 0.8);
+      const on = Math.min(1, Math.max(0, (t - 0.1) / 0.05)) * Math.min(1, Math.max(0, (0.95 - t) / 0.06));
+      let r = 0.158 - 0.055 * t * t + tri * 0.042 * (1 - 0.35 * t) * on;
+      if (t < 0.1) r = 0.185; else if (t < 0.13) r = 0.185 + (r - 0.185) * ((t - 0.1) / 0.03);
+      if (t > 0.94) r *= Math.sqrt(Math.max(0, 1 - Math.pow((t - 0.94) / 0.06, 2)));
+      pos.push(Math.cos(a) * r, y, Math.sin(a) * r);
+      if (j < R && i < S) { const k = j * (S + 1) + i; idx.push(k, k + S + 1, k + 1, k + 1, k + S + 1, k + S + 2); }
+    }
+    const c = pos.length / 3; pos.push(0, 0, 0); for (let i = 0; i <= S; i++) { const a = (i / S) * Math.PI * 2; pos.push(Math.cos(a) * 0.185, 0, Math.sin(a) * 0.185); if (i < S) idx.push(c, c + i + 1, c + i + 2); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+  }
   const pts = [];
   const top = 0.0, bottom = -1.0, threads = 13;
   pts.push(new THREE.Vector2(0.0, top));
