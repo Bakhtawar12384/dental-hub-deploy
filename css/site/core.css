@@ -50,9 +50,9 @@ em { font-style: italic; }
 .stage-bg { position: absolute; inset: 0; background: linear-gradient(90deg, var(--stageL) 0 var(--split), var(--stageR) var(--split) 100%); }
 .stage-glow { position: absolute; inset: 0; opacity: var(--glow); clip-path: inset(0 0 0 var(--split)); background: radial-gradient(55% 65% at var(--glow-x, 72%) 42%, var(--glow-c, rgba(255, 255, 255, .22)), transparent 70%); }
 .stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s var(--ease); }
-.stage-fallback { display: none; position: absolute; right: 9vw; top: 20vh; width: min(30vw, 420px); height: auto; opacity: .9; }
+.stage-fallback { display: none; position: absolute; right: 9vw; top: 20vh; width: min(30vw, 420px); height: auto; opacity: 0; transition: opacity .5s; } .stage-fallback.on { opacity: 1; }
 .no-webgl .stage-fallback { display: block; }
-.no-webgl .annotations { display: none; }
+.no-webgl :is(.annotations, .journey) { display: none; }
 .annotations { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
 .anno { position: absolute; left: 0; top: 0; display: flex; align-items: center; opacity: 0; will-change: transform, opacity; color: var(--ink); }
 .anno-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px rgba(255, 255, 255, .5); transform: translateX(-3.5px); }
@@ -455,7 +455,7 @@ main, .footer { position: relative; z-index: 2; }
   .wm-name { font-size: 26px; }
   .stage-bg { background: linear-gradient(180deg, var(--stageL) 0 var(--split), var(--stageR) var(--split) 100%); }
   .stage-glow { clip-path: inset(var(--split) 0 0 0); }
-  .stage-fallback { right: 50%; transform: translateX(50%); top: auto; bottom: 8vh; width: 54vw; }
+  .stage-fallback { right: 50%; transform: translateX(50%); top: 31svh; bottom: auto; width: auto; height: 25svh; } .stage-fallback.low { top: 52svh; height: 32svh; }
   .chapter.tall { height: 220vh; }
   .chapter .sticky { align-items: flex-start; padding-top: 96px; }
   .chapter .copy { gap: 1rem; }
@@ -494,7 +494,8 @@ main, .footer { position: relative; z-index: 2; }
 .loader { position: fixed; inset: 0; z-index: 200; display: grid; align-content: end; padding: var(--pad); background: var(--loader-bg, var(--ink)); color: var(--loader-ink, var(--bg)); clip-path: inset(0 0 0 0); }
 .loader-num { font-family: var(--serif); font-weight: 300; font-size: clamp(96px, 22vw, 360px); line-height: .8; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
 .loader-name { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; opacity: .6; margin-bottom: 1rem; }
-.no-js .loader, .reduced .loader { display: none; }
+.no-js .loader, .reduced .loader { display: none !important; }
+.no-js :is(.ln > span, .reveal, [data-intro-fade]) { transform: none !important; opacity: 1 !important; visibility: visible !important; }
 
 .cursor { position: fixed; left: 0; top: 0; z-index: 150; width: 0; height: 0; pointer-events: none; display: none; }
 .has-cursor .cursor { display: block; }
@@ -665,3 +666,7 @@ main, .footer { position: relative; z-index: 2; }
 .wallcal .wc-submit { min-height: 46px; }
 @media (max-width: 900px) { .book3 .ask-form { justify-self: stretch; max-width: none; } .wallcal-wrap { max-width: 440px; } }
 @media (max-width: 560px) { .cal-day { max-width: 40px; } .wc-sheets { min-height: 250px; } .slot-list { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); } }
+/* Without the page's script nothing tints the shared backdrop, so these sections carry their own */
+.no-js .stage { position: absolute; height: 100vh; } .no-js #top { min-height: 100svh; }
+.no-js :is(#promise, #scan) { background: #263325; } .no-js .chapter.tall, .no-js .chapter.tall > * { height: auto !important; min-height: 0 !important; } .no-js .chapter.tall { padding-block: 60px; } .no-js .site-header.nav-x::before { opacity: 1 !important; } .no-js .site-header :is(.wm-name, .wm-by, .wordmark) { color: #182019 !important; } .no-js :is(.anno, .annotations, .journey, .tabs, .contours) { display: none; } .no-js body { background: #E3E8DE; }
+.no-js :is(#promise, #scan, #treatments, #studio) * { opacity: 1; }

@@ -3,7 +3,7 @@
    post → x-ray of a natural tooth → statement → treatment card stack → the
    dentist → before/after postcards → x-rays → first-visit postcards →
    questions → booking. */
-import { run } from './engine.js?v=20261223zc';
+import { run } from './engine.js?v=20261223zd';
 
 /* index.html opts in to the refined teeth and pacing; green.html keeps the original */
 const N = document.body.hasAttribute('data-refined');

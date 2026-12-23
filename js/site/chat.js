@@ -283,7 +283,7 @@ function init() {
     const hit = match(q);
     if (hit && hit.a === 'BOOK') startBooking();
     else if (hit) reply(hit.a, hit.acts);
-    else reply(`I'm sorry, I'm not sure about that one. Reception can answer it properly on <b>${CLINIC.phone}</b>, or I can pass your question on so they call you back.`, [A.ask, A.wa, A.call]);
+    else reply(`I'm sorry, I'm not sure about that one. Reception can answer it properly on <b>${CLINIC.phone}</b>, or you can send it on our question page and they'll call you back.`, [A.ask, A.wa, A.call]);
   }
 
   function act(kind) {

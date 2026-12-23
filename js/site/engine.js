@@ -30,6 +30,7 @@ const BASE = {
 
 export function run(config) {
   const root = document.documentElement;
+  window.dhUp = true; // the head script stops waiting for us
   root.classList.remove('boot'); // everything must be laid out before it is measured
   if (reducedMotion) root.classList.add('reduced');
   const { gsap, ScrollTrigger } = libs();
@@ -224,8 +225,7 @@ export function run(config) {
   /* ---------------- Word fill statements (split before animating) ---------------- */
   document.querySelectorAll('[data-words]').forEach((el) => {
     const label = el.textContent.trim().replace(/\s+/g, ' ');
-    el.setAttribute('aria-label', label);
-    el.innerHTML = label.split(' ').map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
+    el.innerHTML = `<span class="visually-hidden">${label}</span>` + label.split(' ').map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
   });
 
   /* ---------------- Shade chips (veneer colour) ---------------- */
@@ -265,6 +265,7 @@ export function run(config) {
 
   /* ---------------- Intro loader: counts real asset progress, never longer than ~2.4s ---------------- */
   const loader = document.querySelector('[data-loader]');
+  if (loader && root.classList.contains('no-js')) { loader.remove(); root.classList.replace('no-js', 'js'); } // arrived late: the plain page is already being read
   const loaderNum = loader && loader.querySelector('[data-loader-num]');
   let loaderP = 0, loaderTarget = 0.35, loaderDone = false;
   const loaderTeeth = loader ? [...loader.querySelectorAll('[data-ld-t]')].sort((a, b) => parseFloat(a.style.getPropertyValue('--o')) - parseFloat(b.style.getPropertyValue('--o'))) : [];
@@ -646,7 +647,15 @@ export function run(config) {
     if (document.fonts) document.fonts.ready.then(() => { ScrollTrigger && ScrollTrigger.refresh(); computeTrack(); });
     requestAnimationFrame(loop);
 
-    if (!hasWebGL()) { root.classList.add('no-webgl'); finishLoader(); return; }
+    // No 3D on this device: a still picture of the implant stands in at the top and in the first chapter
+    const flat = () => {
+      root.classList.add('no-webgl');
+      const pic = document.querySelector('.stage-fallback'), top = document.getElementById('top'), craft = document.getElementById('craft');
+      if (!pic || !top || !craft) return;
+      const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) pic.classList.toggle('low', x.target === craft); x.target.toggleAttribute('data-pic', x.isIntersecting); pic.classList.toggle('on', !!document.querySelector('[data-pic]')); }), { rootMargin: '-60% 0px -39% 0px' });
+      io.observe(top); io.observe(craft);
+    };
+    if (!hasWebGL()) { flat(); finishLoader(); return; }
     try {
       if (late) await wordsReady;
       const { createStage } = await import('./stage.js');
@@ -665,7 +674,7 @@ export function run(config) {
     } catch (err) {
       console.warn('[site] WebGL scene unavailable, showing static fallback.', err);
       finishLoader();
-      root.classList.add('no-webgl');
+      flat();
       stage = null;
     }
   }

@@ -1,2 +1,11 @@
 tools
 .claude
+# Earlier drafts and their files, kept in the repository only
+/green.html
+/planned.html
+/js/site/bwrb.js
+/css/site/bwrb.css
+/js/site/booking.js
+/js/vendor/three/slim-entry.js
+/js/vendor/three/three.core.js
+/js/vendor/three/three.module.js

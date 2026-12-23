@@ -375,3 +375,7 @@ body.v-green::after { mix-blend-mode: normal; opacity: .035; }
 .plate-since { padding: 16px 0 6px; border-top: 1px solid rgba(24, 32, 25, .16); font-size: 16px; line-height: 1.4; color: #46523F; }
 .plate + .feature-book { margin-top: 16px; } @media (min-width: 1081px) { .feature { grid-template-columns: minmax(0, 1.4fr) minmax(0, .9fr) minmax(340px, 1.1fr); gap: clamp(28px, 3.4vw, 64px); } }
 @container (max-width: 300px) { .plate-google { gap: 9px; } .plate-google > b { font-size: 34px; } }
+/* Under the booking frame until it has painted; stays, with a way to reach us, if it never does */
+.bk-card { position: relative; } .wait { position: absolute; inset: 0; display: grid; justify-items: center; align-content: start; gap: 22px; padding: 72px 28px 0; text-align: center; color: #46523F; font-size: 17px; line-height: 1.5; } .wait p { margin: 0; max-width: 24em; } .wait b { display: block; margin-bottom: 6px; font-size: 22px; font-weight: 550; letter-spacing: -.02em; color: #182019; } .wait a { display: inline-block; padding: 3px 0; color: #182019; text-underline-offset: 4px; }
+.bk-card iframe[hidden], .ask-card iframe[hidden] { display: none; } .bk-card:has(iframe[hidden]) { min-height: 420px; }
+.bk-when a { display: inline-block; padding: 3px 0; line-height: 1.4; }

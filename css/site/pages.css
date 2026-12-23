@@ -107,3 +107,11 @@ footer { padding: 32px var(--pad) 40px; font-size: 15px; color: var(--soft); }
   .film .rc-beat { min-height: 85svh; padding: 0; } .rc-say { max-width: none; top: calc(56svh + 34px); gap: 12px; padding-bottom: 110px; } [data-beat=pain] .rc-say { position: static; padding-top: 34px; } .film .rc-beat h2, .film .rc-beat h3 { font-size: clamp(30px, 8.4vw, 40px); }
 }
 @media (max-width: 820px) and (max-height: 700px) { .rc-film { width: calc(47svh - 50px); } .rc-say { top: calc(47svh + 20px); } }
+/* Under the booking frame until it has painted; stays, with a way to reach us, if it never does */
+.ask-card { position: relative; } .wait { position: absolute; inset: 0; display: grid; justify-items: center; align-content: start; gap: 22px; padding: 72px 28px 0; text-align: center; color: #46523F; font-size: 17px; line-height: 1.5; } .wait p { margin: 0; max-width: 24em; } .wait b { display: block; margin-bottom: 6px; font-size: 22px; font-weight: 550; letter-spacing: -.02em; color: #182019; } .wait a { display: inline-block; padding: 3px 0; color: #182019; text-underline-offset: 4px; }
+.ask-card iframe[hidden] { display: none; } .ask-card:has(iframe[hidden]) { min-height: 420px; }
+.where a { display: inline-block; padding: 3px 0; line-height: 1.4; }
+
+/* 404: a smile with one tooth out */
+.lost { display: grid; justify-items: center; align-content: center; gap: 22px; min-height: calc(100svh - 72px); padding: 24px var(--pad) 130px; text-align: center; } .lost svg { width: min(400px, 78vw); height: auto; overflow: visible; } .lost .gum { fill: none; stroke: #F0A3A0; stroke-width: 21; stroke-linecap: round; } .lost rect { fill: #fff; stroke: rgba(24, 32, 25, .22); stroke-width: 1.5; }
+.lost h1 { font-size: clamp(40px, 6vw, 88px); } .lost .acts { justify-content: center; margin-top: 8px; } .lost .out { transform-box: fill-box; transform-origin: 50% 90%; animation: out 3.6s ease-in-out infinite; } @keyframes out { 0%, 62%, 100% { rotate: 0deg; } 70% { rotate: -9deg; } 80% { rotate: 6deg; } 90% { rotate: -3deg; } } @media (prefers-reduced-motion: reduce) { .lost .out { animation: none; } }
