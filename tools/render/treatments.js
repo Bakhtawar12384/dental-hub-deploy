@@ -87,5 +87,6 @@ const FILM = {
 };
 export const STEPS = { fillings: ['check', 'clean', 'build', 'polish'], root: ['check', 'numb', 'clean', 'seal', 'crown'], cleaning: ['check', 'clean', 'polish', 'advise'], implants: ['check', 'place', 'heal', 'crown'], crowns: ['shape', 'fit', 'gap', 'bridge'], extractions: ['check', 'numb', 'remove', 'protect'], dentures: ['measure', 'try', 'fit'] };
 export const film = (name, step, t) => { const i = STEPS[name].indexOf(step); return FILM[name](i + Math.min(t, .9999)); };
-/* The finished cut: rendered pictures per step; the ones in between are made by ffmpeg */
+/* Rendered pictures per step; the ones in between are made by ffmpeg. Fast moments in cleaning,
+   implants, extractions and dentures were given two to four times as many. */
 export const FRAMES = (n, k) => (['fillings.clean', 'fillings.build', 'root.clean', 'root.seal', 'cleaning.clean', 'cleaning.polish', 'implants.place', 'crowns.shape', 'crowns.gap', 'extractions.remove'].includes(`${n}.${k}`) ? 24 : 14);

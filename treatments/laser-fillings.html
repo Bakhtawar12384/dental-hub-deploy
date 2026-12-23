@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#E3E8DE">
   <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/site/pages.css?v=20261223u">
+  <link rel="stylesheet" href="/css/site/pages.css?v=20261223v">
   <link rel="stylesheet" href="/css/site/menu.css?v=1">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Will the filling show?","acceptedAnswer":{"@type":"Answer","text":"The material is matched to your tooth colour, so it blends in."}},{"@type":"Question","name":"Can a small cavity wait?","acceptedAnswer":{"@type":"Answer","text":"It is better not to. Decay grows, and a small filling is simpler than a root canal."}},{"@type":"Question","name":"What if the decay is deep?","acceptedAnswer":{"@type":"Answer","text":"If it has reached the nerve, the tooth may need a root canal. The dentist explains this before starting."}}]}</script>
 </head>
@@ -32,9 +32,9 @@
     </nav>
   </header>
   <main id="main">
-    <section class="rc" data-scene>
+    <section class="rc film" data-scene>
       <div class="rc-stage" role="img" aria-label="Illustration of a decayed tooth: the decay is removed, the tooth is rebuilt in layers and polished.">
-        <div class="rc-tooth sc"><div class="sc-g sc-soft up"><div class="sc-g" style="transform-origin:52% 24%;transform:scale(calc(1 + (clamp(0, (var(--check, 0) - 0) / 1, 1) - clamp(0, (var(--polish, 0) - 0) / 1, 1)) * .4))"><img src="/assets/images/scenes/filling-decay.webp" alt="" width="521" height="734" decoding="async" fetchpriority="high" style="left:21.111%;top:10.444%;width:57.889%;height:81.556%;"><i class="rc-pain" style="inset:14% 34% 52% 38%"></i><img src="/assets/images/scenes/filling-hole.webp" alt="" width="521" height="734" decoding="async" style="left:21.111%;top:10.444%;width:57.889%;height:81.556%;clip-path:circle(calc(clamp(0, (var(--clean, 0) - 0) / 1, 1) * 60%) at 52% 30%)"><img src="/assets/images/scenes/filling-fill1.webp" alt="" width="209" height="134" decoding="async" style="left:41.333%;top:29.444%;width:23.222%;height:14.889%;opacity:clamp(0, (var(--build, 0) - 0) / 0.3, 1);transform:translateY(calc((1 - clamp(0, (var(--build, 0) - 0) / 0.45, 1)) * -30%))"><img src="/assets/images/scenes/filling-fill2.webp" alt="" width="233" height="182" decoding="async" style="left:40%;top:24.111%;width:25.889%;height:20.222%;opacity:clamp(0, (var(--build, 0) - 0.5) / 0.25, 1);transform:translateY(calc((1 - clamp(0, (var(--build, 0) - 0.5) / 0.45, 1)) * -30%))"><img src="/assets/images/scenes/filling-done.webp" alt="" width="521" height="734" decoding="async" style="left:21.111%;top:10.444%;width:57.889%;height:81.556%;opacity:clamp(0, (var(--polish, 0) - 0) / 0.6, 1)"></div></div></div>
+        <div class="rc-film" data-film="{&quot;base&quot;:&quot;/assets/films/fillings-1/&quot;,&quot;clips&quot;:[&quot;check&quot;,&quot;clean&quot;,&quot;build&quot;,&quot;polish&quot;]}"><img src="/assets/films/fillings-1/first.webp" alt="" width="800" height="800" fetchpriority="high"><button type="button" class="rc-again"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.5 10a8 8 0 1 1-.4 5"/></svg>Play again</button></div>
         <p class="rc-cap" aria-hidden="true"></p>
       </div>
       <div class="rc-text">
@@ -43,11 +43,11 @@
           <p class="lead">Stop the decay. Keep the tooth.</p>
           <div class="acts"><a class="btn light" href="/#book">Book a free consultation</a><a class="btn ghost" href="https://wa.me/923489737489?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20laser%20fillings%20at%20The%20Dental%20Hub." target="_blank" rel="noopener">WhatsApp</a></div>
         </div>
-        <div class="rc-beat" data-beat="pain" data-cap="Decay in the tooth" data-sore><h2>It often starts small.</h2><ul><li>A hole or dark spot you can see or feel</li><li>A sharp twinge with sweet, hot or cold</li><li>Food catching in the same place</li><li>An old filling that is cracked, loose or lost</li></ul></div>
-        <div class="rc-beat" data-beat="check" data-cap="A closer look" data-sore><h3>We see how deep it goes.</h3><p>The dentist checks the tooth, with an x-ray if needed.</p></div>
-        <div class="rc-beat" data-beat="clean" data-cap="Decay removed"><h3>The decay comes out.</h3><p>Only the decayed part is taken away. The tooth is numbed if needed.</p></div>
-        <div class="rc-beat" data-beat="build" data-cap="New layers going in"><h3>We rebuild it in layers.</h3><p>Tooth-coloured material is placed, shaped and set.</p></div>
-        <div class="rc-beat" data-beat="polish" data-cap="Tooth repaired"><h3>Then it’s polished smooth.</h3><p>The dentist checks your bite, so the tooth feels right when you close.</p></div>
+        <div class="rc-beat" data-beat="pain" data-caps="[[0,&quot;Decay in the tooth&quot;]]"><div class="rc-say"><h2>It often starts small.</h2><ul><li>A hole or dark spot you can see or feel</li><li>A sharp twinge with sweet, hot or cold</li><li>Food catching in the same place</li><li>An old filling that is cracked, loose or lost</li></ul></div></div>
+        <div class="rc-beat" data-beat="check" data-caps="[[0,&quot;Decay in the tooth&quot;],[0.5,&quot;Inside the tooth&quot;]]"><div class="rc-say"><h3>We see how deep it goes.</h3><p>The dentist checks the tooth, with an x-ray if needed.</p></div></div>
+        <div class="rc-beat" data-beat="clean" data-caps="[[0,&quot;Removing the decay&quot;],[0.8,&quot;Decay removed&quot;]]"><div class="rc-say"><h3>The decay comes out.</h3><p>Only the decayed part is taken away. The tooth is numbed if needed.</p></div></div>
+        <div class="rc-beat" data-beat="build" data-caps="[[0,&quot;New layers going in&quot;],[0.88,&quot;Filled&quot;]]"><div class="rc-say"><h3>We rebuild it in layers.</h3><p>Tooth-coloured material is placed, shaped and set.</p></div></div>
+        <div class="rc-beat" data-beat="polish" data-caps="[[0,&quot;Polishing&quot;],[0.85,&quot;Tooth repaired&quot;]]"><div class="rc-say"><h3>Then it’s polished smooth.</h3><p>The dentist checks your bite, so the tooth feels right when you close.</p></div></div>
       </div>
     </section>
     <section class="rc-after">
@@ -66,7 +66,7 @@
   <footer><p>This page is general information. Only an examination can tell which treatment you need.</p></footer>
   <nav class="bar" aria-label="Book"><a href="tel:+923489737489">Call</a><a href="https://wa.me/923489737489" target="_blank" rel="noopener">WhatsApp</a><a class="fill" href="/#book">Book</a></nav>
   <script>document.documentElement.classList.add('js');</script>
-  <script type="module" src="/js/site/tooth-scene.js?v=20261223u"></script>
+  <script type="module" src="/js/site/film.js?v=20261223v"></script>
   <script src="/js/site/menu.js?v=1" defer></script>
 </body>
 </html>

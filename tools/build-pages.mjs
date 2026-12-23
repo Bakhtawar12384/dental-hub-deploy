@@ -4,7 +4,7 @@
 import fs from 'fs';
 import { LIST } from './treatments.mjs';
 import { SCENES } from './scenes.mjs';
-const SITE = '', LIVE = false, V = '20261223u';
+const SITE = '', LIVE = false, V = '20261223v';
 
 // the treatments menu: written here once, for the pages below and for index.html (between its two markers)
 const menu = (cls, attrs = '', here = '') => `<div class="tm-box" data-tm><button type="button" class="tm-btn${cls}" aria-expanded="false" aria-controls="tm"${attrs}>Treatments<i class="tm-chev" aria-hidden="true"></i></button>
@@ -87,22 +87,17 @@ const list = (l, items) => `<ul class="list">${items.map((x) => `<li><a href="${
 const crumbs = (l, items) => SITE ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + p })) }] : [];
 
 /* Every treatment page: one picture stays on screen and is treated as the visitor scrolls.
-   The stories are in tools/scenes.mjs. Root canal has its own pictures, below. */
-const RC = (n, cls) => `<img class="${cls}" src="/assets/images/root-canal/${n}.webp" alt="" width="620" height="930" decoding="async"${n === 'solid' ? ' fetchpriority="high"' : ''}>`;
-SCENES['root-canal'] = { lead: 'Take out the infection. Keep the tooth.', label: 'a tooth being treated: the infected nerve is removed, the canals are filled and a crown is placed.', tall: 1,
-  art: `<i class="rc-pain"></i><div class="rc-in">${RC('open', 'rc-open')}${RC('red', 'rc-red')}${RC('empty', 'rc-empty')}${RC('filled', 'rc-filled')}</div>${RC('solid', 'rc-solid')}${RC('cap', 'rc-crown')}<i class="rc-line"></i>`,
-  beats: [['pain', 'It often starts like this.', null, 'An aching tooth', 1], ['check', 'First, we look inside.', 'An examination and an x-ray show whether the nerve is affected.', 'Infected nerve', 1], ['numb', 'Then the tooth goes numb.', 'Local anaesthetic comes before anything starts. Tell the dentist if you feel something, and the treatment pauses.', 'Nerve asleep'], ['clean', 'The infection comes out.', 'The infected nerve is removed and the canals are cleaned.', 'Canals cleaned'], ['seal', 'The canals are sealed.', 'They are filled, and the tooth is closed.', 'Canals sealed'], ['crown', 'A crown protects it.', 'Many teeth need one afterwards, so they don’t break. The dentist tells you before you start.', 'Crown in place']],
-  end: ['You keep <b>your own tooth.</b>', [['The first few days', 'The tooth can feel tender. That’s normal.'], ['Until the final filling or crown', 'Avoid chewing hard food on that tooth.'], ['If pain or swelling gets worse', 'Don’t wait. CALL.']]] };
+   The stories are in tools/scenes.mjs, the films in tools/render. */
 function treatment(x) {
   const l = 'en', t = T.en, c = x.en, s = SCENES[x.slug], call = (p) => p.replace('CALL', `<a href="${TEL}">call ${PHONE}</a>`).replace(/([.] )<a([^>]*)>call/, '$1<a$2>Call');
-  const beat = ([k, h, p, cap, sore], i) => `<div class="rc-beat" data-beat="${k}" ${s.film ? `data-caps="${esc(JSON.stringify(Array.isArray(cap) ? cap : [[0, cap]]))}"` : `data-cap="${cap}"`}${sore ? ' data-sore' : ''}>${s.film ? '<div class="rc-say">' : ''}<h${i ? 3 : 2}>${h}</h${i ? 3 : 2}>${p ? `<p>${p}</p>` : `<ul>${c.signs.map((q) => `<li>${q}</li>`).join('')}</ul>`}${s.film ? '</div>' : ''}</div>`;
-  const film = s.film && `<div class="rc-film" data-film="${esc(JSON.stringify(s.film))}"><img src="${s.film.base}first.webp" alt="" width="800" height="800" fetchpriority="high">${s.tags.map(([k, w, at]) => `<span class="rc-tag" data-on="${k}" style="${at}">${w}</span>`).join('')}<button type="button" class="rc-again"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.5 10a8 8 0 1 1-.4 5"/></svg>Play again</button></div>`;
+  const beat = ([k, h, p, cap], i) => `<div class="rc-beat" data-beat="${k}" data-caps="${esc(JSON.stringify(Array.isArray(cap) ? cap : [[0, cap]]))}"><div class="rc-say"><h${i ? 3 : 2}>${h}</h${i ? 3 : 2}>${p ? `<p>${p}</p>` : `<ul>${c.signs.map((q) => `<li>${q}</li>`).join('')}</ul>`}</div></div>`;
+  const film = `<div class="rc-film" data-film="${esc(JSON.stringify(s.film))}"><img src="${s.film.base}first.webp" alt="" width="800" height="800" fetchpriority="high">${s.tags.map(([k, w, at]) => `<span class="rc-tag" data-on="${k}" style="${at}">${w}</span>`).join('')}<button type="button" class="rc-again"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.5 10a8 8 0 1 1-.4 5"/></svg>Play again</button></div>`;
   return shell(l, `/treatments/${x.slug}`, { title: t.title(c.name), desc: c.lead, cls: 'scene',
-    foot: `\n  <script>document.documentElement.classList.add('js');</script>\n  <script type="module" src="/js/site/${s.film ? 'film' : 'tooth-scene'}.js?v=${V}"></script>`,
+    foot: `\n  <script>document.documentElement.classList.add('js');</script>\n  <script type="module" src="/js/site/film.js?v=${V}"></script>`,
     ld: [{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: l, mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, ...crumbs(l, [[t.home, '/'], [t.all, '/treatments/'], [c.name, `/treatments/${x.slug}`]])],
-    body: `    <section class="rc${s.film ? ' film' : ''}" data-scene>
+    body: `    <section class="rc film" data-scene>
       <div class="rc-stage" role="img" aria-label="Illustration of ${s.label}">
-        ${film || `<div class="rc-tooth${s.tall ? '' : ' sc'}">${s.art}</div>`}
+        ${film}
         <p class="rc-cap" aria-hidden="true"></p>
       </div>
       <div class="rc-text">

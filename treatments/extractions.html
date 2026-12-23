@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#E3E8DE">
   <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/site/pages.css?v=20261223u">
+  <link rel="stylesheet" href="/css/site/pages.css?v=20261223v">
   <link rel="stylesheet" href="/css/site/menu.css?v=1">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Do all wisdom teeth need to come out?","acceptedAnswer":{"@type":"Answer","text":"No. If they are healthy and you can clean them, they can stay."}},{"@type":"Question","name":"What should I tell the dentist first?","acceptedAnswer":{"@type":"Answer","text":"Any illness, allergy or pregnancy, and every medicine you take, especially blood thinners. Do not stop a medicine on your own."}},{"@type":"Question","name":"Should I replace the tooth?","acceptedAnswer":{"@type":"Answer","text":"Often it helps, because the teeth beside a gap can drift. An implant, a bridge or a denture can fill it."}}]}</script>
 </head>
@@ -32,9 +32,9 @@
     </nav>
   </header>
   <main id="main">
-    <section class="rc" data-scene>
+    <section class="rc film" data-scene>
       <div class="rc-stage" role="img" aria-label="Illustration of a badly damaged tooth being numbed and lifted out, and the gum closing afterwards.">
-        <div class="rc-tooth sc"><div class="sc-g sc-soft"><img src="/assets/images/scenes/jaw-gap.webp" alt="" width="900" height="784" decoding="async" fetchpriority="high" style="left:0%;top:11%;width:100%;height:87.111%;opacity:clamp(0, (var(--protect, 0) - 0) / 0.1, 1)"><img src="/assets/images/scenes/jaw-socket.webp" alt="" width="900" height="784" decoding="async" fetchpriority="high" style="left:0%;top:11%;width:100%;height:87.111%;opacity:calc(1 - clamp(0, (var(--protect, 0) - 0.1) / 0.9, 1))"></div><i class="rc-pain" style="inset:2% 26% 40%"></i><i class="sc-glow" style="inset:18% 24% 6%;opacity:calc(var(--numb, 0) * (1 - clamp(0, (var(--remove, 0) - 0) / 0.4, 1)))"></i><img src="/assets/images/scenes/jaw-bad.webp" alt="" width="376" height="628" decoding="async" fetchpriority="high" style="left:28.222%;top:11.444%;width:41.778%;height:69.778%;opacity:calc(1 - clamp(0, (var(--remove, 0) - 0.7) / 0.3, 1));transform:translateY(calc(clamp(0, (var(--remove, 0) - 0.3) / 0.7, 1) * -62%)) rotate(calc(sin(clamp(0, (var(--remove, 0) - 0) / 0.4, 1) * 360deg) * 3deg + clamp(0, (var(--remove, 0) - 0.4) / 0.6, 1) * 7deg))"><i class="rc-line"></i></div>
+        <div class="rc-film" data-film="{&quot;base&quot;:&quot;/assets/films/extractions-1/&quot;,&quot;clips&quot;:[&quot;check&quot;,&quot;numb&quot;,&quot;remove&quot;,&quot;protect&quot;]}"><img src="/assets/films/extractions-1/first.webp" alt="" width="800" height="800" fetchpriority="high"><button type="button" class="rc-again"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.5 10a8 8 0 1 1-.4 5"/></svg>Play again</button></div>
         <p class="rc-cap" aria-hidden="true"></p>
       </div>
       <div class="rc-text">
@@ -43,11 +43,11 @@
           <p class="lead">Only when it can’t be saved.</p>
           <div class="acts"><a class="btn light" href="/#book">Book a free consultation</a><a class="btn ghost" href="https://wa.me/923489737489?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20tooth%20extraction%20at%20The%20Dental%20Hub." target="_blank" rel="noopener">WhatsApp</a></div>
         </div>
-        <div class="rc-beat" data-beat="pain" data-cap="A tooth past repair" data-sore><h2>Some teeth can’t stay.</h2><ul><li>A tooth broken or decayed beyond repair</li><li>A wisdom tooth that keeps causing pain or swelling</li><li>A very loose tooth</li><li>A tooth that has to come out to make room for braces</li></ul></div>
-        <div class="rc-beat" data-beat="check" data-cap="Checking the tooth" data-sore><h3>First, can it be saved?</h3><p>An examination, and usually an x-ray, answers that. If it can be saved, you’ll hear how.</p></div>
-        <div class="rc-beat" data-beat="numb" data-cap="Area numb"><h3>Then the area goes numb.</h3><p>Local anaesthetic comes first. You feel pressure, not sharp pain.</p></div>
-        <div class="rc-beat" data-beat="remove" data-cap="Tooth out"><h3>It’s loosened, then lifted out.</h3><p>You can ask the dentist to pause at any time.</p></div>
-        <div class="rc-beat" data-beat="protect" data-cap="Healed gum"><h3>Then the gum heals.</h3><p>You bite on gauze to stop the bleeding, and leave with clear instructions. The gum closes over the weeks that follow.</p></div>
+        <div class="rc-beat" data-beat="pain" data-caps="[[0,&quot;A tooth past repair&quot;]]"><div class="rc-say"><h2>Some teeth can’t stay.</h2><ul><li>A tooth broken or decayed beyond repair</li><li>A wisdom tooth that keeps causing pain or swelling</li><li>A very loose tooth</li><li>A tooth that has to come out to make room for braces</li></ul></div></div>
+        <div class="rc-beat" data-beat="check" data-caps="[[0,&quot;Checking the tooth&quot;]]"><div class="rc-say"><h3>First, can it be saved?</h3><p>An examination, and usually an x-ray, answers that. If it can be saved, you’ll hear how.</p></div></div>
+        <div class="rc-beat" data-beat="numb" data-caps="[[0,&quot;Area numb&quot;]]"><div class="rc-say"><h3>Then the area goes numb.</h3><p>Local anaesthetic comes first. You feel pressure, not sharp pain.</p></div></div>
+        <div class="rc-beat" data-beat="remove" data-caps="[[0,&quot;Loosening the tooth&quot;],[0.68,&quot;Tooth out&quot;]]"><div class="rc-say"><h3>It’s loosened, then lifted out.</h3><p>You can ask the dentist to pause at any time.</p></div></div>
+        <div class="rc-beat" data-beat="protect" data-caps="[[0,&quot;Gauze on top&quot;],[0.5,&quot;Healing underneath&quot;],[0.92,&quot;Healed gum&quot;]]"><div class="rc-say"><h3>Then the gum heals.</h3><p>You bite on gauze to stop the bleeding, and leave with clear instructions. The gum closes over the weeks that follow.</p></div></div>
       </div>
     </section>
     <section class="rc-after">
@@ -66,7 +66,7 @@
   <footer><p>This page is general information. Only an examination can tell which treatment you need.</p></footer>
   <nav class="bar" aria-label="Book"><a href="tel:+923489737489">Call</a><a href="https://wa.me/923489737489" target="_blank" rel="noopener">WhatsApp</a><a class="fill" href="/#book">Book</a></nav>
   <script>document.documentElement.classList.add('js');</script>
-  <script type="module" src="/js/site/tooth-scene.js?v=20261223u"></script>
+  <script type="module" src="/js/site/film.js?v=20261223v"></script>
   <script src="/js/site/menu.js?v=1" defer></script>
 </body>
 </html>

@@ -48,7 +48,6 @@ summary::after { content: "+"; font-weight: 300; font-size: 28px; line-height: 1
 footer { padding: 32px var(--pad) 40px; font-size: 15px; color: var(--soft); }
 .bar { display: none; }
 
-
 /* Ask a question */
 .ask { display: grid; grid-template-columns: 1fr minmax(0, 560px); gap: clamp(40px, 7vw, 130px); align-items: start; padding: clamp(28px, 6vh, 80px) var(--pad) var(--gap); } .ask-say { display: grid; gap: 30px; } .ask-say .lead { max-width: 24em; }
 .ask-ways { margin-top: clamp(8px, 4vh, 48px); max-width: 520px; } .ask-ways a { display: grid; gap: 2px; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none; } .ask-ways li:last-child a { border-bottom: 1px solid var(--line); } .ask-ways span { font-size: 16px; color: var(--soft); } .ask-ways b { font-size: 23px; font-weight: 500; letter-spacing: -.02em; } .ask-ways a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
@@ -74,12 +73,7 @@ footer { padding: 32px var(--pad) 40px; font-size: 15px; color: var(--soft); }
 .rc-beat { min-height: 80vh; } .rc-beat:last-child { min-height: 100vh; } .rc-beat { gap: 22px; padding-inline-end: 24px; } .rc-beat h2, .rc-beat h3 { max-width: 10em; font-size: clamp(38px, 4.9vw, 82px); font-weight: 400; line-height: 1; letter-spacing: -.045em; text-wrap: balance; } .rc-beat p { max-width: 25em; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.5; color: var(--pale); }
 .rc-beat ul { width: min(100%, 520px); margin-top: 6px; } .rc-beat li { padding: 14px 0; border-top: 1px solid rgba(227, 232, 222, .2); font-size: clamp(18px, 1.45vw, 22px); line-height: 1.35; }
 .js .rc-beat > * { opacity: .28; transition: opacity .5s; } .js .rc-beat.is-now > * { opacity: 1; }
-.rc-tooth { --s: var(--check, 1); position: relative; height: min(72vh, 720px); aspect-ratio: 620 / 930; translate: 0 calc(2vh - var(--check, 0) * 1vh); scale: calc(.92 + var(--pain, 1) * .08); } .rc-tooth img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.rc-solid { clip-path: inset(calc(var(--s) * 100%) -10% -5% -10%); } .rc-in { position: absolute; inset: 0; clip-path: inset(-5% -10% calc(100% - var(--s) * 105%) -10%); }
-.rc-line { position: absolute; left: -16%; right: -16%; top: calc(var(--s) * 100%); height: 2px; border-radius: 2px; background: #DDF0CB; box-shadow: 0 0 26px 5px rgba(196, 230, 168, .55); opacity: calc(var(--s) * (1 - var(--s)) * 5); }
-.rc-red { opacity: calc(1 - var(--numb, 0)); } .rc-empty { clip-path: inset(0 0 calc(74% - var(--clean, 0) * 74%) 0); opacity: min(1, var(--clean, 0) * 20); } .rc-filled { clip-path: inset(calc(92% - var(--seal, 0) * 70%) 0 0 0); opacity: min(1, var(--seal, 0) * 20); }
-.rc-crown { opacity: min(1, var(--crown, 0) * 2.5); translate: 0 calc((var(--crown, 0) - 1) * 26%); filter: drop-shadow(0 14px 14px rgba(0, 0, 0, .28)); }
-.rc-pain { position: absolute; inset: -4% -22% 34%; border-radius: 50%; background: radial-gradient(closest-side, rgba(226, 74, 54, .62), rgba(226, 74, 54, 0)); opacity: 0; transition: opacity .8s; } .is-sore .rc-pain { opacity: 1; animation: throb 1.5s ease-in-out infinite; } @keyframes throb { 0%, 100% { scale: .9; opacity: .55; } 30% { scale: 1.06; opacity: 1; } }
+  
 .rc-cap { position: absolute; bottom: 4.5vh; font-size: 17px; color: var(--pale); opacity: 0; transition: opacity .4s; } .rc-cap.on { opacity: 1; }
 .rc-after { padding: var(--gap) var(--pad); } .rc-after h2 { font-size: clamp(44px, 7vw, 120px); line-height: .98; letter-spacing: -.045em; font-weight: 340; } .rc-after h2 b { font-weight: 560; }
 .rc-after ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px clamp(24px, 4vw, 64px); margin-top: clamp(44px, 7vw, 100px); } .rc-after li { padding-top: 20px; border-top: 2px solid #4C6141; } .rc-after h3 { font-size: 24px; font-weight: 550; letter-spacing: -.02em; line-height: 1.2; } .rc-after li p { margin-top: 10px; font-size: 19px; color: var(--soft); } .rc-after li a { font-weight: 550; color: var(--ink); text-underline-offset: 4px; }
@@ -87,23 +81,16 @@ footer { padding: 32px var(--pad) 40px; font-size: 15px; color: var(--soft); }
 @media (max-width: 820px) {
   .scene .top { top: 8px; width: auto; height: 52px; margin: 8px 10px -60px; padding: 0 12px; } .scene .id svg { width: 36px; height: 36px; }
   .rc { display: block; } .rc-stage::before { display: none; } .rc-stage { z-index: 2; height: 56svh; padding-top: 58px; background: radial-gradient(closest-side, #3B5139, #151D16) 50% 55% / 150% 110% no-repeat, #151D16; overflow: visible; } .rc-stage::after { content: ""; position: absolute; inset: 100% 0 auto; height: 26px; background: linear-gradient(#151D16, rgba(21, 29, 22, 0)); pointer-events: none; }
-  .rc-tooth { height: calc(56svh - 108px); translate: none; } .rc-cap { bottom: 6px; font-size: 16px; } .rc-text { padding: 0 var(--pad) 12svh; }
+   .rc-cap { bottom: 6px; font-size: 16px; } .rc-text { padding: 0 var(--pad) 12svh; }
   .rc-hero { min-height: 0; gap: 16px; padding: 30px 0 14svh; } .rc-hero h1 { font-size: clamp(38px, 11vw, 54px); } .rc-hero .lead { font-size: 19px; } .rc-hero .btn.ghost { display: none; }
   .rc-beat, .rc-beat:last-child { min-height: 58svh; align-content: start; gap: 14px; padding: 40px 0 0; } .rc-beat h2, .rc-beat h3 { font-size: clamp(32px, 9vw, 44px); } .rc-beat p { font-size: 18px; } .rc-beat li { padding: 11px 0; font-size: 18px; }
   .rc-after ol, .rc-faq { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .is-sore .rc-pain { animation: none; } .rc-line { display: none; } }
-@media (max-width: 820px) and (max-height: 700px) { .rc-stage { height: 47svh; } .rc-tooth { height: calc(47svh - 100px); } .rc-hero { padding-top: 26px; gap: 12px; } .rc-hero h1 { font-size: 36px; } }
 
-/* The other treatments: square pictures made of layers (styles that move them are in tools/scenes.mjs) */
-.rc-tooth.sc { height: auto; width: min(76vh, 43vw); aspect-ratio: 1; translate: none; scale: none; } .rc-tooth.sc img { inset: auto; } .sc-g { position: absolute; inset: 0; }
-.sc-soft { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(#000 84%, transparent 99%); mask-composite: intersect; } .sc-soft.low { mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(#000 64%, transparent 80%); } .sc-soft.up { inset: -14% -20% 0; mask-image: linear-gradient(#000 82%, transparent 99%); } .sc-soft.up > .sc-g { inset: 12.28% 14.286% 0; }
-.rc-tooth.sc { transition: opacity .6s; } .rc-tooth.sc.is-loading { opacity: 0; }
-.sc .rc-line { left: 4%; right: 4%; } .sc-line { position: absolute; top: 8%; bottom: 8%; left: calc(var(--x) * 100%); width: 2px; border-radius: 2px; background: #DDF0CB; box-shadow: 0 0 26px 5px rgba(196, 230, 168, .55); opacity: calc(var(--x) * (1 - var(--x)) * 5); }
-.sc-glow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(214, 240, 190, .85), rgba(214, 240, 190, 0)); }
+@media (max-width: 820px) and (max-height: 700px) { .rc-stage { height: 47svh; } .rc-hero { padding-top: 26px; gap: 12px; } .rc-hero h1 { font-size: 36px; } }
+
 .rc-faq figure { margin-top: 28px; } .rc-faq figure img { width: min(100%, 420px); height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
-@media (max-width: 820px) { .rc-tooth.sc { width: min(calc(56svh - 104px), 100vw - 24px); } .rc-faq figure img { width: 100%; } }
-@media (max-width: 820px) and (max-height: 700px) { .rc-tooth.sc { width: calc(47svh - 92px); } }
+@media (max-width: 820px) { .rc-faq figure img { width: 100%; } }
 
 /* Films: short rendered clips, one per step (js/site/film.js). Their soft edges are part of the video */
 .rc-film { position: absolute; right: 0; top: 50%; width: min(100vh, 57vw); aspect-ratio: 1; transform: translateY(-50%); } .rc-film img, .rc-film video { position: absolute; inset: 0; width: 100%; height: 100%; } .rc-film::after { content: ""; position: absolute; inset: -1px; box-shadow: inset 0 0 14px 8px #151D16; pointer-events: none; }

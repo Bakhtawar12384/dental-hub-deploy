@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#E3E8DE">
   <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/site/pages.css?v=20261223u">
+  <link rel="stylesheet" href="/css/site/pages.css?v=20261223v">
   <link rel="stylesheet" href="/css/site/menu.css?v=1">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How many visits does it take?","acceptedAnswer":{"@type":"Answer","text":"Usually at least two: one to shape the tooth and take the impression, and one to fit the crown."}},{"@type":"Question","name":"Will it match my teeth?","acceptedAnswer":{"@type":"Answer","text":"The shade is chosen to match the teeth around it."}},{"@type":"Question","name":"How long will it last?","acceptedAnswer":{"@type":"Answer","text":"Often many years, with good cleaning and check-ups. The tooth under it can still decay, so keep brushing."}}]}</script>
 </head>
@@ -32,9 +32,9 @@
     </nav>
   </header>
   <main id="main">
-    <section class="rc" data-scene>
+    <section class="rc film" data-scene>
       <div class="rc-stage" role="img" aria-label="Illustration of a broken tooth being shaped and covered with a crown, then a gap being closed with a bridge.">
-        <div class="rc-tooth sc"><div class="sc-g" style="opacity:calc(1 - clamp(0, (var(--gap, 0) - 0) / 0.6, 1))"><img src="/assets/images/scenes/crown-stub.webp" alt="" width="401" height="669" decoding="async" style="left:27.667%;top:19.444%;width:44.556%;height:74.333%;opacity:clamp(0, (var(--shape, 0) - 0) / 0.05, 1)"><img src="/assets/images/scenes/crown-broken.webp" alt="" width="466" height="778" decoding="async" fetchpriority="high" style="left:22.889%;top:7.333%;width:51.778%;height:86.444%;clip-path:inset(calc(var(--shape, 0) * 100%) -5% -5%)"><img src="/assets/images/scenes/crown-cap.webp" alt="" width="511" height="350" decoding="async" style="left:21.667%;top:6.222%;width:56.778%;height:38.889%;opacity:clamp(0, (var(--fit, 0) - 0) / 0.35, 1);transform:translateY(calc((1 - clamp(0, (var(--fit, 0) - 0) / 1, 1)) * -75%))"><i class="rc-line" style="--s:var(--shape, 0)"></i></div><div class="sc-g" style="opacity:clamp(0, (var(--gap, 0) - 0.4) / 0.6, 1)"><div class="sc-g sc-soft low"><img src="/assets/images/scenes/jaw-stubs.webp" alt="" width="900" height="506" decoding="async" style="left:0%;top:29.222%;width:100%;height:56.222%;"></div><img src="/assets/images/scenes/jaw-bridge.webp" alt="" width="900" height="206" decoding="async" style="left:0%;top:21%;width:100%;height:22.889%;opacity:clamp(0, (var(--bridge, 0) - 0) / 0.35, 1);transform:translateY(calc((1 - clamp(0, (var(--bridge, 0) - 0) / 1, 1)) * -90%))"></div></div>
+        <div class="rc-film" data-film="{&quot;base&quot;:&quot;/assets/films/crowns-1/&quot;,&quot;clips&quot;:[&quot;shape&quot;,&quot;fit&quot;,&quot;gap&quot;,&quot;bridge&quot;]}"><img src="/assets/films/crowns-1/first.webp" alt="" width="800" height="800" fetchpriority="high"><button type="button" class="rc-again"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.5 10a8 8 0 1 1-.4 5"/></svg>Play again</button></div>
         <p class="rc-cap" aria-hidden="true"></p>
       </div>
       <div class="rc-text">
@@ -43,11 +43,11 @@
           <p class="lead">Cover a weak tooth. Close a gap.</p>
           <div class="acts"><a class="btn light" href="/#book">Book a free consultation</a><a class="btn ghost" href="https://wa.me/923489737489?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20crowns%20and%20bridges%20at%20The%20Dental%20Hub." target="_blank" rel="noopener">WhatsApp</a></div>
         </div>
-        <div class="rc-beat" data-beat="pain" data-cap="A broken tooth"><h2>When a tooth gets weak.</h2><ul><li>A broken or badly worn tooth</li><li>A tooth weakened by a large filling</li><li>A tooth that has had a root canal</li><li>A gap from a missing tooth</li></ul></div>
-        <div class="rc-beat" data-beat="shape" data-cap="Shaped and ready"><h3>We shape the tooth.</h3><p>It’s numbed if needed, then shaped to make room for the crown. An impression is taken, so the crown fits.</p></div>
-        <div class="rc-beat" data-beat="fit" data-cap="Crown in place"><h3>The crown goes on.</h3><p>Colour and bite are checked first. Then it’s fixed in place.</p></div>
-        <div class="rc-beat" data-beat="gap" data-cap="A gap to close"><h3>Missing a tooth?</h3><p>The teeth on each side of the gap can hold a new one between them. They are shaped first.</p></div>
-        <div class="rc-beat" data-beat="bridge" data-cap="Bridge in place"><h3>A bridge closes the gap.</h3><p>It’s made as one piece, with the false tooth joined to the crowns beside it.</p></div>
+        <div class="rc-beat" data-beat="pain" data-caps="[[0,&quot;A broken tooth&quot;]]"><div class="rc-say"><h2>When a tooth gets weak.</h2><ul><li>A broken or badly worn tooth</li><li>A tooth weakened by a large filling</li><li>A tooth that has had a root canal</li><li>A gap from a missing tooth</li></ul></div></div>
+        <div class="rc-beat" data-beat="shape" data-caps="[[0,&quot;A broken tooth&quot;],[0.2,&quot;Shaping the tooth&quot;],[0.88,&quot;Shaped and ready&quot;]]"><div class="rc-say"><h3>We shape the tooth.</h3><p>It’s numbed if needed, then shaped to make room for the crown. An impression is taken, so the crown fits.</p></div></div>
+        <div class="rc-beat" data-beat="fit" data-caps="[[0,&quot;Crown going on&quot;],[0.8,&quot;Crown in place&quot;]]"><div class="rc-say"><h3>The crown goes on.</h3><p>Colour and bite are checked first. Then it’s fixed in place.</p></div></div>
+        <div class="rc-beat" data-beat="gap" data-caps="[[0,&quot;A gap to close&quot;],[0.3,&quot;Shaping the teeth beside it&quot;]]"><div class="rc-say"><h3>Missing a tooth?</h3><p>The teeth on each side of the gap can hold a new one between them. They are shaped first.</p></div></div>
+        <div class="rc-beat" data-beat="bridge" data-caps="[[0,&quot;Three teeth, one piece&quot;],[0.8,&quot;Bridge in place&quot;]]"><div class="rc-say"><h3>A bridge closes the gap.</h3><p>It’s made as one piece, with the false tooth joined to the crowns beside it.</p></div></div>
       </div>
     </section>
     <section class="rc-after">
@@ -66,7 +66,7 @@
   <footer><p>This page is general information. Only an examination can tell which treatment you need.</p></footer>
   <nav class="bar" aria-label="Book"><a href="tel:+923489737489">Call</a><a href="https://wa.me/923489737489" target="_blank" rel="noopener">WhatsApp</a><a class="fill" href="/#book">Book</a></nav>
   <script>document.documentElement.classList.add('js');</script>
-  <script type="module" src="/js/site/tooth-scene.js?v=20261223u"></script>
+  <script type="module" src="/js/site/film.js?v=20261223v"></script>
   <script src="/js/site/menu.js?v=1" defer></script>
 </body>
 </html>
