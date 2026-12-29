@@ -293,7 +293,7 @@ function init() {
     flow = null;
     close(false);
     const target = document.getElementById('book');
-    if (!target) return;
+    if (!target) { location.href = '/#book'; return; }
     const go = (el) => {
       if (window.__lenis?.scrollTo) window.__lenis.scrollTo(target, { offset: -20 }); else target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
       setTimeout(() => el?.focus({ preventScroll: true }), reduced() ? 50 : 900);

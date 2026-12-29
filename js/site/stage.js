@@ -36,6 +36,7 @@ export async function createStage({ canvas, quality = 1, reduced = false, onRead
   let W = 1, H = 1;
   const touch = window.matchMedia('(pointer: coarse)').matches;
   let holoMat = null, spinAcc = 0, nudgeV = 0;
+  const scanFilm = { value: 1.2 }, scanAlpha = { value: 0 };
   let scanPlane = null, scanSolidMat = null, pointsMat = null, ring = null, scanGroup = null;
   const lights = studioLights(scene, renderer, { envIntensity: theme.env });
   lights.fill.color.set(theme.fill);
@@ -327,6 +328,33 @@ export async function createStage({ canvas, quality = 1, reduced = false, onRead
   scanGroup = new THREE.Group();
   scanGroup.rotation.set(0.12, 0.62, -0.1);
   scanGroup.add(meshes.scanSolid, meshes.points, ring);
+  if (theme.natural) { // above the ring the tooth becomes a radiograph: dense enamel pale, roots softer, nerve canals dark
+    meshes.points.visible = false;
+    scanSolidMat.side = THREE.DoubleSide;
+    const film = (geo, order, dark, base, rim) => {
+      const mat = new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, side: dark ? 0 : 2, blending: dark ? 1 : 2, // front or both sides, normal or additive: the slim three.js build does not export every name
+        uniforms: { uY: scanFilm, uA: scanAlpha, uBase: { value: base }, uRim: { value: rim } },
+        vertexShader: `varying vec3 vP, vN, vV;
+          void main(){ vP = position; vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+        fragmentShader: `uniform float uY, uA, uBase, uRim; varying vec3 vP, vN, vV;
+          void main(){
+            if (vP.y < uY) discard;
+            float f = 1.0 - abs(dot(normalize(vN), normalize(vV)));
+            float edge = smoothstep(0.1, 0.0, vP.y - uY);
+            ${dark ? 'gl_FragColor = vec4(0.055, 0.09, 0.065, uBase * (1.0 - f * f * 0.75) * uA);'
+              : `float crown = mix(1.0, 1.2, smoothstep(-0.15, 0.35, vP.y));
+            float a = uBase * crown + pow(f, 2.2) * uRim + edge * 0.22;
+            gl_FragColor = vec4(vec3(0.84, 0.95, 0.86) * a * uA, 1.0);`}
+          }`,
+      });
+      const mesh = new THREE.Mesh(geo, mat); mesh.renderOrder = order; scanGroup.add(mesh);
+    };
+    film(whole, 4, false, 0.13, 0.42);
+    film(set.dentin, 5, false, 0.12, 0.2);
+    film(set.pulp, 6, true, 0.82, 0);
+    ring.renderOrder = 8;
+  }
   rig.add(scanGroup);
   })().catch((e) => console.error('[stage] asset build failed', e));
   if (theme.natural) { // shaders compile in the background, so the page never freezes on the first frame
@@ -487,7 +515,11 @@ export async function createStage({ canvas, quality = 1, reduced = false, onRead
     if (meshes.points) {
       scanGroup.visible = F.scan > 0.005;
       scanGroup.rotation.y = 0.62 + Math.sin(t * 0.22) * 0.07 * idle + F.spin + spinAcc;
-      scanPlane.constant = F.scanY;
+      if (theme.natural) { // the cut follows the tilted tooth, so it sits exactly on the ring
+        scanGroup.updateWorldMatrix(true, false);
+        scanPlane.normal.set(0, -1, 0); scanPlane.constant = F.scanY; scanPlane.applyMatrix4(scanGroup.matrixWorld);
+        scanFilm.value = F.scanY; scanAlpha.value = F.scan;
+      } else scanPlane.constant = F.scanY;
       scanSolidMat.opacity = F.scan; scanSolidMat.depthWrite = F.scan > 0.98;
       pointsMat.uniforms.uY.value = F.scanY;
       pointsMat.uniforms.uA.value = F.scan;

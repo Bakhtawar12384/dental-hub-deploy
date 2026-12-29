@@ -296,7 +296,7 @@ body.v-green::after { mix-blend-mode: normal; opacity: .035; }
 .reel-end { display: grid; justify-items: center; gap: clamp(24px, 4vh, 40px); text-align: center; } .reel-end .g-stars { width: clamp(210px, 22vw, 380px); height: auto; } .reel-end .g-stars .off { fill: rgba(242, 244, 239, .2); }
 .reel-end p { margin: 0; font-size: clamp(56px, 9vw, 184px); font-weight: 400; letter-spacing: -.05em; line-height: 1; color: #F2F4EF; }
 .reel-end a { display: inline-flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 32px 0 24px; border-radius: 999px; background: #F2F4EF; color: #182019; font-size: 19px; font-weight: 600; letter-spacing: -.02em; text-decoration: none; transition: background .25s; } .reel-end a:hover { background: #fff; } .reel-end .g-logo { width: 26px; height: 26px; }
-.reel.is-reel { height: calc(100vh + (var(--n) - .5) * 125vh); } .reel-light { position: absolute; left: 50%; top: 50%; width: 90vw; height: 84vh; margin: -42vh 0 0 -45vw; background: radial-gradient(closest-side, rgba(134, 178, 112, .3), rgba(134, 178, 112, 0)); pointer-events: none; will-change: transform; } .is-reel .reel-stage { overflow: clip; position: sticky; top: 0; height: 100vh; height: 100svh; display: block; }
+.reel.is-reel { height: calc(100vh + (var(--n) - .5) * 70vh); } .reel-light { position: absolute; left: 50%; top: 50%; width: 90vw; height: 84vh; margin: -42vh 0 0 -45vw; background: radial-gradient(closest-side, rgba(134, 178, 112, .3), rgba(134, 178, 112, 0)); pointer-events: none; will-change: transform; } .is-reel .reel-stage { overflow: clip; position: sticky; top: 0; height: 100vh; height: 100svh; display: block; }
 .is-reel [data-scene] { position: absolute; inset: 72px 0 0; display: flex; flex-direction: column; justify-content: center; transform-origin: 38% 50%; will-change: transform, opacity; } .is-reel .reel-end { align-items: center; transform-origin: 50% 50%; }
 @media (max-width: 820px) { .say p { font-size: clamp(42px, 13vw, 92px); } .is-reel [data-scene] { inset: var(--top-h, 56px) 0 var(--tab-h, 88px); } .reel-light { width: 170vw; margin-left: -85vw; } .reel-end p { font-size: clamp(50px, 16vw, 110px); } }
 @media (max-height: 560px) { .say p { font-size: min(8vw, 15vh); } }
@@ -311,7 +311,7 @@ body.v-green::after { mix-blend-mode: normal; opacity: .035; }
 .seat { order: 2; position: relative; top: -6px; flex: none; width: 56px; height: 0; } .cover-kick.has-seat { display: flex; align-items: center; gap: .9rem; }
 .mate { position: fixed; left: 0; top: 0; z-index: 55; width: var(--mate, 68px); height: var(--mate, 68px); pointer-events: none; will-change: transform; }
 .mate canvas { display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 8px rgba(10, 20, 12, .2)); }
-.mate.is-seated { position: absolute; left: 50%; top: 0; margin: calc(var(--mate) / -2) 0 0 calc(var(--mate) / -2); will-change: auto; } .mate.is-first { z-index: 95; }
+.mate.is-seated { position: absolute; left: 50%; top: 0; margin: calc(var(--mate) / -2) 0 0 calc(var(--mate) / -2); will-change: auto; } .mate.is-first { z-index: 95; } .mate.is-home { visibility: hidden; }
 .reel .kicker { display: none; } .is-reel .kicker { display: flex; position: absolute; z-index: 1; left: var(--pad); top: 108px; margin: 0; color: #C9D4BF; }
 @media (max-width: 820px) { .seat { width: 42px; } .is-reel .kicker { top: calc(var(--top-h, 56px) + 26px); } }
 /* Booking intro: headline, two buttons, two quiet lines. Everything else is in Questions or the footer. */
@@ -407,3 +407,28 @@ body.v-green::after { mix-blend-mode: normal; opacity: .035; }
   .is-reel .say p { font-size: var(--t-say); } .is-reel .reel-end p { font-size: clamp(56px, min(6.6vw, 13vh), 124px); }
   .v-copy h3 { font-size: 8.5cqw; }
 }
+
+/* ---- Shorter page: same scenes, less scrolling between them ---- */
+.v-green .chapter.tall { height: 175vh; } .v-green #scan { height: 190vh; }
+.tooth-passing .hero-foot > * { opacity: var(--gone, 1) !important; } .v-green .statement { padding-top: 10vh; }
+@media (max-width: 820px) { .stack-section.is-deck { padding-top: 34px; } .is-deck .stack { gap: 9svh; } }
+/* The three sections that change the page's colour arrive on a panel of their own, so their words are readable
+   from the first line. green.js drops the panel (.is-in) once the stage behind has that colour. */
+:is(#promise, #scan) { position: relative; isolation: isolate; } :is(#promise, #scan)::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 101vh; background: #263325; } #scan::before { background: #182019; }
+:is(#promise, #scan).is-in::before { visibility: hidden; } .v-green #visit { background: #C9D4BF; }
+@media (min-width: 821px) { .v-green .stack-section.is-stack { height: calc(100vh + var(--n, 5) * 38vh); } }
+
+/* Footer: treatments as picture tiles, the clinic's links on the same two columns */
+.foot-tx > div { grid-template: none; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; gap: 10px; margin-top: 18px; }
+.foot .foot-tx a { gap: 13px; min-height: 62px; padding: 7px 14px 7px 7px; border-radius: 18px; background: rgba(201, 212, 191, .09); color: #E8EDE3; line-height: 1.2; transition: background .25s, color .2s; }
+.foot .foot-tx a:hover { background: rgba(201, 212, 191, .18); } .foot-tx img { flex: none; width: 48px; height: 48px; border-radius: 12px; object-fit: cover; background: #0E140E; }
+@media (max-width: 820px) {
+  .foot-tx > div { margin-top: 12px; } .foot .foot-tx a { gap: 11px; padding-right: 8px; font-size: 16.5px; }
+  .foot-cl > div { grid-template: none; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; gap: 2px 10px; }
+  .foot .foot-cl .foot-book { grid-column: 1 / -1; justify-content: center; min-height: 52px; margin-top: 12px; border-radius: 26px; background: #E3E8DE; color: #182019; font-weight: 600; }
+}
+@media (max-width: 350px) { .foot-tx img { width: 40px; height: 40px; } .foot .foot-tx a { font-size: 15px; } }
+
+/* Dentist and reviews: less empty room, same content */
+.v-green .statement { padding-top: 8vh; } .feature { padding: clamp(48px, 7vh, 96px) var(--pad) clamp(60px, 9vh, 110px); }
+@media (max-width: 820px) { .feature-shot img { aspect-ratio: 4 / 3; object-position: 50% 18%; } .feature { gap: 26px; padding-block: 34px 56px; } }

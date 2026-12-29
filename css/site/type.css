@@ -1,0 +1,38 @@
+/* Type for the whole site (loaded last): Instrument Serif for headings, Great Vibes for one phrase
+   in page titles only, Jost for everything people have to read or press. */
+@font-face { font-family: "Instrument Serif"; src: url("../../assets/fonts/instrument-serif-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Great Vibes"; src: url("../../assets/fonts/great-vibes-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("../../assets/fonts/jost-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("../../assets/fonts/jost-latin-wght-italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+:root { --f-head: "Instrument Serif", "Times New Roman", serif; --f-text: "Jost", "Century Gothic", Arial, sans-serif; --f-script: "Great Vibes", cursive; }
+.v-green { --sans: var(--f-text); --serif: var(--f-head); }
+body, button, input, textarea, select, .tabs [data-tab], .wm-by, .ld-b, .foot-by, .v-chart text { font-family: var(--f-text); }
+/* The old tight spacing was drawn for another font */
+body *:not(svg *) { letter-spacing: 0 !important; }
+body :is(.kicker, .kicker *, .stack-no, .stack-of, .q-no, .stack-list button span, .step-stamp, .stack-card.post figcaption *) { letter-spacing: .1em !important; }
+
+/* Serif headings: one weight, no fake bold */
+body :is(h1, h2, .display, .say p, .reel-end p, .g-wall-num, .g-num, .wm-name, .cover-deck, .cover-name, .foot-name, .ld-a, .footer-mark, .stack-text h3, .v-copy h3, .rc-beat h3, .plate-name b, .plate-degrees dt, .plate-google > b, .stack-count, .feature blockquote p, .top .id b, .steps li::before),
+body :is(h1, h2, .display, .cover-name, .footer-mark, .say p) :is(b, i, span):not(.g-count) { font-family: var(--f-head); font-weight: 400; font-style: normal; font-synthesis: none; }
+.v-green :is(h1, h2, .display, .cover-name, .footer-mark) b, .v-green .nav-x .wm-name, .v-green .footer-mark { font-weight: 400; }
+body :is(.foot h2, .faq2 summary, .list b) { font-family: var(--f-text); }
+
+/* The script: page titles and the booking heading only */
+html body :is(.hero-h1 .h1-b, .bk .h2 b, main h1 b), html body :is(.hero-h1 .h1-b, .bk .h2 b, main h1 b) :is(span, b) { font-family: var(--f-script); font-weight: 400 !important; font-synthesis: none; text-transform: none; }
+main h1 b { display: block; margin-top: .1em; font-size: 1.14em; line-height: 1; padding-right: .12em; } main h1 { max-width: 100%; }
+
+/* Instrument Serif is narrower and smaller than the font these sizes were drawn for: same presence, new numbers */
+.v-green, html:root { --up: 1.15; }
+@media (min-width: 821px) {
+  .v-green, html:root { --t1: clamp(46px, min(6vw, 11vh), 106px); --t2: clamp(42px, min(4.7vw, 9vh), 86px); --t-say: clamp(40px, min(5.3vw, 9.6vh), 94px); }
+  body :is(.stack-text h3) { font-size: 34px; } .rc-hero h1 { max-width: min(8.6em, 44vw) !important; }
+  .v-green .nav-x .wm-name { font-size: 22px; } .top .id b { font-size: 22px; }
+}
+@media (max-width: 820px) {
+  .v-green .nav-x .wm-name, .top .id b { font-size: 20px; } .v-green .hero .hero-h1 { font-size: clamp(42px, min(13.4vw, 7.4svh), 66px); }
+  .v-green main .display.h2.h2.h2, .v-green #craft-title, .v-green #depth-title { font-size: clamp(42px, 12.6vw, 60px); line-height: .98; }
+  .is-deck .stack-text h3, body :is(.stack-text h3) { font-size: 31px; line-height: 1.05; } .sheet h2 { font-size: 30px; font-weight: 400; }
+  .rc-hero h1, main > .plain h1 { font-size: clamp(42px, 12.4vw, 58px) !important; } .rc-hero h1 { line-height: .95; }
+}
+@media (max-width: 820px) and (max-height: 700px) { .rc-hero h1 { font-size: 38px !important; } }
+.foot-name { font-size: 34px; } .foot h2 { font-weight: 500; }

@@ -47,7 +47,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://links.growthgenie.pro 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-6gLJkvzvfxtX4jVt7dN2Wv4H8LIMoOMb8Z5lhnI6MwM=' 'sha256-GSeBy1XZYmP1SAKGutlfI6feRidsNaSn8Ye5mWp676M=' 'sha256-mGivZYFLmo1mDQBa08Preuyrf/Pl15TyvFMyxDvG/aI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://links.growthgenie.pro https://stcdn.leadconnectorhq.com; font-src 'self'; connect-src 'self' https://links.growthgenie.pro; media-src 'self'; worker-src 'self' blob:; frame-src https://links.growthgenie.pro; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self' https://links.growthgenie.pro 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-6gLJkvzvfxtX4jVt7dN2Wv4H8LIMoOMb8Z5lhnI6MwM=' 'sha256-GSeBy1XZYmP1SAKGutlfI6feRidsNaSn8Ye5mWp676M=' 'sha256-TNpDHQupFOuB+Wvic9F/7Zc8XQAreJBdnRenE3N+tLE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://links.growthgenie.pro https://stcdn.leadconnectorhq.com; font-src 'self'; connect-src 'self' https://links.growthgenie.pro; media-src 'self'; worker-src 'self' blob:; frame-src https://links.growthgenie.pro; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
         },
         {
           "key": "Strict-Transport-Security",

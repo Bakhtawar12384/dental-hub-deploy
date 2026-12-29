@@ -13,7 +13,7 @@ import {
   reducedMotion, coarsePointer, isMobile, hasWebGL, qualityTier, libs, setupScroll, wireAnchors,
   lerp, clamp01, smooth,
 } from '../shared/env.js';
-import { setupCompanion } from './companion.js?v=20261223d';
+import { setupCompanion } from './companion.js?v=20261229e';
 import { sendToCrm } from './crm.js?v=20261218a';
 
 const NUM_KEYS = ['shiftX', 'shiftY', 'scale', 'dist', 'elev', 'orbit', 'lookY', 'molar', 'enamel', 'crownLift', 'implant',
@@ -61,7 +61,7 @@ export function run(config) {
       const top = host ? host.getBoundingClientRect().top + window.scrollY : 0;
       const range = host ? Math.max(0, host.offsetHeight - vh) : 0;
       acc = { ...acc, ...f.v };
-      return { y: top + f.at[1] * range, v: acc };
+      return { y: top + f.at[1] * range + (f.at[2] || 0) * vh, v: acc }; // at: [section, how far through it, screens before or after]
     });
     track.sort((a, b) => a.y - b.y);
   }
@@ -658,7 +658,7 @@ export function run(config) {
     if (!hasWebGL()) { flat(); finishLoader(); return; }
     try {
       if (late) await wordsReady;
-      const { createStage } = await import('./stage.js');
+      const { createStage } = await import('./stage.js?v=20261229e');
       const tier = qualityTier();
       stage = await createStage({
         canvas, quality: [0.62, 0.8, 1][tier], reduced: reducedMotion, theme: config.theme,

@@ -44,7 +44,8 @@ new ResizeObserver(() => { if (goal && bar.clientWidth) { ballX = centre(goal); 
 const tabs = [...bar.querySelectorAll('[data-tab]')];
 const light = (name) => { glide(tabs.find((t) => t.dataset.tab === name)); tabs.forEach((t) => { const on = t.dataset.tab === name; t.classList.toggle('on', on); if (t.matches('a')) on ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'); }); };
 const HOME = ['top', 'craft', 'depth', 'promise'];
-let here = 'home';
+const onHome = !bar.dataset.on; // the other pages say which tab is theirs
+let here = bar.dataset.on || 'home';
 light(here); bar.classList.add('ready');
 const io = new IntersectionObserver((es) => es.forEach((e) => {
   if (!e.isIntersecting) return;
@@ -52,7 +53,7 @@ const io = new IntersectionObserver((es) => es.forEach((e) => {
   here = HOME.includes(id) ? 'home' : id === 'treatments' ? 'treatments' : id === 'book' ? 'book' : 'more';
   if (!document.body.classList.contains('app-chat')) light(here);
 }), { rootMargin: '-50% 0px -49% 0px' });
-document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
+if (onHome) document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
 bar.addEventListener('click', (e) => {
   const t = e.target.closest('[data-tab]');
   if (!t) return;
@@ -117,12 +118,12 @@ function status() {
 const chatTab = $('[data-tab="chat"]');
 const chat = () => $('.chatbot');
 let watcher = null;
-const main = $('main'), footer = $('.footer');
+const main = $('main'), footer = $('footer');
 function syncChat() {
   const on = phone.matches && chat().classList.contains('is-open');
   if (on === document.body.classList.contains('app-chat')) return;
   document.body.classList.toggle('app-chat', on);
-  [main, footer, header, bar].forEach((el) => (el.inert = on));
+  [main, footer, header, bar].forEach((el) => el && (el.inert = on));
   $('.cb-panel').setAttribute('aria-modal', String(on));
   if (on) { if ('CloseWatcher' in window) { watcher = new CloseWatcher(); watcher.onclose = () => { watcher = null; $('.cb-close').click(); }; } }
   else { watcher?.destroy(); watcher = null; chatTab.focus({ preventScroll: true }); }
@@ -131,7 +132,10 @@ const hook = () => {
   if (!chat()) return setTimeout(hook, 100);
   new MutationObserver(syncChat).observe(chat(), { attributes: true, attributeFilter: ['class'] });
 };
-hook();
+// The other pages fetch the chat only on a phone, where its tab is
+let asked = onHome;
+const fetchChat = () => { if (!asked && phone.matches) { asked = true; import('./chat.js?v=20261229e').then(hook); } };
+if (onHome) hook(); else { fetchChat(); phone.addEventListener('change', fetchChat); }
 chatTab.addEventListener('click', () => { if (chat() && !chat().classList.contains('is-open')) $('.cb-fab').click(); });
 // Keep the message box above the keyboard
 if (window.visualViewport) {
@@ -141,7 +145,7 @@ if (window.visualViewport) {
 
 /* ---- The phone's status bar takes the colour of the top bar ---- */
 const theme = $('meta[name="theme-color"]'), base = theme.content;
-const paint = () => { const c = !phone.matches ? base : header.classList.contains('on-dark') ? '#1D281D' : '#FBFCFA'; if (theme.content !== c) theme.content = c; };
+const paint = () => { const c = !phone.matches || !onHome ? base : header.classList.contains('on-dark') ? '#1D281D' : '#FBFCFA'; if (theme.content !== c) theme.content = c; };
 new MutationObserver(paint).observe(header, { attributes: true, attributeFilter: ['class'] });
 phone.addEventListener('change', () => { paint(); more.close(); list.close(); }); paint();
 

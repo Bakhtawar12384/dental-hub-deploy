@@ -6,7 +6,7 @@ import fs from 'fs';
 import { createHash } from 'crypto';
 import { LIST } from './treatments.mjs';
 import { SCENES } from './scenes.mjs';
-const SITE = '', LIVE = false, V = '20261223x';
+const SITE = '', LIVE = false, V = '20261229e';
 
 // the treatments menu: written here once, for the pages below and for index.html (between its two markers)
 const menu = (cls, attrs = '', here = '') => `<div class="tm-box" data-tm><button type="button" class="tm-btn${cls}" aria-expanded="false" aria-controls="tm"${attrs}>Treatments<i class="tm-chev" aria-hidden="true"></i></button>
@@ -23,6 +23,18 @@ const sheet = () => `<dialog class="sheet" data-sheet-treatments aria-labelledby
     </div>
   </dialog>`;
 const logo = /<svg class="wm-smile".*?<\/svg>/s.exec(fs.readFileSync('index.html', 'utf8'))[0];
+/* Phones: the bottom bar, the More sheet and the chat are the home page's own, with their links pointing back to it.
+   The chat's styles are picked out of the home page's stylesheets so both stay the same. */
+const home = fs.readFileSync('index.html', 'utf8').replace(/\r\n/g, '\n');
+const pick = (re) => re.exec(home)[0].replace(/href="#top"/g, 'href="/"').replace(/href="#/g, 'href="/#').replace(/src="assets/g, 'src="/assets');
+const app = (on) => `${pick(/<nav class="tabs".*?<\/nav>/s).replace('data-tabs', `data-tabs data-on="${on}"`).replace('class="on"', '')}
+  ${sheet().replace('href="#book"', 'href="/#book"')}
+  ${pick(/<dialog class="sheet" data-sheet aria.*?<\/dialog>/s)}`;
+const callIcon = /<a class="nav-wa nav-call".*?<\/a>/s.exec(home)[0].replace('nav-wa nav-call', 'top-call');
+{ const core = fs.readFileSync('css/site/core.css', 'utf8').replace(/\r\n/g, '\n'), green = fs.readFileSync('css/site/green.css', 'utf8').replace(/\r\n/g, '\n');
+  const base = [...core.matchAll(/^\.(?:chatbot|cb-)[^{}]*\{[^{}]*\}/gm)].map((m) => m[0]), dots = /@keyframes cbDot[\s\S]*?\}\s*\}/.exec(core)?.[0] || '';
+  const ink = [...green.matchAll(/^\.v-green (\.(?:chatbot|cb-)[^{}]*\{[^{}]*\})/gm)].map((m) => m[1]);
+  fs.writeFileSync('css/site/chat.css', `/* Written by tools/build-pages.mjs from core.css and green.css: edit those, not this */\n${[...base, dots, ...ink].join('\n')}\n`); }
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const PHONE = '<bdi dir="ltr">0348 9737489</bdi>', TEL = 'tel:+923489737489', MAP = 'https://www.google.com/maps?cid=15560541739093203290';
 const wa = (t) => 'https://wa.me/923489737489?text=' + encodeURIComponent(t);
@@ -53,19 +65,23 @@ function shell(l, path, { title, desc, body, ld = [], end = true, cls = '', foot
   <meta property="og:image" content="${SITE}/assets/images/og.jpg">
   <meta name="theme-color" content="#E3E8DE">
   <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${['instrument-serif-latin', 'jost-latin-wght-normal', 'great-vibes-latin'].map((f) => `  <link rel="preload" href="/assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n')}
   ${path === '/ask' ? '<link rel="preconnect" href="https://links.growthgenie.pro">\n  ' : ''}<link rel="stylesheet" href="/css/site/pages.css?v=${V}">
   <link rel="stylesheet" href="/css/site/menu.css?v=1">
+  <link rel="stylesheet" href="/css/site/chat.css?v=${V}" media="(max-width: 820px)">
+  <link rel="stylesheet" href="/css/site/app.css?v=${V}" media="(max-width: 820px)">
+  <link rel="stylesheet" href="/css/site/type.css?v=2">
 ${ld.map((x) => `  <script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body${cls ? ` class="${cls}"` : ''}>
   <!-- Built by tools/build-pages.mjs: edit the words in tools/treatments.mjs, not here -->
   <a class="skip" href="#main">${t.skip}</a>
-  <header class="top">
+  <header class="top" data-header>
     <a class="id" href="/">${logo.replace('<svg', '<svg aria-hidden="true"')}<span><b>${t.site}</b><em>${t.by}</em></span></a>
     <nav aria-label="${t.home}">
       ${menu('', '', path.split('/').pop())}
       <a class="btn small wide" href="/#book">Book a visit</a>
+      ${callIcon}
     </nav>
   </header>
   <main id="main">
@@ -78,8 +94,9 @@ ${end ? `    <section class="end">
     </section>` : ''}
   </main>
   ${end ? `<footer><p>${t.note}</p></footer>` : ''}
-  <nav class="bar" aria-label="${t.bookShort}"><a href="${TEL}">${t.call}</a><a href="https://wa.me/923489737489" target="_blank" rel="noopener">${t.wa}</a><a class="fill" href="/#book">${t.bookShort}</a></nav>${foot}
+  ${app(path.startsWith('/treatments') ? 'treatments' : 'more')}${foot}
   <script src="/js/site/menu.js?v=1" defer></script>
+  <script type="module" src="/js/site/app.js?v=${V}"></script>
 </body>
 </html>
 `;
